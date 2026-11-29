@@ -6,3 +6,4 @@ fecha | formato | sector | idea | hora programada
 2026-11-26 | Extra (demos) | Restaurante, peluquería y tienda | Reel de las 3 demos de skey.es/demos: carta y reservas, cita online, tienda con carrito | 13:45
 2026-11-27 | B (web de ejemplo) | Taller mecánico | Web inventada «BríoMotor»: cita online, WhatsApp y servicios; web profesional desde 250 € | 10:00
 2026-11-28 | C (ventajas/objeción) | General (pymes) | «¿Pagando cada mes por una web que no es tuya?»: lo de siempre vs con Skey (sin cuotas, rápida, código y dominio tuyos, precio cerrado); desde 250 € | 08:27 (adelantado a petición)
+2026-11-29 | A (micro-SaaS) | Autoescuela | PracticaYa: agenda de prácticas por profe y coche, control de clases pagadas y app del alumno para reservar o cambiar prácticas | 10:00
