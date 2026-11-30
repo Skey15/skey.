@@ -49,75 +49,100 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c;font-fam
 .abtn{background:#3B82F6;color:#fff;border-radius:22px;text-align:center;font-size:30px;font-weight:700;padding:24px;margin-top:6px}
 .btn{display:flex;justify-content:center;align-items:center;gap:18px;width:800px;height:120px;border-radius:30px;background:#3B82F6;font-size:42px;font-weight:700;box-shadow:0 0 70px rgba(59,130,246,.5)}
 .chk{font-size:40px;color:#d1d5db;display:flex;gap:20px;align-items:center;margin-bottom:22px}.chk b{color:#3B82F6}
+/* web veterinaria */
+.web{background:#fbfaf7;color:#13201c;position:absolute;left:0;top:0;width:100%}
+.wnav{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px;background:#fff;border-bottom:1px solid #eee}
+.wlogo{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#0f5c4d}
+.wcta{font-size:22px;font-weight:700;background:#0f766e;color:#fff;padding:12px 20px;border-radius:999px}
+.whero{margin:22px;border-radius:34px;padding:40px 32px 36px;background:linear-gradient(150deg,#d9f2ea,#b9e3d6);position:relative;overflow:hidden}
+.whero .em{position:absolute;right:20px;top:26px;font-size:96px}
+.whero .k{font-size:21px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.08em}
+.whero h4{font-size:52px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px;width:420px}
+.whero p{font-size:24px;color:#35524a;line-height:1.3;width:440px}
+.wbtns{display:flex;gap:14px;margin-top:26px}
+.wb1{font-size:24px;font-weight:700;background:#0f766e;color:#fff;padding:18px 24px;border-radius:18px}
+.wb2{font-size:24px;font-weight:700;background:#fff;color:#15803d;padding:18px 22px;border-radius:18px}
+.wsec{padding:20px 30px 6px;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 22px}
+.wsv{background:#fff;border-radius:24px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.wsv .i{font-size:44px}.wsv .t{font-size:25px;font-weight:700;margin-top:8px}.wsv .d{font-size:19px;color:#6b7c76;margin-top:4px}
+.wbook{margin:18px 22px;background:#fff;border-radius:28px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.wbook .l{font-size:20px;color:#6b7c76;font-weight:600;margin:6px 0 12px}
+.seg{display:flex;gap:12px;margin-bottom:16px}
+.seg span{flex:1;text-align:center;font-size:22px;font-weight:700;padding:14px 0;border-radius:16px;background:#f1f5f4;color:#35524a}
+.seg span.on{background:#0f766e;color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.slots span{text-align:center;font-size:21px;font-weight:700;padding:14px 0;border-radius:14px;border:2px solid #e2e8e6;color:#35524a}
+.slots span.on{border-color:#0f766e;background:#e6f4f0;color:#0f766e}
+.slots span.x{color:#c3ccc9;text-decoration:line-through}
+.wconf{background:#0f766e;color:#fff;text-align:center;font-size:26px;font-weight:700;padding:20px;border-radius:18px}
+.wa{position:absolute;right:26px;bottom:30px;width:84px;height:84px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 8px 20px rgba(0,0,0,.2);z-index:4}
+.price{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.05em}
 </style></head><body>
 <div id="bg"></div>
 
 <!-- S1 gancho -->
 <div class="s" id="s1">
-  <div class="abs" style="left:90px;top:500px" id="s1b"><span class="badge"><i></i>Idea de micro-SaaS · Autoescuelas</span></div>
-  <div class="abs h1" style="left:90px;top:620px;width:840px;font-size:136px" id="s1h">¿Tienes una autoescuela<span class="dot">?</span></div>
-  <div class="abs" style="left:90px;top:1060px;width:840px;font-size:50px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Y las prácticas se cuadran a base de WhatsApp y libreta…</div>
+  <div class="abs" style="left:90px;top:500px" id="s1b"><span class="badge"><i></i>Web de ejemplo · Veterinarias</span></div>
+  <div class="abs h1" style="left:90px;top:620px;width:860px;font-size:136px" id="s1h">Tu clínica veterinaria sin web<span class="dot">.</span></div>
+  <div class="abs" style="left:90px;top:1080px;width:840px;font-size:50px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Te buscan en Google… y acaban llamando a otra.</div>
 </div>
 
-<!-- S2 problema -->
+<!-- S2 web -->
 <div class="s" id="s2">
-  <div class="abs h1" style="left:90px;top:170px;width:840px;font-size:66px" id="s2h">Horas cada semana cuadrando prácticas<span class="dot">.</span></div>
-  <div class="abs phone" style="left:240px;top:400px;height:1100px" id="s2p"><div class="screen"><div class="notch"></div>
-    <div class="chat"><div class="top"><span></span>Alumnos</div>
-      <div class="b" id="m1">¿Tengo práctica mañana?<small>9:05</small></div>
-      <div class="b" id="m2">¿Cuántas clases me quedan pagadas?<small>9:18</small></div>
-      <div class="b" id="m3">Hoy no llego, ¿la pasamos al viernes? 😕<small>9:26</small></div>
-      <div class="b" id="m4">¿Con qué profe voy el jueves?<small>9:41</small></div>
-      <div class="b" id="m5">¿Ya tengo fecha de examen?<small>9:57</small></div>
-    </div></div></div>
-</div>
-
-<!-- S3 herramienta: panel de la autoescuela -->
-<div class="s" id="s3">
-  <div class="abs cen" style="top:170px" id="s3l"><span class="pill">Así sería tu herramienta</span></div>
-  <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center" id="s3w"><div class="phone" style="height:1150px" id="s3p"><div class="screen"><div class="notch"></div>
-    <div class="app">
-      <h3>PracticaYa</h3><div class="sub">Prácticas de hoy · 3 coches</div>
-      <div class="row"><div class="t">09:00</div><div class="n">Pablo S.<em>Coche 1 · Ana</em></div><span class="tag ok">Confirmada</span></div>
-      <div class="row"><div class="t">10:00</div><div class="n">Irene L.<em>Coche 2 · Luis</em></div><span class="tag rem">Avisada ✓</span></div>
-      <div class="row"><div class="t">11:00</div><div class="n">Hueco libre<em>Coche 1 · reservable</em></div><span class="tag free">Libre</span></div>
-      <div class="row"><div class="t">12:00</div><div class="n">Óscar M.<em>Coche 3 · Ana</em></div><span class="tag warn">Por pagar</span></div>
-      <div class="dark"><div class="l">Clases pagadas · Pablo S.</div><div class="v">Le quedan 6 de 10</div><div class="bar"><i style="width:60%"></i></div></div>
-    </div></div></div></div>
-  <div class="abs cen" style="top:1255px" id="c1"><span class="chip"><b>✓</b> Agenda por profe y coche</span></div>
-  <div class="abs cen" style="top:1350px" id="c2"><span class="chip"><b>✓</b> Control de clases pagadas</span></div>
-  <div class="abs note cen" style="top:1470px" id="n3">Ejemplo inventado, no es un cliente real</div>
-</div>
-
-<!-- S4 herramienta: vista del alumno -->
-<div class="s" id="s4">
-  <div class="abs cen" style="top:170px" id="s4l"><span class="pill">Y tus alumnos, desde su móvil</span></div>
-  <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center" id="s4w"><div class="phone" style="height:1150px" id="s4p"><div class="screen"><div class="notch"></div>
-    <div class="app">
-      <h3>Hola, Pablo 👋</h3><div class="sub">Tu carnet B, paso a paso</div>
-      <div class="card2" id="q1"><div class="l">Próxima práctica</div><div class="v">Jueves · 17:00</div><div class="m">Coche 1 · Profe Ana</div></div>
-      <div class="card2" id="q2"><div class="l">Clases pagadas</div><div class="v">Te quedan 6</div><div class="m">Recarga cuando quieras</div></div>
-      <div class="card2" id="q3"><div class="l">Examen práctico</div><div class="v">Fecha asignada ✓</div><div class="m">Te avisamos de todo</div></div>
-      <div class="abtn" id="q4">Reservar o cambiar práctica</div>
-    </div></div></div></div>
-  <div class="abs cen" style="top:1255px" id="c3"><span class="chip"><b>✓</b> Reservan y cambian solos</span></div>
-  <div class="abs cen" style="top:1350px" id="c4"><span class="chip"><b>✓</b> Recordatorios automáticos</span></div>
+  <div class="abs cen" style="top:170px" id="s2l"><span class="pill">Así podría ser tu web</span></div>
+  <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center;transform:scale(.82)" id="s2w"><div class="phone" style="height:1150px" id="s2p"><div class="screen"><div class="notch"></div>
+    <div class="web" id="web">
+      <div class="wnav"><div class="wlogo">Lunaria 🐾</div><div class="wcta">Pedir cita</div></div>
+      <div class="whero"><div class="em">🐶</div><div class="k">Clínica veterinaria</div>
+        <h4>Cuidamos de quien más quieres.</h4>
+        <p>Consultas, vacunas y urgencias.<br>Lunes a sábado.</p>
+        <div class="wbtns"><div class="wb1">Pedir cita online</div><div class="wb2">WhatsApp</div></div></div>
+      <div class="wsec">Servicios</div>
+      <div class="wgrid">
+        <div class="wsv"><div class="i">💉</div><div class="t">Vacunas</div><div class="d">y microchip</div></div>
+        <div class="wsv"><div class="i">🩺</div><div class="t">Consultas</div><div class="d">perros y gatos</div></div>
+        <div class="wsv"><div class="i">🦷</div><div class="t">Dental</div><div class="d">limpieza y revisión</div></div>
+        <div class="wsv"><div class="i">✂️</div><div class="t">Peluquería</div><div class="d">baño y corte</div></div>
+      </div>
+      <div class="wsec">Reserva tu cita</div>
+      <div class="wbook">
+        <div class="l">Tu mascota</div>
+        <div class="seg"><span class="on">🐶 Perro</span><span>🐱 Gato</span><span>Otro</span></div>
+        <div class="l">Jueves · horas libres</div>
+        <div class="slots"><span class="x">10:00</span><span>11:30</span><span class="on" id="slot">12:00</span><span>17:30</span></div>
+        <div class="wconf" id="wconf">Confirmar cita</div>
+      </div>
+      <div class="wbook" style="font-size:22px;color:#35524a;line-height:1.5"><b style="color:#13201c">🕘 Horario</b><br>L–V 9:30–20:00 · S 10:00–14:00</div>
+      <div style="height:200px"></div>
+    </div>
+  </div></div></div>
+  <div class="abs cen" style="top:1255px" id="c1"><span class="chip"><b>✓</b> Carga instantánea en móvil</span></div>
+  <div class="abs cen" style="top:1350px" id="c2"><span class="chip"><b>✓</b> Cita online y WhatsApp</span></div>
+  <div class="abs cen" style="top:1255px" id="c3"><span class="chip"><b>✓</b> SEO técnico base</span></div>
+  <div class="abs cen" style="top:1350px" id="c4"><span class="chip"><b>✓</b> Publicada en tu dominio</span></div>
   <div class="abs note cen" style="top:1470px">Ejemplo inventado, no es un cliente real</div>
 </div>
 
-<!-- S5 -->
-<div class="s" id="s5">
-  <div class="abs h1" style="left:90px;top:620px;width:840px;font-size:118px" id="s5h">Esto te lo construimos en Skey<span class="dot">.</span></div>
-  <div class="abs" style="left:90px;top:1040px;width:840px;font-size:40px;white-space:nowrap;line-height:1.4;color:#9ca3af;font-weight:500" id="s5s" data-x>A medida para tu autoescuela.<br>Presupuesto cerrado por escrito en 24h.</div>
+<!-- S3 precio -->
+<div class="s" id="s3">
+  <div class="abs" style="left:90px;top:520px" id="p0"><span class="badge"><i></i>Web profesional</span></div>
+  <div class="abs" style="left:90px;top:650px;font-size:60px;font-weight:600;color:#9ca3af" id="p1">desde</div>
+  <div class="abs price" style="left:84px;top:710px;font-size:260px;line-height:1" id="p2">250 €</div>
+  <div class="abs" style="left:90px;top:1030px;width:860px" id="p3">
+    <div class="chk"><b>✓</b> Lista en 7–10 días laborables</div>
+    <div class="chk"><b>✓</b> Código y dominio 100% tuyos</div>
+    <div class="chk"><b>✓</b> Sin cuotas obligatorias</div>
+  </div>
 </div>
 
-<!-- S6 cierre -->
-<div class="s" id="s6">
+<!-- S4 cierre -->
+<div class="s" id="s4">
   <div class="abs h1" style="left:110px;top:330px;font-size:96px" id="e0">Skey<span class="dot">.</span></div>
   <div class="abs h1" style="left:110px;top:480px;width:810px;font-size:74px;line-height:1.06" id="e1">Software y webs hechas para vender y ahorrar horas<span class="dot">.</span></div>
   <div class="abs" style="left:110px;top:800px" id="e2">
-    <div class="chk" id="k1"><b>✓</b> Presupuesto cerrado en 24h</div>
-    <div class="chk" id="k2"><b>✓</b> Código 100% tuyo</div>
+    <div class="chk" id="k1"><b>✓</b> Propuesta cerrada en 24h</div>
+    <div class="chk" id="k2"><b>✓</b> Web profesional desde 250 €</div>
     <div class="chk" id="k3"><b>✓</b> Sin cuotas obligatorias</div>
   </div>
   <div class="abs btn" style="left:110px;top:1080px" id="e3">Configurar mi proyecto →</div>
@@ -126,27 +151,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c;font-fam
 </div>
 
 <script>
-const S=[[0,3],[3,6.8],[6.8,10.6],[10.6,14.2],[14.2,16.6],[16.6,19.8]];
+const S=[[0,3],[3,11],[11,14.6],[14.6,18.4]];
 const cl=(x)=>Math.max(0,Math.min(1,x));
 const eo=(x)=>1-Math.pow(1-cl(x),3);
+const eio=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const $=(id)=>document.getElementById(id);
 function rise(id,t,start,dur=.5,dist=60){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
 function pop(id,t,start,dur=.4){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
+function popOut(id,t,start,end,dur=.4){const k=Math.min(eo((t-start)/dur),cl((end-t)/.25));const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*eo((t-start)/dur)})`;}
 window.setT=function(t){
   const L=S.length-1;
   S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));if(i==L)o=cl((t-a)/.3);}e.style.opacity=o;});
   rise('s1b',t,0,.3);rise('s1h',t,.05,.45,80);rise('s1s',t,1.2,.5);
-  rise('s2h',t,3.05,.5);rise('s2p',t,3.0,.6,120);
-  ['m1','m2','m3','m4','m5'].forEach((m,i)=>pop(m,t,3.4+i*.55,.3));
-  pop('s3l',t,6.85,.4);rise('s3p',t,6.8,.6,120);$('s3w').style.transform='scale(.82)';
-  pop('c1',t,7.9);pop('c2',t,8.8);
-  pop('s4l',t,10.65,.4);rise('s4p',t,10.6,.6,120);$('s4w').style.transform='scale(.82)';
-  ['q1','q2','q3','q4'].forEach((q,i)=>rise(q,t,11.0+i*.3,.35,30));
-  pop('c3',t,12.2);pop('c4',t,12.9);
-  rise('s5h',t,14.25,.5,80);rise('s5s',t,15.0,.5);
-  rise('e0',t,16.65,.4);rise('e1',t,16.8,.5);
-  rise('k1',t,17.3,.35,30);rise('k2',t,17.55,.35,30);rise('k3',t,17.8,.35,30);
-  pop('e3',t,18.1,.4);rise('e4',t,18.35,.4,30);rise('e5',t,18.55,.4,30);
+  pop('s2l',t,3.05,.4);rise('s2p',t,3.0,.6,120);
+  $('web').style.transform=`translateY(${-eio((t-5.6)/1.0)*360 - eio((t-7.6)/1.0)*230}px)`;
+  const sel=cl((t-8.9)/.2);$('slot').style.boxShadow=`0 0 0 ${sel*4}px rgba(15,118,110,.35)`;
+  $('wconf').style.transform=`scale(${1-.05*Math.sin(Math.PI*cl((t-9.5)/.35))})`;
+  popOut('c1',t,4.0,7.4);popOut('c2',t,4.8,7.4);
+  pop('c3',t,7.6);pop('c4',t,8.3);
+  rise('p0',t,11.05,.4);rise('p1',t,11.25,.4);pop('p2',t,11.4,.5);rise('p3',t,12.1,.5,40);
+  rise('e0',t,14.65,.4);rise('e1',t,14.8,.5);
+  rise('k1',t,15.3,.35,30);rise('k2',t,15.55,.35,30);rise('k3',t,15.8,.35,30);
+  pop('e3',t,16.1,.4);rise('e4',t,16.35,.4,30);rise('e5',t,16.55,.4,30);
 };
 setT(0);
 </script></body></html>
