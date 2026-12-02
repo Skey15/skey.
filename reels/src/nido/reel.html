@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#C2557B;--pl:#FEEAF0;--pb:#FDD5E1;--tx:#5B3848;--mu:#9a7787}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 800px at 85% 5%,#fbd3e0,transparent 60%),radial-gradient(900px 900px at 0% 100%,#fde3ea,transparent 60%),#fff8fa}
+.s{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.cen{left:0;width:1080px;text-align:center}
+.h1{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.04em;line-height:1.04;color:var(--tx)}
+.h1 em{font-style:normal;color:var(--p)}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:34px;font-weight:700;color:var(--p)}
+.phone{width:600px;height:1150px;border-radius:80px;background:#fff;border:3px solid #f0c9d6;box-shadow:0 0 0 12px #fff,0 40px 120px rgba(194,85,123,.28);padding:22px;overflow:hidden}
+.screen{width:100%;height:100%;border-radius:60px;overflow:hidden;position:relative;background:#fff8fa}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:170px;height:46px;border-radius:30px;background:#2b1d24;z-index:5}
+.scr{position:absolute;inset:0;padding:100px 32px 30px}
+.hi{font-size:26px;color:var(--mu);font-weight:600}
+.ttl{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:4px 0 22px}
+.rooms{display:flex;gap:12px;margin-bottom:22px}
+.rooms span{width:72px;height:72px;border-radius:22px;background:#fff;border:2px solid var(--pb);display:flex;align-items:center;justify-content:center;font-size:36px}
+.rooms span.on{background:var(--pl);border-color:var(--p)}
+.task{background:#fff;border-radius:24px;padding:22px;margin-bottom:14px;display:flex;align-items:center;gap:18px;box-shadow:0 4px 14px rgba(91,56,72,.07)}
+.task .c{width:44px;height:44px;border-radius:50%;border:3px solid var(--pb);flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;font-weight:900}
+.task .c.done{background:var(--p);border-color:var(--p)}
+.task .n{flex:1;font-size:28px;font-weight:700}
+.task .n em{display:block;font-style:normal;font-size:21px;color:var(--mu);font-weight:600;margin-top:3px}
+.av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex:none}
+.a1{background:#e58fae}.a2{background:#8cc5d6}
+.strike{text-decoration:line-through;color:var(--mu)}
+.notif{position:absolute;left:24px;right:24px;top:70px;background:rgba(255,255,255,.97);border-radius:30px;padding:22px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 14px 40px rgba(91,56,72,.22);z-index:6}
+.notif img{width:64px;height:64px;border-radius:16px}
+.notif b{font-size:24px;display:block}
+.notif span{font-size:24px;color:#5b5b5b}
+.item{display:flex;align-items:center;gap:18px;background:#fff;border-radius:22px;padding:20px 22px;margin-bottom:12px;font-size:28px;font-weight:700;box-shadow:0 4px 14px rgba(91,56,72,.06)}
+.item .e{font-size:34px}
+.item .r{margin-left:auto;font-size:20px;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--pl);color:var(--p);white-space:nowrap}
+.sec{font-size:21px;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 12px}
+.big{background:var(--p);color:#fff;border-radius:28px;padding:26px 28px;margin-bottom:16px}
+.big .l{font-size:23px;opacity:.85;font-weight:600}.big .v{font-size:44px;font-weight:800;margin-top:4px;letter-spacing:-.02em}
+.bar{height:16px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.chip{display:inline-flex;gap:14px;align-items:center;padding:18px 30px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:34px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(194,85,123,.12)}
+.note{font-size:24px;color:var(--mu);text-align:center}
+.chk{font-size:40px;font-weight:600;display:flex;gap:20px;align-items:center;margin-bottom:22px}.chk b{color:var(--p)}
+.btn{display:flex;justify-content:center;align-items:center;width:820px;height:120px;border-radius:32px;background:var(--p);color:#fff;font-size:44px;font-weight:800;box-shadow:0 20px 60px rgba(194,85,123,.4)}
+.bub{position:absolute;padding:20px 30px;border-radius:30px;background:#fff;font-size:38px;font-weight:600;box-shadow:0 10px 30px rgba(91,56,72,.12);white-space:nowrap}
+</style></head><body>
+<div id="bg"></div>
+
+<!-- S1 gancho -->
+<div class="s" id="s1">
+  <div class="abs" style="left:90px;top:400px" id="s1b"><span class="badge">🏠 Para parejas, familias y pisos</span></div>
+  <div class="abs h1" style="left:90px;top:520px;width:900px;font-size:132px" id="s1h">¿A quién le toca fregar hoy<em>?</em></div>
+  <div class="bub" style="left:120px;top:1010px" id="q1">«Yo lo hice ayer» 🙄</div>
+  <div class="bub" style="left:300px;top:1140px" id="q2">«¿Quién compró leche?» 🥛</div>
+  <div class="bub" style="left:160px;top:1270px" id="q3">«¿Cuánto te debo de la luz?» 💡</div>
+</div>
+
+<!-- S2/S3 app -->
+<div class="s" id="s2">
+  <div class="abs h1" style="left:90px;top:170px;width:840px;font-size:70px" id="s2h">Con <em>Nido</em>, cada uno<br>sabe lo suyo.</div>
+  <div class="abs" style="left:240px;top:360px;width:600px;height:1150px;transform-origin:top center;transform:scale(.76)" id="s2w"><div class="phone" id="s2p"><div class="screen"><div class="notch"></div>
+    <div class="notif" id="nt"><img src="nido-icon.png"><div><b>Nido · Te toca, Leo</b><span>Sacar la basura · hoy 21:00</span></div></div>
+    <div class="scr" id="sa">
+      <div class="hi">Buenos días,</div><div class="ttl">Ana y Leo</div>
+      <div class="rooms"><span>🛋️</span><span class="on">🍳</span><span>🛏️</span><span>🛁</span><span>🌸</span></div>
+      <div class="task"><div class="c"><div class="c done" id="ck" style="margin:-3px">✓</div></div><div class="n"><span id="ft">Fregar los platos</span><em>Cocina · cada día</em></div><div class="av a1">A</div></div>
+      <div class="task"><div class="c"></div><div class="n">Sacar la basura<em>Cocina · 21:00</em></div><div class="av a2">L</div></div>
+      <div class="task"><div class="c"></div><div class="n">Limpiar el baño<em>Baño · sábados</em></div><div class="av a1">A</div></div>
+      <div class="task"><div class="c"></div><div class="n">Regar las plantas<em>Terraza · lunes y jueves</em></div><div class="av a2">L</div></div>
+      <div class="task"><div class="c"></div><div class="n">Poner la lavadora<em>Baño · miércoles</em></div><div class="av a1">A</div></div>
+      <div class="task"><div class="c"></div><div class="n">Aspirar el salón<em>Salón · viernes</em></div><div class="av a2">L</div></div>
+    </div>
+    <div class="scr" id="sb" style="opacity:0">
+      <div class="hi">Lista compartida</div><div class="ttl">La compra</div>
+      <div class="item"><span class="e">🥛</span>Leche<span class="r" id="rl">Avisado a todos</span></div>
+      <div class="item"><span class="e">🍓</span>Fresas</div>
+      <div class="item"><span class="e">🥖</span>Pan</div>
+      <div class="sec">Gastos fijos del mes</div>
+      <div class="big"><div class="l">Alquiler, luz e internet</div><div class="v">Mitad cada uno</div><div class="bar"><i id="pb" style="width:20%"></i></div></div>
+      <div class="item"><span class="e">🐷</span>Viaje a Japón<span class="r">Meta de ahorro</span></div>
+      <div class="item"><span class="e">🧾</span>Suscripciones<span class="r">Aviso el día del cargo</span></div>
+      <div class="item"><span class="e">✈️</span>Asturias<span class="r">Cuenta atrás</span></div>
+    </div>
+  </div></div></div>
+  <div class="abs cen" style="top:1300px" id="c1"><span class="chip">🧹 Tareas por habitación, con aviso</span></div>
+  <div class="abs cen" style="top:1300px" id="c2"><span class="chip">🛒 Compra y gastos, compartidos</span></div>
+  <div class="abs note cen" style="top:1420px">Ejemplo de uso con datos inventados</div>
+</div>
+
+<!-- S4 cierre -->
+<div class="s" id="s4">
+  <img class="abs" src="nido-icon.png" style="left:110px;top:340px;width:170px;height:170px;border-radius:40px;box-shadow:0 20px 50px rgba(194,85,123,.25)" id="e0">
+  <div class="abs h1" style="left:110px;top:550px;font-size:110px" id="e1">Nido</div>
+  <div class="abs h1" style="left:110px;top:690px;width:860px;font-size:76px;line-height:1.08" id="e2">Tu hogar, <em>organizado</em> y en armonía.</div>
+  <div class="abs" style="left:110px;top:920px" id="e3">
+    <div class="chk" id="k1"><b>✓</b> Gratis para hasta 2 personas</div>
+    <div class="chk" id="k2"><b>✓</b> Android, iPhone y ordenador</div>
+    <div class="chk" id="k3"><b>✓</b> Sin anuncios</div>
+  </div>
+  <div class="abs btn" style="left:130px;top:1210px" id="e4">Crear mi hogar gratis</div>
+  <div class="abs" style="left:130px;width:820px;top:1380px;text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em" id="e5">nidoapp<span style="color:var(--p)">.</span>one</div>
+</div>
+
+<script>
+const S=[[0,3.3],[3.3,13.4],[13.4,18.2]];
+const cl=(x)=>Math.max(0,Math.min(1,x));
+const eo=(x)=>1-Math.pow(1-cl(x),3);
+const $=(id)=>document.getElementById(id);
+function rise(id,t,start,dur=.5,dist=60){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
+function pop(id,t,start,dur=.4){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
+function fade(id,t,a,b){const k=Math.min(eo((t-a)/.35),1-eo((t-b)/.3));const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.9+.1*k})`;}
+window.setT=function(t){
+  const L=S.length-1;
+  S.forEach(([a,b],i)=>{const e=$('s'+(i==2?4:i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));if(i==L)o=cl((t-a)/.3);}e.style.opacity=o;});
+  rise('s1b',t,0,.3);rise('s1h',t,.05,.45,80);
+  pop('q1',t,.9,.3);pop('q2',t,1.5,.3);pop('q3',t,2.1,.3);
+  rise('s2h',t,3.35,.45);rise('s2p',t,3.3,.6,120);
+  const ck=eo((t-4.6)/.3);$('ck').style.opacity=ck;$('ft').className=ck>.5?'strike':'';
+  const nk=Math.min(eo((t-5.6)/.4),1-eo((t-8.0)/.3));$('nt').style.opacity=nk;$('nt').style.transform=`translateY(${(1-nk)*-60}px)`;
+  const sw=eo((t-8.4)/.4);$('sa').style.opacity=1-sw;$('sb').style.opacity=sw;$('sb').style.transform=`translateX(${(1-sw)*80}px)`;
+  pop('rl',t,9.4,.35);
+  $('pb').style.width=(20+70*eo((t-10.2)/1.4))+'%';
+  fade('c1',t,4.0,8.3);fade('c2',t,8.8,99);
+  rise('e0',t,13.45,.4);rise('e1',t,13.6,.4);rise('e2',t,13.8,.5);
+  rise('k1',t,14.3,.35,30);rise('k2',t,14.55,.35,30);rise('k3',t,14.8,.35,30);
+  pop('e4',t,15.1,.4);rise('e5',t,15.35,.4,30);
+};
+setT(0);
+</script></body></html>
