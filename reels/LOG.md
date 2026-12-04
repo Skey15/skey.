@@ -11,3 +11,4 @@ fecha | formato | sector | idea | hora programada
 2026-12-01 | C (ventajas/objeción) | Academias | «¿Presupuestos que se disparan a mitad de proyecto?»: proceso en 3 pasos y propuesta cerrada en 24h (funciones, plazo y precio fijo por escrito); web profesional desde 250 € | 09:00
 2026-12-02 | A (micro-SaaS) | Gimnasio | AforoFit: reservas de clases con aforo y lista de espera, cobro de cuotas con recordatorios automáticos y panel del dueño | 09:00
 2026-12-03 | B (web de ejemplo) | Clínica dental | Web inventada «Nácar dental»: cita online por motivo y hora, WhatsApp, tratamientos y horario; web profesional desde 250 € | 09:00
+2026-12-04 | C (ventajas/objeción) | Floristería | «¿Vendes online y se llevan un % de cada pedido?»: tienda propia sin comisiones extra sobre tus ventas, cobro seguro en el móvil y panel autogestionable; tienda inventada «Brezo flores»; tienda online desde 850 € | 09:00
