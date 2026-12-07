@@ -12,3 +12,4 @@ fecha | formato | sector | idea | hora programada
 2026-12-02 | A (micro-SaaS) | Gimnasio | AforoFit: reservas de clases con aforo y lista de espera, cobro de cuotas con recordatorios automáticos y panel del dueño | 09:00
 2026-12-03 | B (web de ejemplo) | Clínica dental | Web inventada «Nácar dental»: cita online por motivo y hora, WhatsApp, tratamientos y horario; web profesional desde 250 € | 09:00
 2026-12-04 | C (ventajas/objeción) | Floristería | «¿Vendes online y se llevan un % de cada pedido?»: tienda propia sin comisiones extra sobre tus ventas, cobro seguro en el móvil y panel autogestionable; tienda inventada «Brezo flores»; tienda online desde 850 € | 09:00
+2026-12-07 | A (micro-SaaS) | Gestoría | Trimestra: portal donde los clientes suben facturas con una foto, recordatorios automáticos y panel de la gestoría con quién falta por entregar en el cierre del trimestre | 09:00

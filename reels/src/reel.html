@@ -70,113 +70,114 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c;font-fam
 .stamp{position:absolute;left:115px;top:965px;transform:rotate(-12deg);border:5px solid #16a34a;color:#16a34a;border-radius:18px;padding:10px 20px;font-size:30px;font-weight:900;letter-spacing:.04em;background:rgba(255,255,255,.85)}
 .price{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.05em}
 
-/* tienda */
-.shop{background:#fbf8f4;height:100%;color:#1c1917;padding:96px 28px 28px;position:relative}
-.shop .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.shop .lg{font-size:40px;font-weight:800;letter-spacing:-.03em}
-.shop .lg span{color:#be185d}
-.cart{position:relative;width:64px;height:64px;border-radius:20px;background:#1c1917;display:flex;align-items:center;justify-content:center}
-.cart i{width:28px;height:22px;border:4px solid #fff;border-top:none;border-radius:0 0 8px 8px;display:block;margin-top:6px}
-.cart b{position:absolute;top:-10px;right:-10px;width:34px;height:34px;border-radius:50%;background:#be185d;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
-.hero{border-radius:26px;padding:26px;background:linear-gradient(135deg,#fce7f3,#fef3c7);margin-bottom:20px}
-.hero .t{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.hero .m{font-size:22px;color:#57534e;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.pr{background:#fff;border-radius:24px;padding:14px;box-shadow:0 4px 14px rgba(28,25,23,.07)}
-.pr .im{height:150px;border-radius:18px;position:relative;overflow:hidden}
-.pr .n{font-size:23px;font-weight:700;margin-top:12px}
-.pr .p{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:26px;font-weight:800}
-.pr .p span{font-size:20px;background:#1c1917;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
-.fl{position:absolute;border-radius:50%}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:40px 40px 0 0;padding:30px 30px 40px;box-shadow:0 -20px 50px rgba(0,0,0,.18)}
-.sheet .t{font-size:32px;font-weight:800}
-.sheet .r{display:flex;justify-content:space-between;font-size:25px;color:#57534e;margin-top:14px}
-.pay{margin-top:20px;border-radius:22px;background:#111;color:#fff;font-size:28px;font-weight:700;text-align:center;padding:22px}
-.pay2{margin-top:12px;border-radius:22px;border:2px solid #e7e5e4;font-size:26px;font-weight:700;text-align:center;padding:18px}
-.toast{position:absolute;left:14px;right:14px;top:60px;background:rgba(255,255,255,.97);border-radius:26px;padding:20px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.22);color:#0f172a;z-index:6}
-.toast .ic{width:58px;height:58px;border-radius:16px;background:#16a34a;color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
-.toast .a{font-size:24px;font-weight:800}.toast .b2{font-size:21px;color:#64748b;margin-top:2px}
-.adv{display:flex;gap:28px;align-items:center;width:880px;padding:30px 36px;border-radius:34px;background:rgba(20,22,30,.85);border:2px solid rgba(255,255,255,.1)}
-.adv .n{flex:none;width:84px;height:84px;border-radius:26px;background:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;box-shadow:0 0 40px rgba(59,130,246,.45)}
-.adv .tt{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.adv .dd{font-size:29px;color:#9ca3af;margin-top:8px;line-height:1.3}
+.cap{background:#fff;border-radius:26px;padding:22px 24px;margin-bottom:16px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.cap .top2{display:flex;justify-content:space-between;align-items:center}
+.cap .nm{font-size:30px;font-weight:800}
+.cap .hr{font-size:24px;color:#64748b;font-weight:600;margin-top:2px}
+.meter{height:14px;border-radius:8px;background:#e2e8f0;margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:8px;background:#3B82F6}
+.full i{background:#f59e0b}
+.scr{position:absolute;inset:0}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs span{font-size:22px;font-weight:700;padding:10px 18px;border-radius:999px;background:#e2e8f0;color:#475569}
+.tabs span.on{background:#0f172a;color:#fff}
+.lg{font-family:"Inter Display","Inter";font-weight:800;font-size:40px;letter-spacing:-.03em;color:#0f172a}
+.lg span{color:#3B82F6}
+</style><style>
+.up{background:#fff;border:3px dashed #93c5fd;border-radius:26px;padding:26px;text-align:center;margin-bottom:18px}
+.up .ic{width:84px;height:84px;margin:0 auto 12px;border-radius:24px;background:#3B82F6;color:#fff;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.up .t{font-size:30px;font-weight:800}.up .m{font-size:23px;color:#64748b;margin-top:4px}
+.fi{width:56px;height:68px;border-radius:12px;background:#eff6ff;border:2px solid #bfdbfe;flex:none;position:relative}
+.fi:after{content:"";position:absolute;left:12px;right:12px;top:18px;height:4px;background:#93c5fd;box-shadow:0 10px 0 #93c5fd,0 20px 0 #93c5fd}
 </style></head><body>
 <div id="bg"></div>
 
 <!-- S1 gancho -->
 <div class="s" id="s1">
-  <div class="abs" style="left:90px;top:420px" id="s1b"><span class="badge"><i></i>Tiendas online para floristerías</span></div>
-  <div class="abs h1" style="left:90px;top:540px;width:900px;font-size:116px" id="s1h">¿Vendes online y se llevan un % de cada pedido<span class="dot">?</span></div>
-  <div class="abs" style="left:90px;top:1110px;width:860px;font-size:48px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Comisiones, cuotas cada mes… y una tienda que no es tuya.</div>
+  <div class="abs" style="left:90px;top:440px" id="s1b"><span class="badge"><i></i>Idea de software a medida</span></div>
+  <div class="abs h1" style="left:90px;top:580px;width:900px;font-size:150px" id="s1h">¿Tienes una gestoría<span class="dot">?</span></div>
+  <div class="abs" style="left:90px;top:960px;width:860px;font-size:52px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Esto te va a ahorrar horas cada trimestre.</div>
 </div>
 
-<!-- S2 ventajas -->
+<!-- S2 problema -->
 <div class="s" id="s2">
-  <div class="abs cen" style="top:300px" id="s2l"><span class="pill">Con tu tienda propia de Skey</span></div>
-  <div class="abs" style="left:100px;top:470px" id="st1"><div class="adv"><div class="n">✓</div><div><div class="tt">Sin comisiones extra</div><div class="dd">Sobre tus ventas: lo que vendes es para ti.</div></div></div></div>
-  <div class="abs" style="left:100px;top:700px" id="st2"><div class="adv"><div class="n">✓</div><div><div class="tt">Cobro seguro en el móvil</div><div class="dd">Tarjeta, Apple Pay / Google Pay.</div></div></div></div>
-  <div class="abs" style="left:100px;top:930px" id="st3"><div class="adv"><div class="n">✓</div><div><div class="tt">Tú subes productos y precios</div><div class="dd">Panel sencillo, sin depender de nadie.</div></div></div></div>
-  <div class="abs cen" style="top:1210px;font-size:40px;font-weight:700;color:#d1d5db" id="s2f">Pago único. Sin cuotas obligatorias<span class="dot">.</span></div>
+  <div class="abs h1" style="left:90px;top:190px;width:900px;font-size:66px" id="s2h">Facturas por WhatsApp, email y en papel<span class="dot">.</span></div>
+  <div class="abs" style="left:240px;top:420px;width:600px;height:1150px;transform-origin:top center;transform:scale(.8)" id="s2w"><div class="phone" style="height:1150px" id="s2p"><div class="screen"><div class="notch"></div>
+    <div class="chat"><div class="top"><span></span>Clientes de la gestoría</div>
+      <div class="b" id="m1">Te paso las facturas por aquí 📸<small>09:02</small></div>
+      <div class="b" id="m2">Uy, la de la gasolina se me olvidó<small>09:15</small></div>
+      <div class="b" id="m3">¿Cuándo acaba el plazo del IVA?<small>09:31</small></div>
+      <div class="b" id="m4">La foto ha salido borrosa, ¿vale igual?<small>09:47</small></div>
+    </div>
+  </div></div></div>
+  <div class="abs cen" style="top:1420px" id="s2f"><span class="chip">Y luego, a buscarlas entre cientos de chats 😩</span></div>
 </div>
 
-<!-- S3 tienda -->
+<!-- S3 herramienta -->
 <div class="s" id="s3">
-  <div class="abs cen" style="top:170px" id="s3l"><span class="pill">Así podría ser la tuya</span></div>
+  <div class="abs cen" style="top:170px" id="s3l"><span class="pill">Tu propia app: Trimestra</span></div>
   <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center;transform:scale(.82)" id="s3w"><div class="phone" style="height:1150px" id="s3p"><div class="screen"><div class="notch"></div>
-    <div class="shop">
-      <div class="hd"><div class="lg">Brezo <span>flores</span></div><div class="cart" id="cart"><i></i><b id="cn">0</b></div></div>
-      <div class="hero"><div class="t">Ramos frescos a domicilio</div><div class="m">Pide hoy y elige día y hora de entrega</div></div>
-      <div class="grid">
-        <div class="pr" id="p1"><div class="im" style="background:#fdf2f8"><div class="fl" style="width:70px;height:70px;left:30px;top:30px;background:#f472b6"></div><div class="fl" style="width:56px;height:56px;left:92px;top:58px;background:#fbbf24"></div><div class="fl" style="width:46px;height:46px;left:52px;top:84px;background:#f472b6;opacity:.8"></div></div><div class="n">Ramo silvestre</div><div class="p">32 € <span id="add">Añadir</span></div></div>
-        <div class="pr"><div class="im" style="background:#fef2f2"><div class="fl" style="width:70px;height:70px;left:30px;top:30px;background:#dc2626"></div><div class="fl" style="width:56px;height:56px;left:92px;top:58px;background:#b91c1c"></div><div class="fl" style="width:46px;height:46px;left:52px;top:84px;background:#dc2626;opacity:.8"></div></div><div class="n">Rosas rojas</div><div class="p">45 € <span>Añadir</span></div></div>
-        <div class="pr"><div class="im" style="background:#f0fdf4"><div class="fl" style="width:70px;height:70px;left:30px;top:30px;background:#86efac"></div><div class="fl" style="width:56px;height:56px;left:92px;top:58px;background:#fde68a"></div><div class="fl" style="width:46px;height:46px;left:52px;top:84px;background:#86efac;opacity:.8"></div></div><div class="n">Centro de mesa</div><div class="p">38 € <span>Añadir</span></div></div>
-        <div class="pr"><div class="im" style="background:#ecfdf5"><div class="fl" style="width:70px;height:70px;left:30px;top:30px;background:#16a34a"></div><div class="fl" style="width:56px;height:56px;left:92px;top:58px;background:#4ade80"></div><div class="fl" style="width:46px;height:46px;left:52px;top:84px;background:#16a34a;opacity:.8"></div></div><div class="n">Planta de olivo</div><div class="p">29 € <span>Añadir</span></div></div>
-      </div>
-      <div class="sheet" id="sheet"><div class="t">Tu pedido</div><div class="r"><span>Ramo silvestre</span><span>32 €</span></div><div class="r"><span>Entrega</span><span>Sábado, 11:00</span></div><div class="pay" id="pay">Pagar con Apple Pay</div><div class="pay2">Pagar con tarjeta</div></div>
+    <div class="app scr" id="sa">
+      <div class="lg">Trimestra<span>.</span></div>
+      <div class="sub">Portal del cliente · 4.º trimestre</div>
+      <div class="up" id="upb"><div class="ic">+</div><div class="t">Subir factura</div><div class="m">Haz una foto o elige un PDF</div></div>
+      <div class="row"><div class="fi"></div><div class="n">Factura luz<em>Subida hoy</em></div><span class="tag ok">Recibida</span></div>
+      <div class="row"><div class="fi"></div><div class="n">Alquiler local<em>Subida ayer</em></div><span class="tag ok">Recibida</span></div>
+      <div class="row" id="newr"><div class="fi"></div><div class="n">Compra material<em>Ahora mismo</em></div><span class="tag ok">Recibida</span></div>
     </div>
-    <div class="toast" id="toast"><div class="ic">✓</div><div><div class="a">Pedido confirmado · 32 €</div><div class="b2">Te enviamos el resumen por email</div></div></div>
+    <div class="app scr" id="sb" style="opacity:0">
+      <div class="lg">Trimestra<span>.</span></div>
+      <div class="sub">Panel de la gestoría · cierre 4T</div>
+      <div class="dark"><div class="l">Clientes con todo entregado</div><div class="v" id="pv">38 de 52</div><div class="bar"><i id="pb" style="width:40%"></i></div></div>
+      <div class="row"><div class="n">Panadería del barrio<em>Todo entregado</em></div><span class="tag ok">Completo</span></div>
+      <div class="row"><div class="n">Taller de motos<em>Faltan 3 facturas</em></div><span class="tag rem" id="rt">Aviso enviado</span></div>
+      <div class="row"><div class="n">Bar de la plaza<em>Falta 1 factura</em></div><span class="tag rem" id="rt2">Aviso enviado</span></div>
+      <div class="row"><div class="n">Exportar a contabilidad<em>Todo ordenado por cliente</em></div><span class="tag free">Ver</span></div>
+    </div>
   </div></div></div>
-  <div class="abs cen" style="top:1255px" id="c1"><span class="chip"><b>✓</b> Vende las 24 horas</span></div>
-  <div class="abs cen" style="top:1350px" id="c2"><span class="chip"><b>✓</b> Avisos de pedido automáticos</span></div>
-  <div class="abs note cen" style="top:1470px">Ejemplo inventado, no es un cliente real</div>
+  <div class="abs cen" style="top:1250px" id="c1"><span class="chip"><b>✓</b> Facturas con una foto, desde el móvil</span></div>
+  <div class="abs cen" style="top:1345px" id="c2"><span class="chip"><b>✓</b> Recordatorios automáticos al cliente</span></div>
+  <div class="abs note cen" style="top:1460px">Ejemplo inventado, no es un cliente real</div>
 </div>
 
 <!-- S4 cierre -->
 <div class="s" id="s4">
-  <div class="abs h1" style="left:110px;top:330px;font-size:96px" id="e0">Skey<span class="dot">.</span></div>
-  <div class="abs h1" style="left:110px;top:480px;width:810px;font-size:74px;line-height:1.06" id="e1">Software y webs hechas para vender y ahorrar horas<span class="dot">.</span></div>
-  <div class="abs" style="left:110px;top:800px" id="e2">
-    <div class="chk" id="k1"><b>✓</b> Propuesta cerrada en 24h</div>
-    <div class="chk" id="k2"><b>✓</b> Tienda online desde 850 €</div>
-    <div class="chk" id="k3"><b>✓</b> Código y dominio 100% tuyos</div>
+  <div class="abs h1" style="left:110px;top:250px;width:860px;font-size:62px;line-height:1.08;color:#d1d5db" id="e00">Esto te lo construimos en Skey<span class="dot">.</span></div>
+  <div class="abs h1" style="left:110px;top:430px;font-size:96px" id="e0">Skey<span class="dot">.</span></div>
+  <div class="abs h1" style="left:110px;top:570px;width:810px;font-size:72px;line-height:1.06" id="e1">Software y webs hechas para vender y ahorrar horas<span class="dot">.</span></div>
+  <div class="abs" style="left:110px;top:880px" id="e2">
+    <div class="chk" id="k1"><b>✓</b> Hecha a medida de tu gestoría</div>
+    <div class="chk" id="k2"><b>✓</b> Presupuesto cerrado en 24h</div>
+    <div class="chk" id="k3"><b>✓</b> Código 100% tuyo</div>
   </div>
-  <div class="abs btn" style="left:110px;top:1080px" id="e3">Configurar mi proyecto →</div>
-  <div class="abs" style="left:110px;width:800px;top:1260px;text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em" id="e4">skey<span class="dot">.</span>es</div>
-  <div class="abs" style="left:110px;width:800px;top:1360px;text-align:center;font-size:32px;color:#6b7280" id="e5">Cuéntanos tu caso y te respondemos en 24h</div>
+  <div class="abs btn" style="left:110px;top:1150px" id="e3">Configurar mi proyecto →</div>
+  <div class="abs" style="left:110px;width:800px;top:1320px;text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em" id="e4">skey<span class="dot">.</span>es</div>
+  <div class="abs" style="left:110px;width:800px;top:1420px;text-align:center;font-size:32px;color:#6b7280" id="e5">Presupuesto cerrado por escrito en 24h</div>
 </div>
 
 <script>
-const S=[[0,3.2],[3.2,9.2],[9.2,14.4],[14.4,18.2]];
+const S=[[0,2.8],[2.8,7.2],[7.2,13.8],[13.8,18.2]];
 const cl=(x)=>Math.max(0,Math.min(1,x));
 const eo=(x)=>1-Math.pow(1-cl(x),3);
 const $=(id)=>document.getElementById(id);
 function rise(id,t,start,dur=.5,dist=60){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
 function pop(id,t,start,dur=.4){const k=eo((t-start)/dur);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
-function tap(id,t,at){$(id).style.transform=`scale(${1-.08*Math.sin(Math.PI*cl((t-at)/.3))})`;}
 window.setT=function(t){
   const L=S.length-1;
   S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));if(i==L)o=cl((t-a)/.3);}e.style.opacity=o;});
-  rise('s1b',t,0,.3);rise('s1h',t,.05,.45,80);rise('s1s',t,1.2,.5);
-  pop('s2l',t,3.25,.4);rise('st1',t,3.6,.5);rise('st2',t,4.9,.5);rise('st3',t,6.2,.5);rise('s2f',t,7.5,.5,30);
-  pop('s3l',t,9.25,.4);rise('s3p',t,9.2,.6,120);
-  tap('add',t,10.0);$('cn').textContent=t>=10.15?'1':'0';tap('cart',t,10.15);
-  const sh=eo((t-10.5)/.45);$('sheet').style.transform=`translateY(${(1-sh)*110}%)`;
-  tap('pay',t,11.6);
-  const tk=eo((t-12.0)/.4);const to=$('toast');to.style.opacity=tk;to.style.transform=`translateY(${(1-tk)*-60}px)`;
-  pop('c1',t,10.4);pop('c2',t,12.2);
-  rise('e0',t,14.45,.4);rise('e1',t,14.6,.5);
-  rise('k1',t,15.1,.35,30);rise('k2',t,15.35,.35,30);rise('k3',t,15.6,.35,30);
-  pop('e3',t,15.9,.4);rise('e4',t,16.15,.4,30);rise('e5',t,16.35,.4,30);
+  rise('s1b',t,0,.3);rise('s1h',t,.05,.45,80);rise('s1s',t,.9,.5);
+  rise('s2h',t,2.85,.45);rise('s2p',t,3.0,.6,120);
+  rise('m1',t,3.5,.3,30);rise('m2',t,4.1,.3,30);rise('m3',t,4.7,.3,30);rise('m4',t,5.3,.3,30);pop('s2f',t,6.0,.4);
+  pop('s3l',t,7.25,.4);rise('s3p',t,7.2,.6,120);
+  $('upb').style.transform=`scale(${1-.05*Math.sin(Math.PI*cl((t-8.4)/.35))})`;
+  rise('newr',t,8.9,.4,40);
+  const sw=eo((t-10.1)/.4);$('sa').style.opacity=1-sw;$('sb').style.opacity=sw;$('sb').style.transform=`translateX(${(1-sw)*80}px)`;
+  const pk=eo((t-10.6)/1.2);$('pb').style.width=(40+(73-40)*pk)+'%';$('pv').textContent=Math.round(21+(38-21)*pk)+' de 52';
+  pop('rt',t,11.4,.4);pop('rt2',t,11.7,.4);
+  pop('c1',t,8.2);pop('c2',t,10.8);
+  rise('e00',t,13.85,.4);rise('e0',t,14.3,.4);rise('e1',t,14.45,.5);
+  rise('k1',t,14.9,.35,30);rise('k2',t,15.15,.35,30);rise('k3',t,15.4,.35,30);
+  pop('e3',t,15.7,.4);rise('e4',t,15.95,.4,30);rise('e5',t,16.15,.4,30);
 };
 setT(0);
 </script></body></html>
