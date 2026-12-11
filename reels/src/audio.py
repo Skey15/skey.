@@ -51,7 +51,7 @@ def mezcla(vozwav, video, out):
     D = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     n = int(D * SR); vo, _ = sf.read(vozwav); vo = np.pad(vo, (0, max(0, n - len(vo))))[:n]; vo = vo / np.abs(vo).max() * .9
     env = np.convolve(np.abs(vo) > .02, np.ones(int(.3 * SR)) / int(.3 * SR), "same")
-    mix = vo + musica(D) * (.16 - .10 * np.clip(env * 3, 0, 1)); mix /= max(1, np.abs(mix).max() / .95)
+    mix = vo + musica(D) * (.20 - .11 * np.clip(env * 3, 0, 1)); mix /= max(1, np.abs(mix).max() / .95)
     sf.write(out + ".wav", mix.astype(np.float32), SR)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest",

@@ -3,7 +3,8 @@ Instalar:  pip install --break-system-packages piper-tts soundfile
 Modelos (GitHub, ~70-80 MB, descomprimir con tar xjf):
   https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-sharvard-medium.tar.bz2  (2 voces: --sid 0 / 1)
   https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-davefx-medium.tar.bz2
-Uso:  python3 voz_es.py guion.json salida.wav --modelo DIR [--sid 0] [--seed 7]
+Uso:  python3 voz_es.py guion.json salida.wav --modelo DIR [--sid 0] [--seed 7] [--escala 0.95] [--pausas 0.7]
+  --escala: duración de los fonemas (menos = más rápido; 0.95 ≈ ritmo de locutor de vídeo corto). --pausas: multiplica todas las pausas.
   guion.json = [ ["frase", "frase"], ["frase"], ... ]  -> una lista por escena; cada frase se dice como una oración.
   Las comas marcan pausas cortas de respiración (se alargan a 0,15-0,26 s); entre frases ~0,3 s; entre escenas ~0,45 s.
   Escribe "guasap" (WhatsApp), "iva" (IVA) y "tuercia punto com" para que lo pronuncie bien.
@@ -20,7 +21,7 @@ def trim(a, thr=.012):
     i = np.where(np.abs(a) > thr)[0]
     return a[max(0, i[0] - int(.02 * SR)): i[-1] + int(.06 * SR)] if len(i) else a
 
-def stretch_commas(a, n, rnd):
+def stretch_commas(a, n, rnd, pm=1.0):
     """Alarga las n pausas internas más largas (las de las comas) hasta 0,15-0,26 s."""
     if n == 0: return a
     hop = int(.01 * SR); fr = np.array([np.sqrt(np.mean(a[i:i + 2 * hop] ** 2)) for i in range(0, len(a) - 2 * hop, hop)])
@@ -36,12 +37,14 @@ def stretch_commas(a, n, rnd):
     out, last = [], 0
     for ln, i, j in runs:
         mid = (i + j) // 2 * hop; out.append(a[last:mid])
-        extra = max(0, rnd.uniform(.15, .26) - ln * hop / SR); out.append(np.zeros(int(extra * SR))); last = mid
+        extra = max(0, rnd.uniform(.15, .26) * pm - ln * hop / SR); out.append(np.zeros(int(extra * SR))); last = mid
     out.append(a[last:]); return np.concatenate(out)
 
 def main():
     g = json.load(open(sys.argv[1])); out = sys.argv[2]; a = sys.argv
     d = a[a.index("--modelo") + 1]; sid = int(a[a.index("--sid") + 1]) if "--sid" in a else None
+    esc = float(a[a.index("--escala") + 1]) if "--escala" in a else 1.05
+    pm = float(a[a.index("--pausas") + 1]) if "--pausas" in a else 1.0
     rnd = random.Random(int(a[a.index("--seed") + 1]) if "--seed" in a else 7)
     m = [f for f in os.listdir(d) if f.endswith(".onnx")][0]
     v = PiperVoice.load(f"{d}/{m}", config_path=f"{d}/{m}.json")
@@ -50,17 +53,17 @@ def main():
     for si, escena in enumerate(g):
         subs = []; s0 = t
         for fi, frase in enumerate(escena):
-            cfg = SynthesisConfig(speaker_id=sid, length_scale=rnd.uniform(1.02, 1.08), noise_scale=.7, noise_w_scale=.9)
+            cfg = SynthesisConfig(speaker_id=sid, length_scale=rnd.uniform(esc - .03, esc + .03), noise_scale=.7, noise_w_scale=.9)
             buf = io.BytesIO()
             with wave.open(buf, "wb") as w: v.synthesize_wav(frase, w, syn_config=cfg)
             buf.seek(0); x, sr = sf.read(buf); x = trim(resample(x, sr))
-            x = stretch_commas(x, frase.count(","), rnd)
+            x = stretch_commas(x, frase.count(","), rnd, pm)
             subs.append([round(t, 2), round(t + len(x) / SR, 2)]); parts.append(x); t += len(x) / SR
             if fi < len(escena) - 1:
-                p = rnd.uniform(.26, .34); parts.append(np.zeros(int(p * SR))); t += p
+                p = rnd.uniform(.26, .34) * pm; parts.append(np.zeros(int(p * SR))); t += p
         info.append([round(s0, 2), round(t, 2), subs])
         if si < len(g) - 1:
-            p = rnd.uniform(.4, .5); parts.append(np.zeros(int(p * SR))); t += p
+            p = rnd.uniform(.4, .5) * pm; parts.append(np.zeros(int(p * SR))); t += p
     y = np.concatenate(parts); y = y / np.abs(y).max() * .9
     sf.write(out, y.astype(np.float32), SR); json.dump(info, open(out.replace(".wav", ".json"), "w"))
     print("total", round(t, 2))

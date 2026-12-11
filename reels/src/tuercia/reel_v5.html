@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-family:"Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(900px 700px at 85% 6%,rgba(29,78,216,.38),transparent 60%),
+ radial-gradient(800px 800px at 5% 95%,rgba(29,78,216,.22),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,#0b1626}
+.s{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.h1{font-weight:800;letter-spacing:-.045em;line-height:1.03}
+.acc{color:#60a5fa}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:16px 30px;border:2px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);font-size:34px;font-weight:600;color:#e5e7eb}
+.logo{display:inline-flex;align-items:center;gap:22px;font-weight:800;letter-spacing:-.04em}
+.pill{display:inline-block;padding:18px 36px;border-radius:999px;background:#1D4ED8;font-size:38px;font-weight:700;box-shadow:0 0 50px rgba(29,78,216,.7)}
+.chip{display:inline-flex;gap:14px;align-items:center;padding:18px 30px;border-radius:999px;background:rgba(12,22,40,.94);border:2px solid rgba(255,255,255,.14);font-size:34px;font-weight:600;white-space:nowrap}
+.chip b{color:#60a5fa}
+.note{font-size:24px;color:#7b8798;text-align:center}
+.cen{left:0;width:1080px;text-align:center}
+.pain{font-size:44px;font-weight:600;color:#cbd5e1;display:flex;gap:22px;align-items:center;margin-bottom:26px}
+.pain i{font-style:normal;width:56px;height:56px;border-radius:50%;background:rgba(239,68,68,.15);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:none}
+/* panel */
+.dev{width:840px;border-radius:44px;background:#0f172a;border:3px solid #2a3550;box-shadow:0 0 0 10px #111a2e,0 40px 140px rgba(29,78,216,.45);padding:18px;overflow:hidden}
+.scr{background:#F6F7F9;border-radius:30px;overflow:hidden;color:#0F172A;padding:28px 28px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top .u{font-size:26px;font-weight:700;color:#475569}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.k{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.k b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em}
+.k span{font-size:21px;color:#64748b;font-weight:600}
+.k.hl{background:#1D4ED8;color:#fff}.k.hl span{color:#dbe4ff}
+.sec{font-size:24px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin:18px 4px 12px}
+.row{background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:12px;display:flex;align-items:center;gap:20px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.pl{flex:none;font-size:22px;font-weight:800;border:3px solid #0F172A;border-radius:10px;padding:6px 10px;letter-spacing:.04em;background:#fff}
+.row .n{flex:1;font-size:28px;font-weight:700}
+.row .n em{display:block;font-style:normal;font-size:21px;color:#64748b;font-weight:500;margin-top:3px}
+.tag{font-size:21px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.t1{background:#dbeafe;color:#1d4ed8}.t2{background:#fef3c7;color:#b45309}.t3{background:#dcfce7;color:#15803d}
+/* presupuesto */
+.bud{background:#fff;border-radius:22px;padding:26px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.bl{display:flex;justify-content:space-between;font-size:27px;padding:12px 0;border-bottom:2px solid #eef1f5}
+.bl.tot{font-weight:800;font-size:32px;border:0;padding-top:16px}
+.bbtn{margin-top:14px;text-align:center;background:#1D4ED8;color:#fff;font-size:28px;font-weight:700;padding:20px;border-radius:16px}
+/* whatsapp */
+.phone{width:620px;height:1060px;border-radius:80px;background:#0b0c10;border:3px solid #2a2d36;box-shadow:0 0 0 12px #121318,0 40px 140px rgba(29,78,216,.45);padding:22px;overflow:hidden}
+.screen{width:100%;height:100%;border-radius:60px;overflow:hidden;position:relative}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:170px;height:46px;border-radius:30px;background:#000;z-index:5}
+.chat{background:#ece5dd;height:100%;padding:156px 26px 26px;display:flex;flex-direction:column;gap:22px}
+.chat .hd{position:absolute;top:0;left:0;right:0;height:132px;background:#1f2c34;display:flex;align-items:flex-end;padding:0 30px 18px;gap:16px;color:#fff;font-size:29px;font-weight:600}
+.chat .hd span{width:50px;height:50px;border-radius:12px;background:#1D4ED8;display:flex;align-items:center;justify-content:center}
+.b{max-width:86%;padding:20px 24px;border-radius:24px;font-size:30px;line-height:1.28;color:#111;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.08)}
+.b.me{align-self:flex-end;background:#d9fdd3}
+.b small{display:block;text-align:right;font-size:20px;color:#8a8f98;margin-top:6px}
+.chk{font-size:42px;color:#e2e8f0;display:flex;gap:22px;align-items:center;margin-bottom:26px;font-weight:500}.chk b{color:#60a5fa}
+.btn{display:flex;justify-content:center;align-items:center;width:800px;height:120px;border-radius:30px;background:#1D4ED8;font-size:44px;font-weight:700;box-shadow:0 0 70px rgba(29,78,216,.7)}
+
+.cap{position:absolute;left:90px;width:900px;top:1420px;text-align:center;opacity:0}
+.cap span{display:inline;background:rgba(5,10,20,.82);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:10px 22px;border-radius:18px;font-size:52px;font-weight:800;line-height:1.5;letter-spacing:-.01em}
+.cap b{color:#60a5fa}
+.call{width:820px;display:flex;align-items:center;gap:26px;padding:26px 30px;border-radius:30px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);margin-bottom:20px}
+.call .ic{width:76px;height:76px;border-radius:50%;background:rgba(239,68,68,.18);display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+.call .tx{font-size:38px;font-weight:700}.call .tx em{display:block;font-style:normal;font-size:28px;color:#94a3b8;font-weight:500;margin-top:4px}
+.call .h{margin-left:auto;font-size:28px;color:#f87171;font-weight:700}
+.big{font-size:150px}
+.lbtn{font-size:24px;font-weight:800;padding:12px 20px;border-radius:14px;background:#16a34a;color:#fff;white-space:nowrap}
+.cursor{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0}
+.notif{position:absolute;left:40px;right:40px;top:120px;background:rgba(255,255,255,.96);border-radius:30px;padding:22px 24px;display:flex;gap:18px;color:#111;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:6}
+.notif .ap{width:64px;height:64px;border-radius:16px;background:#25D366;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px}
+.notif .t{font-size:24px;font-weight:800}.notif .m{font-size:25px;line-height:1.3;margin-top:4px}
+
+.dev{width:820px}
+.scr{padding:30px 30px 32px}
+.row .n{font-size:30px}.row .n em{font-size:23px}
+.pl{font-size:24px}
+.tag{font-size:22px}
+.ttl{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.sub2{font-size:24px;color:#64748b;font-weight:600;margin-top:4px}
+.chipst{display:inline-block;font-size:24px;font-weight:800;padding:10px 18px;border-radius:999px}
+.slot{display:flex;gap:20px;align-items:center;margin-bottom:14px}
+.slot .h{width:96px;font-size:28px;font-weight:800;color:#334155;flex:none}
+.slot .row{flex:1;margin:0}
+.slot .free{flex:1;border:3px dashed #cbd5e1;border-radius:20px;padding:22px;font-size:26px;color:#94a3b8;font-weight:700;text-align:center}
+.tl{position:relative;padding-left:56px;margin-top:10px}
+.tl .it{position:relative;padding:14px 0 22px}
+.tl .it:before{content:"";position:absolute;left:-41px;top:52px;bottom:-14px;width:4px;background:#e2e8f0}
+.tl .it:last-child:before{display:none}
+.tl .dt{position:absolute;left:-56px;top:12px;width:34px;height:34px;border-radius:50%;border:4px solid #cbd5e1;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+.tl .dt.ok{background:#16a34a;border-color:#16a34a}
+.tl .dt.cur{border-color:#1D4ED8;box-shadow:0 0 0 6px rgba(29,78,216,.18)}
+.tl .a{font-size:30px;font-weight:800}.tl .tb{font-size:23px;color:#64748b;margin-top:4px;font-weight:500}
+.tl .it.off .a{color:#94a3b8}
+.bl{font-size:28px}
+.bl.tot{font-size:36px}
+.bbtns{display:flex;gap:14px;margin-top:18px}
+.bbtns div{flex:1;text-align:center;font-size:26px;font-weight:700;padding:18px;border-radius:16px}
+.pit{position:absolute;width:330px;padding:30px 28px;background:#fde68a;color:#3b2f0b;font-size:36px;font-weight:700;line-height:1.2;box-shadow:0 18px 40px rgba(0,0,0,.45);font-style:italic}
+.pit:before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(255,255,255,.45)}
+.miss{position:absolute;display:inline-flex;align-items:center;gap:18px;padding:20px 30px;border-radius:999px;background:rgba(239,68,68,.16);border:2px solid rgba(239,68,68,.5);font-size:38px;font-weight:800;color:#fecaca}
+</style></head><body>
+<div id="bg"></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D4ED8"/><path d="M16 6.5 24.2 11.25v9.5L16 25.5l-8.2-4.75v-9.5L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="none" stroke="#fff" stroke-width="2.2"/></symbol></defs></svg>
+
+<!-- S1 dolor -->
+<div class="s" id="s1">
+  <div class="abs h1" style="left:90px;top:220px;width:840px;font-size:118px" id="a1">¿Tu taller sigue con libreta<span class="acc">?</span></div>
+  <div class="pit" id="a2" style="left:110px;top:640px;transform:rotate(-6deg)">Llamar a<br>3456 JKL</div>
+  <div class="pit" id="a3" style="left:520px;top:700px;background:#fbcfe8;transform:rotate(5deg)">¿Pastillas<br>5678 BCD?</div>
+  <div class="pit" id="a4" style="left:250px;top:960px;background:#bfdbfe;transform:rotate(-2deg)">Revisión jueves ¿a qué hora?</div>
+  <div class="miss" id="a5" style="left:330px;top:1220px">📞 3 llamadas perdidas</div>
+</div>
+
+<!-- S2 tablero de hoy -->
+<div class="s" id="s2">
+  <div class="abs cen" style="top:170px" id="b0"><span class="logo" style="font-size:76px"><svg width="88" height="88"><use href="#lg"/></svg>Tuercia</span></div>
+  <div class="abs" style="left:110px;top:320px;transform-origin:50% 40%" id="b1"><div class="dev"><div class="scr">
+    <div class="top"><div class="logo" style="font-size:36px;color:#0F172A"><svg width="46" height="46"><use href="#lg"/></svg>Hoy</div><div class="u">Recepción</div></div>
+    <div class="kp"><div class="k"><b>6</b><span>Citas</span></div><div class="k"><b>4</b><span>En el taller</span></div><div class="k"><b>1</b><span>Esperando OK</span></div><div class="k hl"><b>2</b><span>Listos</span></div></div>
+    <div class="sec">Citas de hoy</div>
+    <div class="row"><div class="pl">1234 KLM</div><div class="n">Revisión 30.000 km<em>9:00</em></div><span class="tag t1">Cita</span></div>
+    <div class="sec">En el taller</div>
+    <div class="row"><div class="pl">9012 FGH</div><div class="n">Diagnosis motor<em>Mecánico: Luis</em></div><span class="tag t2">En curso</span></div>
+    <div class="sec">Listos</div>
+    <div class="row"><div class="pl">3456 JKL</div><div class="n">Neumáticos<em>Avisado por WhatsApp</em></div><span class="tag t3">Listo ✓</span></div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1320px">Datos de ejemplo</div>
+</div>
+
+<!-- S3 cita por WhatsApp -->
+<div class="s" id="s3">
+  <div class="abs" style="left:230px;top:150px" id="c0"><div class="phone" style="height:1130px"><div class="screen"><div class="notch"></div>
+    <div class="chat"><div class="hd"><span><svg width="34" height="34"><use href="#lg"/></svg></span>Taller · Asistente</div>
+      <div class="b me" id="m1">Hola, me pitan los frenos. ¿Tenéis hueco esta semana?<small>12:02</small></div>
+      <div class="b" id="m2">¡Hola! El jueves hay hueco a las 9:00 o a las 12:30. ¿Cuál te viene mejor?<small>12:02</small></div>
+      <div class="b me" id="m3">A las 12:30 👍<small>12:03</small></div>
+      <div class="b" id="m4">Hecho ✅ Jueves a las 12:30. Te recordaremos la cita el día antes.<small>12:03</small></div>
+    </div></div></div></div>
+  <div class="abs note cen" style="top:1320px">Conversación de ejemplo</div>
+</div>
+
+<!-- S4 agenda -->
+<div class="s" id="s4">
+  <div class="abs" style="left:110px;top:250px" id="d0"><div class="dev"><div class="scr">
+    <div class="top"><div><div class="ttl">Agenda · Jueves</div><div class="sub2">Huecos según la capacidad del taller</div></div><span class="chipst" style="background:#dbeafe;color:#1d4ed8" id="cap1">2 de 4 huecos</span></div>
+    <div class="slot"><div class="h">9:00</div><div class="row"><div class="pl">1234 KLM</div><div class="n">Revisión 30.000 km<em>Mecánico: Ana</em></div></div></div>
+    <div class="slot"><div class="h">10:30</div><div class="row"><div class="pl">9012 FGH</div><div class="n">Diagnosis motor<em>Mecánico: Luis</em></div></div></div>
+    <div class="slot"><div class="h">12:30</div><div style="flex:1;position:relative;height:118px"><div class="free" id="fr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Hueco libre</div><div class="row" id="nw" style="position:absolute;inset:0;opacity:0"><div class="pl">5678 BCD</div><div class="n">Cambio de pastillas<em>Pedida por WhatsApp</em></div><span class="tag t1">Nueva</span></div></div></div>
+    <div class="slot"><div class="h">16:00</div><div class="free">Hueco libre</div></div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1320px">Datos de ejemplo</div>
+</div>
+
+<!-- S5 orden de reparación -->
+<div class="s" id="s5">
+  <div class="abs" style="left:110px;top:200px" id="o0"><div class="dev"><div class="scr">
+    <div class="sub2" style="text-transform:uppercase;letter-spacing:.06em">Orden de reparación</div>
+    <div class="top" style="margin-top:10px"><div style="display:flex;gap:18px;align-items:center"><div class="pl" style="font-size:28px">5678 BCD</div><div class="ttl" style="font-size:36px">Cambio de pastillas</div></div></div>
+    <div class="sub2" style="margin:-6px 0 14px">Mecánico: Luis · Recepción: Marta</div>
+    <div class="tl">
+      <div class="it" id="h1"><div class="dt ok">✓</div><div class="a">Coche recibido</div><div class="tb">12:35 · Marta</div></div>
+      <div class="it" id="h2"><div class="dt ok">✓</div><div class="a">Diagnóstico</div><div class="tb">13:05 · Luis · Pastillas delanteras gastadas</div></div>
+      <div class="it" id="h3"><div class="dt cur"></div><div class="a">Presupuesto enviado</div><div class="tb">13:20 · Esperando OK del cliente</div></div>
+      <div class="it off" id="h4"><div class="dt"></div><div class="a">En reparación</div></div>
+      <div class="it off" id="h5"><div class="dt"></div><div class="a">Listo para entregar</div></div>
+    </div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1320px">Datos de ejemplo</div>
+</div>
+
+<!-- S6 presupuesto -->
+<div class="s" id="s6">
+  <div class="abs" style="left:110px;top:260px" id="q0"><div class="dev"><div class="scr">
+    <div class="top"><div><div class="ttl">Presupuesto</div><div class="sub2">5678 BCD · Cambio de pastillas</div></div><span class="chipst" id="st" style="background:#fef3c7;color:#b45309">Esperando OK</span></div>
+    <div class="bud">
+      <div class="bl" id="r1"><span>Pastillas de freno delanteras</span><span>64,00 €</span></div>
+      <div class="bl" id="r2"><span>Mano de obra (1 h)</span><span>45,00 €</span></div>
+      <div class="bl" id="r3"><span>Base imponible</span><span>109,00 €</span></div>
+      <div class="bl" id="r4"><span>IVA (21 %)</span><span>22,89 €</span></div>
+      <div class="bl tot" id="r5"><span>Total</span><span>131,89 €</span></div>
+      <div class="bbtns"><div style="background:#eef2f7;color:#0F172A">Imprimir</div><div style="background:#1D4ED8;color:#fff">Enviar al cliente</div></div>
+    </div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1320px">Importes de ejemplo</div>
+</div>
+
+<!-- S7 marcar listo -->
+<div class="s" id="s7">
+  <div class="abs" style="left:110px;top:380px;transform-origin:50% 50%" id="k0"><div class="dev"><div class="scr">
+    <div class="top"><div class="logo" style="font-size:36px;color:#0F172A"><svg width="46" height="46"><use href="#lg"/></svg>En el taller</div><div class="u">Luis</div></div>
+    <div class="row"><div class="pl">9012 FGH</div><div class="n">Diagnosis motor<em>Mecánico: Luis</em></div><span class="tag t2">En curso</span></div>
+    <div class="row" id="rw"><div class="pl">5678 BCD</div><div class="n">Cambio de pastillas<em id="rwm">Aprobado por el cliente</em></div><span class="tag t2" id="rwt">En reparación</span><span class="lbtn" id="rwb">Marcar listo</span></div>
+  </div></div></div>
+  <div class="cursor" id="cur"></div>
+  <div class="abs note cen" style="top:1320px">Datos de ejemplo</div>
+</div>
+
+<!-- S8 aviso -->
+<div class="s" id="s8">
+  <div class="abs" style="left:230px;top:150px" id="w1"><div class="phone" style="height:1130px"><div class="screen" style="background:linear-gradient(160deg,#1e3a5f,#0f172a)"><div class="notch"></div>
+    <div class="abs cen" style="top:230px;width:576px;font-size:150px;font-weight:300;letter-spacing:-.03em">17:40</div>
+    <div class="abs cen" style="top:420px;width:576px;font-size:30px;color:#cbd5e1">jueves</div>
+    <div class="notif" id="nt" style="top:520px"><div class="ap">💬</div><div><div class="t">WhatsApp · Taller</div><div class="m">✅ Tu coche 5678 BCD ya está listo. Puedes pasar a recogerlo.</div></div></div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1320px">Mensaje de ejemplo</div>
+</div>
+
+<!-- S9 piloto -->
+<div class="s" id="s9">
+  <div class="abs" style="left:90px;top:330px" id="p0"><span class="badge">🚀 Programa piloto</span></div>
+  <div class="abs h1" style="left:90px;top:450px;width:830px;font-size:104px" id="p1">Buscamos los primeros talleres<span class="acc">.</span></div>
+  <div class="abs" style="left:90px;top:820px;width:830px" id="p2">
+    <div class="chk" id="g1"><b>✓</b> Gratis mientras dure el piloto</div>
+    <div class="chk" id="g2"><b>✓</b> Te lo dejamos funcionando</div>
+    <div class="chk" id="g3"><b>✓</b> Conectamos tu WhatsApp por ti</div>
+  </div>
+</div>
+
+<!-- S10 cierre -->
+<div class="s" id="s10">
+  <div class="abs" style="left:120px;top:380px" id="e0"><span class="logo" style="font-size:110px"><svg width="128" height="128"><use href="#lg"/></svg>Tuercia</span></div>
+  <div class="abs h1" style="left:120px;top:580px;width:840px;font-size:70px;line-height:1.1" id="e1">El taller, en orden<span class="acc">.</span><br>Los clientes, avisados<span class="acc">.</span></div>
+  <div class="abs btn" style="left:120px;top:880px" id="e3">Empezar gratis →</div>
+  <div class="abs" style="left:120px;width:800px;top:1060px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-.03em" id="e4">tuercia.com</div>
+  <div class="abs" style="left:120px;width:800px;top:1160px;text-align:center;font-size:32px;color:#7b8798" id="e5">Ordenador, tablet y móvil · Sin instalar nada</div>
+</div>
+
+<div class="cap" id="cap"><span id="capt"></span></div>
+<script>
+const V=[[0.3, 3.07, [[0.3, 3.07]]], [3.39, 7.0, [[3.39, 7.0]]], [7.31, 12.57, [[7.31, 8.48], [8.66, 12.57]]], [12.86, 15.86, [[12.86, 15.86]]], [16.15, 21.31, [[16.15, 18.29], [18.52, 21.31]]], [21.59, 26.9, [[21.59, 23.14], [23.33, 26.9]]], [27.19, 29.56, [[27.19, 29.56]]], [29.87, 32.06, [[29.87, 32.06]]], [32.35, 37.72, [[32.35, 34.17], [34.36, 37.72]]], [38.02, 39.84, [[38.02, 39.84]]]];
+const END=V[V.length-1][1]+2.3;
+const TAP=V[6][1]-.45-(V[6][0]-.12), APP=(V[5][2]?V[5][2][V[5][2].length-1][1]:V[5][1])-.6-(V[5][0]-.12), PIL=(V[8][2]&&V[8][2].length>1?V[8][2][1][0]:V[8][0]+2)-(V[8][0]-.12);
+const CT=[["¿Tu taller sigue con <b>libreta, llamadas y pósits</b>?"],
+["Te enseñamos cómo va un coche en <b>Tuercia</b>,|de la cita a la entrega."],
+["<b>Primero, la cita.</b>","El cliente escribe por <b>WhatsApp</b>…|…y el asistente le ofrece un hueco libre."],
+["La cita entra sola en la <b>agenda</b>,|sin solapes."],
+["<b>Segundo, la orden de reparación.</b>","Qué se hace, quién lo hace|y en qué punto está."],
+["<b>Tercero, el presupuesto.</b>","Piezas, mano de obra e IVA…|…listo para que el cliente lo apruebe."],
+["Y al terminar, lo marcas como <b>listo</b>."],
+["El cliente recibe el <b>aviso</b> al momento."],
+["Buscamos los <b>primeros talleres</b>.","Durante el piloto es <b>gratis</b>,|y te lo dejamos funcionando."],
+["Entra en <b>tuercia.com</b>"]];
+// un subtítulo por frase; "|" parte la frase en dos, en proporción al texto
+const CAPS=[];CT.forEach((fr,i)=>{const sub=V[i][2];fr.forEach((f,j)=>{const a=sub[j][0],b=sub[j][1];const ch=f.split('|');const len=ch.map(x=>x.replace(/<[^>]+>/g,'').length);const tot=len.reduce((x,y)=>x+y,0);let s=a;ch.forEach((x,k)=>{const last=k==ch.length-1;const e=last?(j<fr.length-1?sub[j+1][0]:b+.12):s+(b-a)*len[k]/tot;CAPS.push([s,e,x]);s=e;});});});
+const WA=(V[2][2].length>1?V[2][2][1][0]:V[2][0])-(V[2][0]-.12);
+const S=V.map((v,i)=>[i==0?0:v[0]-.12, i==V.length-1?END:V[i+1][0]-.12]);
+const cl=(x)=>Math.max(0,Math.min(1,x));
+const eo=(x)=>1-Math.pow(1-cl(x),3);
+const eio=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=(id)=>document.getElementById(id);
+function rise(id,t,s,d=.45,dist=60){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
+function pop(id,t,s,d=.35){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
+window.setT=function(t){
+  const L=S.length-1;
+  S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.22),cl((b-t)/.18));if(i==0)o=Math.min(1,cl((b-t)/.18));if(i==L)o=cl((t-a)/.22);}e.style.opacity=o;});
+  let c=CAPS.find(([a,b])=>t>=a&&t<b);const ce=$('cap');
+  if(c){$('capt').innerHTML=c[2];ce.style.opacity=Math.min(cl((t-c[0])/.1),cl((c[1]-t)/.08));}else ce.style.opacity=0;
+  let u;
+  // S1
+  u=t-S[0][0];rise('a1',u,0,.3,40);
+  [['a2',-6],['a3',5],['a4',-2]].forEach(([id,r],i)=>{const k=eo((u-.35-i*.35)/.3);const e=$(id);e.style.opacity=k;e.style.transform=`rotate(${r}deg) scale(${1.3-.3*k})`;});
+  {const k=eo((u-1.5)/.3);const e=$('a5');e.style.opacity=k;e.style.transform=`translateX(${(u>1.5&&u<2.2)?Math.sin(u*80)*7:0}px)`;}
+  // S2
+  u=t-S[1][0];pop('b0',u,0,.3);rise('b1',u,0,.45,90);$('b1').style.transform+=` scale(${1+.04*cl(u/3)})`;
+  // S3
+  u=t-S[2][0];rise('c0',u,0,.45,90);rise('m1',u,Math.max(.3,WA-1.0),.25,30);rise('m2',u,WA+1.1,.25,30);rise('m3',u,WA+2.1,.25,30);rise('m4',u,WA+2.7,.25,30);
+  // S4
+  u=t-S[3][0];rise('d0',u,0,.4,80);
+  {const k=eo((u-.45)/.35);$('nw').style.opacity=k;$('nw').style.transform=`translateX(${(1-k)*80}px)`;$('fr').style.opacity=1-k;
+   $('nw').style.boxShadow=k>0?`0 0 0 ${5*k}px rgba(29,78,216,.35)`:'';$('cap1').textContent=u>.6?'3 de 4 huecos':'2 de 4 huecos';}
+  // S5
+  u=t-S[4][0];rise('o0',u,0,.4,80);['h1','h2','h3','h4','h5'].forEach((id,i)=>rise(id,u,.5+i*.45,.3,25));
+  // S6
+  u=t-S[5][0];rise('q0',u,0,.4,80);['r1','r2','r3','r4','r5'].forEach((id,i)=>rise(id,u,.35+i*.3,.25,20));
+  {const ap=u>APP;const st=$('st');st.textContent=ap?'Aprobado por el cliente ✓':'Esperando OK';st.style.background=ap?'#dcfce7':'#fef3c7';st.style.color=ap?'#15803d':'#b45309';
+   st.style.transform=`scale(${1+.12*Math.sin(Math.PI*cl((u-APP)/.3))})`;}
+  // S7
+  u=t-S[6][0];rise('k0',u,0,.35,70);
+  {const cu=$('cur');const done=u>=TAP;
+   if(!done){const r=$('rwb').getBoundingClientRect();if(r.width){cu.style.left=(r.left+r.width*.55-35)+'px';cu.style.top=(r.top+r.height*.6-35+(1-eo((u-(TAP-1.0))/.5))*120)+'px';}}
+   cu.style.opacity=cl((u-(TAP-1.0))/.2)*cl((TAP+.65-u)/.2);cu.style.transform=`scale(${1-.25*Math.sin(Math.PI*cl((u-(TAP-.2))/.3))})`;
+   $('rwb').style.display=done?'none':'';$('rwt').style.display=done?'':'none';$('rwt').className='tag t3';$('rwt').textContent='Listo ✓';
+   $('rwm').textContent=done?'Avisado por WhatsApp':'Presupuesto aprobado ✓';$('rw').style.boxShadow=done?`0 0 0 ${5*eo((u-TAP)/.3)}px rgba(22,163,74,.4)`:'';}
+  // S8
+  u=t-S[7][0];rise('w1',u,0,.4,80);{const n=eo((u-.35)/.35);$('nt').style.opacity=n;$('nt').style.transform=`translateY(${(1-n)*-60}px) scale(${.92+.08*n})`;}
+  // S9
+  u=t-S[8][0];rise('p0',u,0,.3);rise('p1',u,.1,.4,70);rise('g1',u,PIL,.3,30);rise('g2',u,PIL+1.3,.3,30);rise('g3',u,PIL+2.1,.3,30);
+  // S10
+  u=t-S[9][0];rise('e0',u,0,.35);rise('e1',u,.15,.4);pop('e3',u,.45,.35);rise('e4',u,.65,.35,30);rise('e5',u,.85,.35,30);
+};
+setT(0);
+</script></body></html>
