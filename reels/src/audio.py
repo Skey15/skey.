@@ -37,7 +37,17 @@ def musica(D):
     mus = pad * .5 + k * .5; mus /= np.abs(mus).max()
     return mus * np.minimum(1, t / 1.0) * np.minimum(1, (D - t) / 1.5)
 
+def fx(vozwav):
+    """Voz más natural: limpia graves, da presencia, compresión suave y un poco de sala."""
+    o = vozwav.replace(".wav", "_fx.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vozwav, "-af",
+                    "highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2.5,"
+                    "acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120,aecho=0.9:0.6:18|32:0.06|0.04",
+                    "-ar", str(SR), o], check=True)
+    return o
+
 def mezcla(vozwav, video, out):
+    vozwav = fx(vozwav)
     D = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     n = int(D * SR); vo, _ = sf.read(vozwav); vo = np.pad(vo, (0, max(0, n - len(vo))))[:n]; vo = vo / np.abs(vo).max() * .9
     env = np.convolve(np.abs(vo) > .02, np.ones(int(.3 * SR)) / int(.3 * SR), "same")
