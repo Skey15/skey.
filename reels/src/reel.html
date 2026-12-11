@@ -23,123 +23,117 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c;font-fam
 .chip b{color:#3B82F6}
 .note{font-size:24px;color:#6b7280;text-align:center}
 .cen{left:0;width:1080px;text-align:center}
-/* chat */
-.chat{background:#ece5dd;height:100%;padding:150px 26px 26px;display:flex;flex-direction:column;gap:22px}
-.chat .top{position:absolute;top:0;left:0;right:0;height:128px;background:#1f2c34;display:flex;align-items:flex-end;padding:0 30px 16px;gap:16px;color:#fff;font-size:28px;font-weight:600}
-.chat .top span{width:46px;height:46px;border-radius:50%;background:#64748b}
-.b{max-width:86%;padding:20px 24px;border-radius:24px;font-size:30px;line-height:1.25;color:#111;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.08)}
-.b small{display:block;text-align:right;font-size:20px;color:#8a8f98;margin-top:6px}
-/* app */
-.app{background:#f6f7fb;height:100%;color:#0f172a;padding:100px 34px 30px}
-.app h3{font-size:44px;font-weight:800;letter-spacing:-.03em}
-.app .sub{font-size:26px;color:#64748b;margin:6px 0 26px}
-.row{background:#fff;border-radius:26px;padding:24px 22px;margin-bottom:18px;display:flex;align-items:center;gap:18px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
-.row .t{font-size:30px;font-weight:800;width:92px}
-.row .n{flex:1;font-size:27px;font-weight:600}
-.row .n em{display:block;font-style:normal;font-size:22px;color:#64748b;font-weight:500;margin-top:4px}
-.tag{font-size:20px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
-.ok{background:#dcfce7;color:#15803d}.rem{background:#dbeafe;color:#1d4ed8}.free{background:#f1f5f9;color:#475569}.warn{background:#fef3c7;color:#b45309}
-.dark{background:#0f172a;color:#fff;border-radius:28px;padding:28px;margin-bottom:18px}
-.dark .l{font-size:24px;color:#94a3b8}.dark .v{font-size:40px;font-weight:800;margin-top:6px}
-.bar{height:16px;border-radius:9px;background:#1e293b;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#3B82F6;border-radius:9px}
-.card2{background:#fff;border-radius:28px;padding:26px 28px;margin-bottom:18px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
-.card2 .l{font-size:23px;color:#64748b;font-weight:600}
-.card2 .v{font-size:34px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-.card2 .m{font-size:24px;color:#475569;margin-top:4px}
-.abtn{background:#3B82F6;color:#fff;border-radius:22px;text-align:center;font-size:30px;font-weight:700;padding:24px;margin-top:6px}
-.btn{display:flex;justify-content:center;align-items:center;gap:18px;width:800px;height:120px;border-radius:30px;background:#3B82F6;font-size:42px;font-weight:700;box-shadow:0 0 70px rgba(59,130,246,.5)}
+
+.strike{position:absolute;height:14px;background:#ef4444;border-radius:8px;box-shadow:0 0 30px rgba(239,68,68,.6)}
+.stamp{display:inline-block;padding:12px 30px;border:5px solid #ef4444;color:#ef4444;border-radius:18px;font-size:60px;font-weight:900;letter-spacing:.06em;transform:rotate(-8deg)}
+.step{width:820px;display:flex;gap:30px;align-items:flex-start;padding:34px 36px;border-radius:34px;background:rgba(20,22,30,.9);border:2px solid rgba(255,255,255,.12)}
+.step .n{flex:none;width:84px;height:84px;border-radius:50%;background:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;box-shadow:0 0 30px rgba(59,130,246,.6)}
+.step .k{font-size:50px;font-weight:800;letter-spacing:-.03em}
+.step .k small{font-size:32px;color:#9ca3af;font-weight:600;letter-spacing:0}
+.step .d{font-size:34px;color:#cbd5e1;line-height:1.28;margin-top:8px}
+.vline{position:absolute;left:131px;width:6px;border-radius:3px;background:linear-gradient(#3B82F6,rgba(59,130,246,.2));transform-origin:top}
 .chk{font-size:40px;color:#d1d5db;display:flex;gap:20px;align-items:center;margin-bottom:22px}.chk b{color:#3B82F6}
-/* web inmobiliaria */
-.web{background:#faf8f5;color:#1f2420;position:absolute;left:0;top:0;width:100%}
-.wnav{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px;background:#fff;border-bottom:1px solid #ece7df}
-.wlogo{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#1f3a2e}
-.wlogo span{color:#c2703d}
-.wcta{font-size:22px;font-weight:700;background:#1f3a2e;color:#fff;padding:12px 20px;border-radius:999px}
-.whero{margin:22px;border-radius:34px;padding:40px 32px 34px;background:linear-gradient(150deg,#f3e6d6,#e6cfb4);position:relative;overflow:hidden}
-.whero .em{position:absolute;right:22px;top:22px;font-size:72px}
-.whero .k{font-size:21px;font-weight:700;color:#9a5528;text-transform:uppercase;letter-spacing:.08em}
-.whero h4{font-size:50px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px;width:380px}
-.whero p{font-size:24px;color:#5b5147;line-height:1.3;width:440px}
-.seg{display:flex;gap:12px;margin-top:24px}
-.seg span{flex:1;text-align:center;font-size:23px;font-weight:700;padding:16px 0;border-radius:16px;background:rgba(255,255,255,.7);color:#5b5147}
-.seg span.on{background:#1f3a2e;color:#fff}
+.btn{display:flex;justify-content:center;align-items:center;gap:18px;width:800px;height:120px;border-radius:30px;background:#3B82F6;font-size:42px;font-weight:700;box-shadow:0 0 70px rgba(59,130,246,.5)}
+.price{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.05em}
+/* web reformas */
+.web{background:#f5f6f4;color:#1d2321;position:absolute;left:0;top:0;width:100%}
+.wnav{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 22px;background:#fff;border-bottom:1px solid #e5e7e3}
+.wlogo{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#1d2321}
+.wlogo span{color:#e0a100}
+.wcta{font-size:22px;font-weight:700;background:#1d2321;color:#fff;padding:12px 20px;border-radius:999px}
+.whero{margin:22px;border-radius:34px;padding:40px 32px 34px;background:linear-gradient(150deg,#2b3330,#1d2321);color:#fff;position:relative;overflow:hidden}
+.whero .em{position:absolute;right:24px;top:24px;font-size:70px}
+.whero .k{font-size:21px;font-weight:700;color:#f5c542;text-transform:uppercase;letter-spacing:.08em}
+.whero h4{font-size:50px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px;width:420px}
+.whero p{font-size:24px;color:#c8cfcb;line-height:1.3;width:440px}
+.whero .hb{display:inline-block;margin-top:22px;font-size:24px;font-weight:800;background:#f5c542;color:#1d2321;padding:16px 26px;border-radius:16px}
 .wsec{padding:20px 30px 6px;font-size:32px;font-weight:800;letter-spacing:-.02em}
-.prop{margin:12px 22px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex}
-.prop .ph{width:170px;flex:none;display:flex;align-items:center;justify-content:center;font-size:64px}
-.prop .bd{padding:20px 22px;flex:1}
-.prop .t{font-size:26px;font-weight:800}
-.prop .d{font-size:20px;color:#7a7066;margin-top:6px}
-.prop .g{display:inline-block;margin-top:12px;font-size:19px;font-weight:700;padding:7px 14px;border-radius:999px;background:#e8f1ec;color:#1f6b45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 22px}
+.gi{height:190px;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font-size:22px;font-weight:800;color:#1d2321;position:relative}
+.gi em{position:absolute;top:14px;left:16px;font-style:normal;font-size:56px}
 .wbook{margin:18px 22px;background:#fff;border-radius:28px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .wbook h5{font-size:30px;font-weight:800;letter-spacing:-.02em}
-.wbook .l{font-size:20px;color:#7a7066;font-weight:600;margin:14px 0 8px}
-.inp{font-size:23px;color:#3b342d;padding:16px 18px;border-radius:14px;border:2px solid #e7e1d8}
-.inp.on{border-color:#c2703d;background:#fbf2ea}
+.wbook .l{font-size:20px;color:#6b7470;font-weight:600;margin:14px 0 8px}
+.inp{font-size:23px;color:#2b3330;padding:16px 18px;border-radius:14px;border:2px solid #e2e5e1}
+.inp.on{border-color:#e0a100;background:#fdf7e3}
 .wbtns{display:flex;gap:12px;margin-top:20px}
-.wb1{flex:1;text-align:center;font-size:24px;font-weight:700;background:#1f3a2e;color:#fff;padding:18px 0;border-radius:16px}
+.wb1{flex:1;text-align:center;font-size:24px;font-weight:700;background:#1d2321;color:#fff;padding:18px 0;border-radius:16px}
 .wb2{text-align:center;font-size:24px;font-weight:700;background:#dcfce7;color:#15803d;padding:18px 22px;border-radius:16px}
-.price{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.05em}
 </style></head><body>
 <div id="bg"></div>
 
 <!-- S1 gancho -->
 <div class="s" id="s1">
-  <div class="abs" style="left:90px;top:500px" id="s1b"><span class="badge"><i></i>Web de ejemplo · Inmobiliarias</span></div>
-  <div class="abs h1" style="left:90px;top:620px;width:880px;font-size:136px" id="s1h">Tu inmobiliaria sin web<span class="dot">.</span></div>
-  <div class="abs" style="left:90px;top:1080px;width:840px;font-size:50px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Tus pisos, perdidos entre cientos de anuncios.</div>
+  <div class="abs" style="left:90px;top:420px" id="s1b"><span class="badge"><i></i>Mito vs realidad · Reformas</span></div>
+  <div class="abs h1" style="left:90px;top:550px;width:820px;font-size:124px" id="s1h"><span id="q" style="display:inline">«Una web a medida tarda meses»</span></div>
+  <div class="abs" style="left:600px;top:1020px" id="s1m"><span class="stamp">MITO</span></div>
+  <div class="abs" style="left:90px;top:1190px;width:800px;font-size:48px;line-height:1.3;color:#9ca3af;font-weight:500" id="s1s">Una web profesional suele estar lista en <b style="color:#fff">7–10 días laborables</b><span class="dot">.</span></div>
 </div>
 
-<!-- S2 web -->
+<!-- S2 pasos -->
 <div class="s" id="s2">
-  <div class="abs cen" style="top:170px" id="s2l"><span class="pill">Así podría ser tu web</span></div>
-  <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center;transform:scale(.82)" id="s2w"><div class="phone" style="height:1150px" id="s2p"><div class="screen"><div class="notch"></div>
+  <div class="abs h1" style="left:90px;top:230px;width:820px;font-size:84px" id="t0">Así de rápido va<span class="dot">:</span></div>
+  <div class="vline" style="top:470px;height:800px" id="vl"></div>
+  <div class="abs" style="left:90px;top:400px" id="t1"><div class="step"><div class="n">1</div><div><div class="k">2 minutos</div><div class="d">Nos cuentas tu negocio en el configurador.</div></div></div></div>
+  <div class="abs" style="left:90px;top:720px" id="t2"><div class="step"><div class="n">2</div><div><div class="k">24 horas</div><div class="d">Propuesta cerrada por escrito: funciones, plazo y precio fijo.</div></div></div></div>
+  <div class="abs" style="left:90px;top:1080px" id="t3"><div class="step"><div class="n">3</div><div><div class="k">7–10 días <small>laborables</small></div><div class="d">Publicada en tu dominio y probada en móvil.</div></div></div></div>
+</div>
+
+<!-- S3 web -->
+<div class="s" id="s3">
+  <div class="abs cen" style="top:170px" id="s3l"><span class="pill">Y el resultado, algo así</span></div>
+  <div class="abs" style="left:240px;top:270px;width:600px;height:1150px;transform-origin:top center;transform:scale(.82)" id="s3w"><div class="phone" style="height:1150px" id="s3p"><div class="screen"><div class="notch"></div>
     <div class="web" id="web">
-      <div class="wnav"><div class="wlogo">Umbral<span>.</span> casas</div><div class="wcta">Contactar</div></div>
-      <div class="whero"><div class="em">🏡</div><div class="k">Inmobiliaria de barrio</div>
-        <h4>Tu próxima casa, cerca.</h4>
-        <p>Pisos y casas en venta y alquiler.<br>Te enseñamos el que te encaja.</p>
-        <div class="seg"><span class="on" id="tb1">Comprar</span><span id="tb2">Alquilar</span><span>Vender</span></div></div>
-      <div class="wsec">Inmuebles destacados</div>
-      <div class="prop"><div class="ph" style="background:linear-gradient(150deg,#d9e7df,#b7cfc1)">🏢</div><div class="bd"><div class="t">Piso con terraza</div><div class="d">3 hab · 2 baños · ascensor</div><span class="g">Visita disponible</span></div></div>
-      <div class="prop"><div class="ph" style="background:linear-gradient(150deg,#f1e3d3,#e2c6a6)">🏠</div><div class="bd"><div class="t">Casa con jardín</div><div class="d">4 hab · garaje · patio</div><span class="g">Novedad</span></div></div>
-      <div class="prop"><div class="ph" style="background:linear-gradient(150deg,#dfe3ee,#bfc8dc)">🛋️</div><div class="bd"><div class="t">Estudio céntrico</div><div class="d">1 hab · reformado</div><span class="g">Alquiler</span></div></div>
+      <div class="wnav"><div class="wlogo">Plomada<span>.</span> reformas</div><div class="wcta">Llamar</div></div>
+      <div class="whero"><div class="em">🛠️</div><div class="k">Reformas integrales</div>
+        <h4>Tu casa, reformada sin sustos.</h4>
+        <p>Cocinas, baños y pisos completos.<br>Visitamos la obra y te lo explicamos.</p>
+        <div class="hb">Pedir presupuesto</div></div>
+      <div class="wsec">Trabajos recientes</div>
+      <div class="grid">
+        <div class="gi" style="background:linear-gradient(150deg,#e9eef0,#c9d6dc)"><em>🛁</em>Baño completo</div>
+        <div class="gi" style="background:linear-gradient(150deg,#f4ead6,#e4cf9f)"><em>🍳</em>Cocina abierta</div>
+        <div class="gi" style="background:linear-gradient(150deg,#e6ece2,#c7d4bd)"><em>🧱</em>Piso integral</div>
+        <div class="gi" style="background:linear-gradient(150deg,#ece6ef,#d3c6db)"><em>🎨</em>Pintura y suelos</div>
+      </div>
       <div class="wbook">
-        <h5>¿Quieres vender tu piso?</h5>
-        <div class="l">Dirección del inmueble</div>
-        <div class="inp on" id="inp">Calle Mayor, 12 · 2.º B</div>
+        <h5>Cuéntanos tu reforma</h5>
+        <div class="l">¿Qué quieres reformar?</div>
+        <div class="inp on" id="inp">Baño · unos 6 m²</div>
         <div class="l">Teléfono</div>
         <div class="inp">600 000 000</div>
-        <div class="wbtns"><div class="wb1" id="wconf">Pedir valoración</div><div class="wb2">WhatsApp</div></div>
+        <div class="wbtns"><div class="wb1" id="wconf">Pedir visita</div><div class="wb2">WhatsApp</div></div>
       </div>
       <div style="height:200px"></div>
     </div>
   </div></div></div>
-  <div class="abs cen" style="top:1255px" id="c1"><span class="chip"><b>✓</b> Tus inmuebles con ficha propia</span></div>
+  <div class="abs cen" style="top:1255px" id="c1"><span class="chip"><b>✓</b> Tus obras en una galería</span></div>
   <div class="abs cen" style="top:1350px" id="c2"><span class="chip"><b>✓</b> Carga instantánea en móvil</span></div>
   <div class="abs cen" style="top:1255px" id="c3"><span class="chip"><b>✓</b> Formularios a tu correo o WhatsApp</span></div>
-  <div class="abs cen" style="top:1350px" id="c4"><span class="chip"><b>✓</b> Publicada en tu dominio</span></div>
+  <div class="abs cen" style="top:1350px" id="c4"><span class="chip"><b>✓</b> Código y dominio 100% tuyos</span></div>
   <div class="abs note cen" style="top:1470px">Ejemplo inventado, no es un cliente real</div>
 </div>
-<!-- S3 precio -->
-<div class="s" id="s3">
+
+<!-- S4 precio -->
+<div class="s" id="s4">
   <div class="abs" style="left:90px;top:520px" id="p0"><span class="badge"><i></i>Web profesional</span></div>
   <div class="abs" style="left:90px;top:650px;font-size:60px;font-weight:600;color:#9ca3af" id="p1">desde</div>
   <div class="abs price" style="left:84px;top:710px;font-size:260px;line-height:1" id="p2">250 €</div>
-  <div class="abs" style="left:90px;top:1030px;width:860px" id="p3">
-    <div class="chk"><b>✓</b> Lista en 7–10 días laborables</div>
-    <div class="chk"><b>✓</b> Código y dominio 100% tuyos</div>
+  <div class="abs" style="left:90px;top:1030px;width:820px" id="p3">
+    <div class="chk"><b>✓</b> Pago único, precio cerrado</div>
     <div class="chk"><b>✓</b> Sin cuotas obligatorias</div>
+    <div class="chk"><b>✓</b> Propiedad 100% tuya</div>
   </div>
 </div>
 
-<!-- S4 cierre -->
-<div class="s" id="s4">
+<!-- S5 cierre -->
+<div class="s" id="s5">
   <div class="abs h1" style="left:110px;top:330px;font-size:96px" id="e0">Skey<span class="dot">.</span></div>
-  <div class="abs h1" style="left:110px;top:480px;width:810px;font-size:74px;line-height:1.06" id="e1">Software y webs hechas para vender y ahorrar horas<span class="dot">.</span></div>
+  <div class="abs h1" style="left:110px;top:480px;width:800px;font-size:74px;line-height:1.06" id="e1">Software y webs hechas para vender y ahorrar horas<span class="dot">.</span></div>
   <div class="abs" style="left:110px;top:800px" id="e2">
     <div class="chk" id="k1"><b>✓</b> Propuesta cerrada en 24h</div>
     <div class="chk" id="k2"><b>✓</b> Web profesional desde 250 €</div>
-    <div class="chk" id="k3"><b>✓</b> Sin cuotas obligatorias</div>
+    <div class="chk" id="k3"><b>✓</b> Código y dominio 100% tuyos</div>
   </div>
   <div class="abs btn" style="left:110px;top:1080px" id="e3">Configurar mi proyecto →</div>
   <div class="abs" style="left:110px;width:800px;top:1260px;text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em" id="e4">skey<span class="dot">.</span>es</div>
@@ -147,7 +141,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c;font-fam
 </div>
 
 <script>
-const S=[[0,3],[3,11],[11,14.6],[14.6,18.4]];
+const S=[[0,3.4],[3.4,8.2],[8.2,13.4],[13.4,15.6],[15.6,19.2]];
 const cl=(x)=>Math.max(0,Math.min(1,x));
 const eo=(x)=>1-Math.pow(1-cl(x),3);
 const eio=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
@@ -158,17 +152,25 @@ function popOut(id,t,start,end,dur=.4){const k=Math.min(eo((t-start)/dur),cl((en
 window.setT=function(t){
   const L=S.length-1;
   S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));if(i==L)o=cl((t-a)/.3);}e.style.opacity=o;});
-  rise('s1b',t,0,.3);rise('s1h',t,.05,.45,80);rise('s1s',t,1.2,.5);
-  pop('s2l',t,3.05,.4);rise('s2p',t,3.0,.6,120);
-  $('web').style.transform=`translateY(${-eio((t-5.6)/1.0)*330 - eio((t-7.6)/1.0)*240}px)`;
-  const sel=cl((t-8.9)/.2);$('inp').style.boxShadow=`0 0 0 ${sel*4}px rgba(194,112,61,.3)`;
-  $('wconf').style.transform=`scale(${1-.05*Math.sin(Math.PI*cl((t-9.5)/.35))})`;
-  popOut('c1',t,4.0,7.4);popOut('c2',t,4.8,7.4);
-  pop('c3',t,7.6);pop('c4',t,8.3);
-  rise('p0',t,11.05,.4);rise('p1',t,11.25,.4);pop('p2',t,11.4,.5);rise('p3',t,12.1,.5,40);
-  rise('e0',t,14.65,.4);rise('e1',t,14.8,.5);
-  rise('k1',t,15.3,.35,30);rise('k2',t,15.55,.35,30);rise('k3',t,15.8,.35,30);
-  pop('e3',t,16.1,.4);rise('e4',t,16.35,.4,30);rise('e5',t,16.55,.4,30);
+  rise('s1b',t,0,.3);rise('s1h',t,.0,.4,80);
+  window.SW&&SW.forEach((w,i)=>{$('st'+(i+1)).style.width=(eio((t-.9-i*.18)/.3)*w)+'px';});
+  pop('s1m',t,1.55,.3);
+  rise('s1s',t,1.9,.45);
+  rise('t0',t,3.45,.4);
+  rise('t1',t,3.8,.45);rise('t2',t,4.7,.45);rise('t3',t,5.6,.45);
+  const v=$('vl');v.style.transform=`scaleY(${eio((t-3.9)/2.2)})`;
+  pop('s3l',t,8.25,.4);rise('s3p',t,8.2,.6,120);
+  $('web').style.transform=`translateY(${-eio((t-9.9)/1.0)*330 - eio((t-11.3)/0.9)*300}px)`;
+  const sel=cl((t-12.3)/.2);$('inp').style.boxShadow=`0 0 0 ${sel*4}px rgba(224,161,0,.3)`;
+  $('wconf').style.transform=`scale(${1-.05*Math.sin(Math.PI*cl((t-12.7)/.35))})`;
+  popOut('c1',t,8.9,11.0);popOut('c2',t,9.5,11.0);
+  pop('c3',t,11.2);pop('c4',t,11.8);
+  rise('p0',t,13.45,.35);rise('p1',t,13.6,.35);pop('p2',t,13.7,.45);rise('p3',t,14.2,.45,40);
+  rise('e0',t,15.65,.4);rise('e1',t,15.8,.5);
+  rise('k1',t,16.3,.35,30);rise('k2',t,16.55,.35,30);rise('k3',t,16.8,.35,30);
+  pop('e3',t,17.1,.4);rise('e4',t,17.35,.4,30);rise('e5',t,17.55,.4,30);
 };
+window.SW=[];
+[...$('q').getClientRects()].forEach((r,i)=>{const d=document.createElement('div');d.className='strike';d.id='st'+(i+1);d.style.left=(r.left-8)+'px';d.style.top=(r.top+r.height*.52-7)+'px';d.style.width='0px';$('s1').insertBefore(d,$('s1m'));SW.push(r.width+16);});
 setT(0);
 </script></body></html>
