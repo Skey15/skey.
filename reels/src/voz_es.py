@@ -1,0 +1,69 @@
+"""Voz en off con acento de España (Piper, offline) con pausas naturales.
+Instalar:  pip install --break-system-packages piper-tts soundfile
+Modelos (GitHub, ~70-80 MB, descomprimir con tar xjf):
+  https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-sharvard-medium.tar.bz2  (2 voces: --sid 0 / 1)
+  https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-davefx-medium.tar.bz2
+Uso:  python3 voz_es.py guion.json salida.wav --modelo DIR [--sid 0] [--seed 7]
+  guion.json = [ ["frase", "frase"], ["frase"], ... ]  -> una lista por escena; cada frase se dice como una oración.
+  Las comas marcan pausas cortas de respiración (se alargan a 0,15-0,26 s); entre frases ~0,3 s; entre escenas ~0,45 s.
+  Escribe "guasap" (WhatsApp), "iva" (IVA) y "tuercia punto com" para que lo pronuncie bien.
+Salida: salida.wav (24 kHz) y salida.json = [[ini, fin, [[ini, fin] por frase]], ...] para sincronizar escenas y subtítulos.
+"""
+import sys, os, json, wave, io, random, numpy as np, soundfile as sf
+from piper import PiperVoice, SynthesisConfig
+SR = 24000
+
+def resample(a, sr):
+    return a if sr == SR else np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a)
+
+def trim(a, thr=.012):
+    i = np.where(np.abs(a) > thr)[0]
+    return a[max(0, i[0] - int(.02 * SR)): i[-1] + int(.06 * SR)] if len(i) else a
+
+def stretch_commas(a, n, rnd):
+    """Alarga las n pausas internas más largas (las de las comas) hasta 0,15-0,26 s."""
+    if n == 0: return a
+    hop = int(.01 * SR); fr = np.array([np.sqrt(np.mean(a[i:i + 2 * hop] ** 2)) for i in range(0, len(a) - 2 * hop, hop)])
+    thr = .06 * np.percentile(fr, 95); low = fr < thr; runs = []; i = 0
+    while i < len(low):
+        if low[i]:
+            j = i
+            while j < len(low) and low[j]: j += 1
+            if i > 5 and j < len(low) - 5 and j - i >= 5: runs.append((j - i, i, j))
+            i = j
+        else: i += 1
+    runs = sorted(sorted(runs, reverse=True)[:n], key=lambda r: r[1])
+    out, last = [], 0
+    for ln, i, j in runs:
+        mid = (i + j) // 2 * hop; out.append(a[last:mid])
+        extra = max(0, rnd.uniform(.15, .26) - ln * hop / SR); out.append(np.zeros(int(extra * SR))); last = mid
+    out.append(a[last:]); return np.concatenate(out)
+
+def main():
+    g = json.load(open(sys.argv[1])); out = sys.argv[2]; a = sys.argv
+    d = a[a.index("--modelo") + 1]; sid = int(a[a.index("--sid") + 1]) if "--sid" in a else None
+    rnd = random.Random(int(a[a.index("--seed") + 1]) if "--seed" in a else 7)
+    m = [f for f in os.listdir(d) if f.endswith(".onnx")][0]
+    v = PiperVoice.load(f"{d}/{m}", config_path=f"{d}/{m}.json")
+    if v.config.num_speakers <= 1: sid = None
+    parts, info, t = [np.zeros(int(.3 * SR))], [], .3
+    for si, escena in enumerate(g):
+        subs = []; s0 = t
+        for fi, frase in enumerate(escena):
+            cfg = SynthesisConfig(speaker_id=sid, length_scale=rnd.uniform(1.02, 1.08), noise_scale=.7, noise_w_scale=.9)
+            buf = io.BytesIO()
+            with wave.open(buf, "wb") as w: v.synthesize_wav(frase, w, syn_config=cfg)
+            buf.seek(0); x, sr = sf.read(buf); x = trim(resample(x, sr))
+            x = stretch_commas(x, frase.count(","), rnd)
+            subs.append([round(t, 2), round(t + len(x) / SR, 2)]); parts.append(x); t += len(x) / SR
+            if fi < len(escena) - 1:
+                p = rnd.uniform(.26, .34); parts.append(np.zeros(int(p * SR))); t += p
+        info.append([round(s0, 2), round(t, 2), subs])
+        if si < len(g) - 1:
+            p = rnd.uniform(.4, .5); parts.append(np.zeros(int(p * SR))); t += p
+    y = np.concatenate(parts); y = y / np.abs(y).max() * .9
+    sf.write(out, y.astype(np.float32), SR); json.dump(info, open(out.replace(".wav", ".json"), "w"))
+    print("total", round(t, 2))
+
+if __name__ == "__main__":
+    main()
