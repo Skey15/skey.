@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-family:"Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(900px 700px at 85% 6%,rgba(29,78,216,.38),transparent 60%),
+ radial-gradient(800px 800px at 5% 95%,rgba(29,78,216,.22),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,#0b1626}
+.s{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.h1{font-weight:800;letter-spacing:-.045em;line-height:1.03}
+.acc{color:#60a5fa}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:16px 30px;border:2px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);font-size:34px;font-weight:600;color:#e5e7eb}
+.logo{display:inline-flex;align-items:center;gap:22px;font-weight:800;letter-spacing:-.04em}
+.pill{display:inline-block;padding:18px 36px;border-radius:999px;background:#1D4ED8;font-size:38px;font-weight:700;box-shadow:0 0 50px rgba(29,78,216,.7)}
+.chip{display:inline-flex;gap:14px;align-items:center;padding:18px 30px;border-radius:999px;background:rgba(12,22,40,.94);border:2px solid rgba(255,255,255,.14);font-size:34px;font-weight:600;white-space:nowrap}
+.chip b{color:#60a5fa}
+.note{font-size:24px;color:#7b8798;text-align:center}
+.cen{left:0;width:1080px;text-align:center}
+.pain{font-size:44px;font-weight:600;color:#cbd5e1;display:flex;gap:22px;align-items:center;margin-bottom:26px}
+.pain i{font-style:normal;width:56px;height:56px;border-radius:50%;background:rgba(239,68,68,.15);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:none}
+/* panel */
+.dev{width:840px;border-radius:44px;background:#0f172a;border:3px solid #2a3550;box-shadow:0 0 0 10px #111a2e,0 40px 140px rgba(29,78,216,.45);padding:18px;overflow:hidden}
+.scr{background:#F6F7F9;border-radius:30px;overflow:hidden;color:#0F172A;padding:28px 28px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top .u{font-size:26px;font-weight:700;color:#475569}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.k{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.k b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em}
+.k span{font-size:21px;color:#64748b;font-weight:600}
+.k.hl{background:#1D4ED8;color:#fff}.k.hl span{color:#dbe4ff}
+.sec{font-size:24px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin:18px 4px 12px}
+.row{background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:12px;display:flex;align-items:center;gap:20px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.pl{flex:none;font-size:22px;font-weight:800;border:3px solid #0F172A;border-radius:10px;padding:6px 10px;letter-spacing:.04em;background:#fff}
+.row .n{flex:1;font-size:28px;font-weight:700}
+.row .n em{display:block;font-style:normal;font-size:21px;color:#64748b;font-weight:500;margin-top:3px}
+.tag{font-size:21px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.t1{background:#dbeafe;color:#1d4ed8}.t2{background:#fef3c7;color:#b45309}.t3{background:#dcfce7;color:#15803d}
+/* presupuesto */
+.bud{background:#fff;border-radius:22px;padding:26px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.bl{display:flex;justify-content:space-between;font-size:27px;padding:12px 0;border-bottom:2px solid #eef1f5}
+.bl.tot{font-weight:800;font-size:32px;border:0;padding-top:16px}
+.bbtn{margin-top:14px;text-align:center;background:#1D4ED8;color:#fff;font-size:28px;font-weight:700;padding:20px;border-radius:16px}
+/* whatsapp */
+.phone{width:620px;height:1060px;border-radius:80px;background:#0b0c10;border:3px solid #2a2d36;box-shadow:0 0 0 12px #121318,0 40px 140px rgba(29,78,216,.45);padding:22px;overflow:hidden}
+.screen{width:100%;height:100%;border-radius:60px;overflow:hidden;position:relative}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:170px;height:46px;border-radius:30px;background:#000;z-index:5}
+.chat{background:#ece5dd;height:100%;padding:156px 26px 26px;display:flex;flex-direction:column;gap:22px}
+.chat .hd{position:absolute;top:0;left:0;right:0;height:132px;background:#1f2c34;display:flex;align-items:flex-end;padding:0 30px 18px;gap:16px;color:#fff;font-size:29px;font-weight:600}
+.chat .hd span{width:50px;height:50px;border-radius:12px;background:#1D4ED8;display:flex;align-items:center;justify-content:center}
+.b{max-width:86%;padding:20px 24px;border-radius:24px;font-size:30px;line-height:1.28;color:#111;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.08)}
+.b.me{align-self:flex-end;background:#d9fdd3}
+.b small{display:block;text-align:right;font-size:20px;color:#8a8f98;margin-top:6px}
+.chk{font-size:42px;color:#e2e8f0;display:flex;gap:22px;align-items:center;margin-bottom:26px;font-weight:500}.chk b{color:#60a5fa}
+.btn{display:flex;justify-content:center;align-items:center;width:800px;height:120px;border-radius:30px;background:#1D4ED8;font-size:44px;font-weight:700;box-shadow:0 0 70px rgba(29,78,216,.7)}
+
+.cap{position:absolute;left:90px;width:900px;top:1420px;text-align:center;opacity:0}
+.cap span{display:inline;background:rgba(5,10,20,.82);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:10px 22px;border-radius:18px;font-size:52px;font-weight:800;line-height:1.5;letter-spacing:-.01em}
+.cap b{color:#60a5fa}
+.call{width:820px;display:flex;align-items:center;gap:26px;padding:26px 30px;border-radius:30px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);margin-bottom:20px}
+.call .ic{width:76px;height:76px;border-radius:50%;background:rgba(239,68,68,.18);display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+.call .tx{font-size:38px;font-weight:700}.call .tx em{display:block;font-style:normal;font-size:28px;color:#94a3b8;font-weight:500;margin-top:4px}
+.call .h{margin-left:auto;font-size:28px;color:#f87171;font-weight:700}
+.big{font-size:150px}
+.lbtn{font-size:24px;font-weight:800;padding:12px 20px;border-radius:14px;background:#16a34a;color:#fff;white-space:nowrap}
+.cursor{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0}
+.notif{position:absolute;left:40px;right:40px;top:120px;background:rgba(255,255,255,.96);border-radius:30px;padding:22px 24px;display:flex;gap:18px;color:#111;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:6}
+.notif .ap{width:64px;height:64px;border-radius:16px;background:#25D366;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px}
+.notif .t{font-size:24px;font-weight:800}.notif .m{font-size:25px;line-height:1.3;margin-top:4px}
+</style></head><body>
+<div id="bg"></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D4ED8"/><path d="M16 6.5 24.2 11.25v9.5L16 25.5l-8.2-4.75v-9.5L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="none" stroke="#fff" stroke-width="2.2"/></symbol></defs></svg>
+
+<!-- S1 gancho: llamadas -->
+<div class="s" id="s1">
+  <div class="abs h1" style="left:90px;top:250px;width:840px;font-size:112px" id="a1">«¿Está ya mi coche<span class="acc">?</span>»</div>
+  <div class="abs" style="left:90px;top:560px" id="a2">
+    <div class="call" id="l1"><div class="ic">📞</div><div class="tx">Cliente · 3456 JKL<em>Llamada perdida</em></div><div class="h">9:41</div></div>
+    <div class="call" id="l2"><div class="ic">📞</div><div class="tx">Cliente · 9012 FGH<em>Llamada perdida</em></div><div class="h">10:15</div></div>
+    <div class="call" id="l3"><div class="ic">📞</div><div class="tx">Cliente · 1234 KLM<em>Llamada perdida</em></div><div class="h">11:02</div></div>
+    <div class="call" id="l4"><div class="ic">📞</div><div class="tx">Cliente · 3456 JKL<em>Llamada perdida</em></div><div class="h">11:30</div></div>
+  </div>
+  <div class="abs note" style="left:90px;top:1290px">Datos de ejemplo</div>
+</div>
+
+<!-- S2 panel: marcar listo -->
+<div class="s" id="s2">
+  <div class="abs cen" style="top:180px" id="b0"><span class="logo" style="font-size:72px"><svg width="84" height="84"><use href="#lg"/></svg>Tuercia</span></div>
+  <div class="abs" style="left:120px;top:470px;transform-origin:50% 50%" id="b1"><div class="dev" style="width:840px"><div class="scr">
+    <div class="top"><div class="logo" style="font-size:34px;color:#0F172A"><svg width="44" height="44"><use href="#lg"/></svg>Hoy</div><div class="u">Recepción</div></div>
+    <div class="sec">En el taller</div>
+    <div class="row"><div class="pl">9012 FGH</div><div class="n">Diagnosis motor<em>Mecánico: Luis</em></div><span class="tag t2">En curso</span></div>
+    <div class="row" id="rw"><div class="pl">3456 JKL</div><div class="n">Neumáticos<em id="rwm">Mecánico: Ana</em></div><span class="tag t2" id="rwt">En curso</span><span class="lbtn" id="rwb">Marcar listo</span></div>
+    <div class="row"><div class="pl">5678 BCD</div><div class="n">Cambio de pastillas<em>Mecánico: Luis</em></div><span class="tag t2">En curso</span></div>
+  </div></div></div>
+  <div class="cursor" id="cur" style="left:830px;top:900px"></div>
+  <div class="abs note cen" style="top:1330px">Datos de ejemplo</div>
+</div>
+
+<!-- S3 WhatsApp del cliente -->
+<div class="s" id="s3">
+  <div class="abs" style="left:230px;top:170px" id="w1"><div class="phone" style="height:1160px"><div class="screen" style="background:linear-gradient(160deg,#1e3a5f,#0f172a)"><div class="notch"></div>
+    <div class="abs cen" style="top:230px;width:576px;font-size:150px;font-weight:300;letter-spacing:-.03em">17:40</div>
+    <div class="abs cen" style="top:420px;width:576px;font-size:30px;color:#cbd5e1">martes</div>
+    <div class="notif" id="nt" style="top:520px"><div class="ap">💬</div><div><div class="t">WhatsApp · Taller</div><div class="m">✅ Tu coche 3456 JKL ya está listo. Puedes pasar a recogerlo.</div></div></div>
+  </div></div></div>
+  <div class="abs note cen" style="top:1350px">Mensaje de ejemplo</div>
+</div>
+
+<!-- S4 sin llamadas -->
+<div class="s" id="s4">
+  <div class="abs h1" style="left:90px;top:460px;width:860px;font-size:128px" id="x1">Sin llamadas<span class="acc">.</span></div>
+  <div class="abs" style="left:90px;top:700px;width:860px;font-size:56px;font-weight:600;color:#94a3b8;line-height:1.25" id="x2">El cliente, avisado.<br>Tú, a lo tuyo. 🔧</div>
+</div>
+
+<!-- S5 piloto -->
+<div class="s" id="s5">
+  <div class="abs" style="left:90px;top:330px" id="p0"><span class="badge">🚀 Programa piloto</span></div>
+  <div class="abs h1" style="left:90px;top:450px;width:830px;font-size:104px" id="p1">Buscamos talleres piloto<span class="acc">.</span></div>
+  <div class="abs" style="left:90px;top:800px;width:830px" id="p2">
+    <div class="chk" id="q1"><b>✓</b> Gratis mientras dure el piloto</div>
+    <div class="chk" id="q2"><b>✓</b> Te lo dejamos funcionando</div>
+    <div class="chk" id="q3"><b>✓</b> Conectamos tu WhatsApp por ti</div>
+  </div>
+</div>
+
+<!-- S6 cierre -->
+<div class="s" id="s6">
+  <div class="abs" style="left:120px;top:400px" id="e0"><span class="logo" style="font-size:110px"><svg width="128" height="128"><use href="#lg"/></svg>Tuercia</span></div>
+  <div class="abs h1" style="left:120px;top:600px;width:840px;font-size:70px;line-height:1.1" id="e1">El taller, en orden<span class="acc">.</span><br>Los clientes, avisados<span class="acc">.</span></div>
+  <div class="abs btn" style="left:120px;top:900px" id="e3">Empezar gratis →</div>
+  <div class="abs" style="left:120px;width:800px;top:1080px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-.03em" id="e4">tuercia.com</div>
+  <div class="abs" style="left:120px;width:800px;top:1180px;text-align:center;font-size:32px;color:#7b8798" id="e5">Registro en dos minutos, sin tarjeta</div>
+</div>
+
+<div class="cap" id="cap"><span id="capt"></span></div>
+
+<script>
+const S=[[0,3.75],[3.75,7.25],[7.25,10.5],[10.5,12.5],[12.5,15.95],[15.95,19.0]];
+const CAPS=[[0.35,1.9,"¿El teléfono no para de sonar…"],[1.9,3.62,"…con el mismo <b>«¿está ya mi coche?»</b>?"],[3.81,4.75,"Mira esto."],[4.84,7.2,"Marcas el coche como <b>listo</b> en Tuercia…"],[7.32,10.45,"…y tu cliente recibe el aviso por <b>WhatsApp</b> al momento."],[12.59,15.85,"Buscamos talleres piloto: <b>gratis</b> mientras dure el piloto."]];
+const cl=(x)=>Math.max(0,Math.min(1,x));
+const eo=(x)=>1-Math.pow(1-cl(x),3);
+const eio=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=(id)=>document.getElementById(id);
+function rise(id,t,s,d=.5,dist=60){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
+function pop(id,t,s,d=.4){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
+window.setT=function(t){
+  const L=S.length-1;
+  S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.25),cl((b-t)/.2));if(i==0)o=Math.min(1,cl((b-t)/.2));if(i==L)o=cl((t-a)/.25);}e.style.opacity=o;});
+  // captions
+  let c=CAPS.find(([a,b])=>t>=a&&t<b);const ce=$('cap');
+  if(c){$('capt').innerHTML=c[2];ce.style.opacity=Math.min(cl((t-c[0])/.12),cl((c[1]-t)/.1));}else ce.style.opacity=0;
+  // S1
+  rise('a1',t,0,.3,50);
+  ['l1','l2','l3','l4'].forEach((id,i)=>{rise(id,t,.25+i*.45,.25,40);const e=$(id);const sh=(t>.25+i*.45&&t<.85+i*.45)?Math.sin(t*90)*6:0;e.style.transform+=` translateX(${sh}px)`;});
+  // S2
+  pop('b0',t,3.78,.3);rise('b1',t,3.75,.45,100);
+  const z=1+.12*eio((t-4.4)/.8);$('b1').style.transform+=` scale(${z})`;
+  const cu=$('cur');if(t<6.05){const r=$('rwb').getBoundingClientRect();if(r.width){cu.style.left=(r.left+r.width*.55-35)+'px';cu.style.top=(r.top+r.height*.6-35+(1-eo((t-5.0)/.5))*120)+'px';}}const ca=cl((t-5.0)/.25)*cl((6.6-t)/.2);cu.style.opacity=ca;
+  const tap=Math.sin(Math.PI*cl((t-5.9)/.3));cu.style.transform=`scale(${1-.25*tap})`;
+  const done=t>=6.05;
+  $('rwb').style.display=done?'none':'';
+  $('rwt').className='tag '+(done?'t3':'t2');$('rwt').textContent=done?'Listo ✓':'En curso';
+  $('rwm').textContent=done?'Avisado por WhatsApp':'Mecánico: Ana';
+  $('rw').style.boxShadow=done?`0 0 0 ${5*eo((t-6.05)/.3)}px rgba(22,163,74,.4)`:'';
+  // S3
+  rise('w1',t,7.25,.45,100);
+  const n=eo((t-7.9)/.35);$('nt').style.opacity=n;$('nt').style.transform=`translateY(${(1-n)*-60}px) scale(${.92+.08*n})`;
+  // S4
+  rise('x1',t,10.5,.35,70);rise('x2',t,10.9,.4,40);
+  // S5
+  rise('p0',t,12.5,.3);rise('p1',t,12.6,.4,70);rise('q1',t,13.3,.3,30);rise('q2',t,13.9,.3,30);rise('q3',t,14.5,.3,30);
+  // S6
+  rise('e0',t,15.95,.35);rise('e1',t,16.1,.4);pop('e3',t,16.4,.35);rise('e4',t,16.6,.35,30);rise('e5',t,16.8,.35,30);
+};
+setT(0);
+</script></body></html>
