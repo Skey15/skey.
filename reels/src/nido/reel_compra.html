@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#C2557B;--pl:#FEEAF0;--pb:#FDD5E1;--tx:#5B3848;--mu:#8d6a7a}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 800px at 85% 5%,#f7c6d4,transparent 62%),radial-gradient(900px 900px at 0% 100%,#fcdbe5,transparent 60%),#fff8fa}
+.s{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.h1{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.04em;line-height:1.04}
+.h1 em{font-style:normal;color:var(--p)}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:34px;font-weight:700;color:var(--p)}
+.bub{position:absolute;padding:26px 36px;border-radius:38px;font-size:43px;font-weight:600;box-shadow:0 10px 30px rgba(91,56,72,.12);white-space:nowrap}
+.bub.l{background:#fff;border-bottom-left-radius:10px;transform-origin:left bottom}
+.bub.r{background:var(--p);color:#fff;border-bottom-right-radius:10px;transform-origin:right bottom}
+.phone{position:absolute;left:190px;top:530px;width:640px;height:960px;border-radius:80px;background:#fff;border:3px solid #f0c9d6;box-shadow:0 0 0 10px #fff,0 40px 110px rgba(194,85,123,.28);padding:18px}
+.screen{width:100%;height:100%;border-radius:62px;overflow:hidden;position:relative;background:#fff8fa}
+.notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:160px;height:40px;border-radius:30px;background:#2b1d24;z-index:9}
+.scr{position:absolute;inset:0;padding:82px 30px 0}
+.hi{font-size:28px;color:var(--mu);font-weight:600}
+.ttl{font-size:50px;font-weight:800;letter-spacing:-.03em;margin:2px 0 22px}
+.item{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;height:96px;padding:0 20px;margin-bottom:14px;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(91,56,72,.07);position:relative}
+.item .e{font-size:42px;width:50px;text-align:center}
+.item .b{margin-left:auto;font-size:26px;font-weight:700;padding:12px 20px;border-radius:999px;background:var(--pl);color:var(--p);white-space:nowrap}
+.item .ok{position:absolute;right:20px;font-size:26px;font-weight:700;padding:12px 20px;border-radius:999px;background:var(--p);color:#fff;white-space:nowrap}
+.sec{font-size:25px;font-weight:800;color:var(--p);margin:20px 0 11px}
+.c{width:46px;height:46px;border-radius:50%;border:3px solid #f3b9cb;flex:none;position:relative}
+.c i{position:absolute;inset:-3px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.s3 .item{height:80px;margin-bottom:11px}
+.nt{position:absolute;left:20px;right:20px;top:330px;background:#fff;border-radius:34px;padding:26px 24px;display:flex;gap:20px;align-items:center;box-shadow:0 16px 44px rgba(91,56,72,.22)}
+.nt img{width:84px;height:84px;border-radius:22px}
+.nt b{font-size:31px;display:block;margin-bottom:4px}.nt span{font-size:29px;color:#5b4750;line-height:1.25;display:block}
+.lock{background:linear-gradient(170deg,#f7c6d4,#fde9ef 70%)}
+.who{position:absolute;left:0;width:1020px;top:434px;text-align:center}
+.who span{display:inline-flex;gap:14px;align-items:center;font-size:32px;font-weight:700;color:var(--mu)}
+.av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;background:#b9506f}
+.av.l{background:#34788c}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(194,85,123,.35);border:5px solid rgba(194,85,123,.75);z-index:20}
+.chip{position:absolute;left:0;width:1020px;top:1535px;text-align:center}
+.chip span{display:inline-block;padding:18px 32px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:36px;font-weight:700;box-shadow:0 8px 24px rgba(194,85,123,.12)}
+.note{position:absolute;left:0;width:1020px;top:1632px;font-size:26px;color:var(--mu);text-align:center}
+.chk{font-size:41px;font-weight:600;display:flex;gap:20px;align-items:center;margin-bottom:26px}.chk b{color:var(--p);width:52px;text-align:center}
+.btn{display:flex;justify-content:center;align-items:center;width:820px;height:124px;border-radius:34px;background:var(--p);color:#fff;font-size:46px;font-weight:800;box-shadow:0 20px 60px rgba(194,85,123,.4)}
+</style></head><body>
+<div id="bg"></div>
+
+<div class="s" id="s1">
+  <div class="abs" style="left:90px;top:330px"><span class="badge">🛒 La compra de casa</span></div>
+  <div class="abs h1" style="left:90px;top:450px;width:860px;font-size:168px" id="s1h">¿Otra vez sin leche<em>?</em></div>
+  <div class="bub l" style="left:90px;top:1080px" id="q1">¿No la comprabas tú? 🤨</div>
+  <div class="bub r" style="right:150px;top:1220px" id="q2">¡Creía que ibas tú! 😅</div>
+  <div class="bub l" style="left:90px;top:1360px" id="q3">Pues toca café solo ☕</div>
+  <div class="note" style="top:1530px">Conversación de ejemplo</div>
+</div>
+
+<div class="s" id="s2">
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h1">Se acaba algo:<br><em>un toque</em> y listo.</div>
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h2">Al resto le llega<br><em>el aviso.</em></div>
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h3">Y en el súper,<br><em>por pasillos.</em></div>
+  <div class="who" id="w1"><span><i class="av l" style="font-style:normal">L</i>El móvil de Leo</span></div>
+  <div class="who" id="w2"><span><i class="av" style="font-style:normal">A</i>El móvil de Ana</span></div>
+
+  <div class="phone" id="p1"><div class="screen"><div class="notch"></div>
+    <div class="scr">
+      <div class="hi">Nuestra casa</div><div class="ttl">Se ha acabado…</div>
+      <div class="item" id="mi"><span class="e">🥛</span>Leche<span class="b" id="mb">Se acabó</span><span class="ok" id="mo">✓ A la lista</span></div>
+      <div class="item"><span class="e">☕</span>Café<span class="b">Se acabó</span></div>
+      <div class="item"><span class="e">🥚</span>Huevos<span class="b">Se acabó</span></div>
+      <div class="item"><span class="e">🍝</span>Pasta<span class="b">Se acabó</span></div>
+      <div class="item"><span class="e">🧻</span>Papel<span class="b">Se acabó</span></div>
+      <div class="item"><span class="e">🧴</span>Champú<span class="b">Se acabó</span></div>
+    </div>
+    <div class="tap" id="tp" style="left:456px;top:215px"></div>
+  </div></div>
+
+  <div class="phone" id="p2"><div class="screen"><div class="notch"></div>
+    <div class="scr lock" id="lk">
+      <div style="text-align:center;font-size:30px;font-weight:600;margin-top:20px">Miércoles</div>
+      <div style="text-align:center;font-size:130px;font-weight:700;letter-spacing:-.04em;line-height:1.1">18:42</div>
+      <div class="nt" id="nt"><img src="nido-icon.png"><div><b>Nido</b><span>Leo ha añadido leche<br>a la lista 🥛</span></div></div>
+    </div>
+    <div class="scr s3" id="ls">
+      <div class="hi">Lista compartida</div><div class="ttl" style="margin-bottom:8px">La compra</div>
+      <div class="sec">Lácteos</div>
+      <div class="item"><div class="c"><i id="c1">✓</i></div><span class="e">🥛</span><span id="t1">Leche</span></div>
+      <div class="item"><div class="c"><i id="c2">✓</i></div><span class="e">🧀</span><span id="t2">Queso</span></div>
+      <div class="sec">Fruta y verdura</div>
+      <div class="item"><div class="c"><i id="c3">✓</i></div><span class="e">🍓</span><span id="t3">Fresas</span></div>
+      <div class="item"><div class="c"></div><span class="e">🍅</span>Tomates</div>
+      <div class="sec">Panadería</div>
+      <div class="item"><div class="c"></div><span class="e">🥖</span>Pan</div>
+    </div>
+  </div></div>
+
+  <div class="chip" id="k1"><span>🛒 Vuelve a la lista de la compra</span></div>
+  <div class="chip" id="k2"><span>🔔 Aunque la app esté cerrada</span></div>
+  <div class="chip" id="k3"><span>⚡ Compartida en tiempo real</span></div>
+  <div class="note">Datos de ejemplo</div>
+</div>
+
+<div class="s" id="s3">
+  <div class="abs" style="left:90px;top:270px;display:flex;align-items:center;gap:32px" id="e0"><img src="nido-icon.png" style="width:160px;height:160px;border-radius:38px;box-shadow:0 20px 50px rgba(194,85,123,.25)"><div class="h1" style="font-size:120px">Nido</div></div>
+  <div class="abs h1" style="left:90px;top:500px;width:850px;font-size:98px;line-height:1.06" id="e2">Tu hogar, <em>organizado</em> y en armonía.</div>
+  <div class="abs" style="left:90px;top:890px;width:850px">
+    <div class="chk" id="f1"><b>✓</b>Plan Gratis para 2, sin tarjeta</div>
+    <div class="chk" id="f2"><b>✓</b>Para parejas, familias y pisos</div>
+    <div class="chk" id="f3"><b>🎁</b>15 días de Nido Premium<br>gratis al registrarte</div>
+  </div>
+  <div class="abs btn" style="left:100px;top:1250px" id="e4">Crear mi hogar gratis →</div>
+  <div class="abs" style="left:100px;width:820px;top:1420px;text-align:center;font-size:76px;font-weight:800;letter-spacing:-.03em" id="e5">nidoapp<span style="color:var(--p)">.</span>one</div>
+</div>
+
+<script>
+const S=[[0,3.2],[3.2,13.4],[13.4,18]];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, $=i=>document.getElementById(i);
+function rise(id,t,a,d=.45,y=50){const k=eo((t-a)/d),e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*y}px)`}
+function pop(id,t,a,d=.3){const k=eo((t-a)/d),e=$(id);e.style.opacity=k;e.style.transform=`scale(${.8+.2*k})`}
+function span(id,t,a,b,y=34){const i=eo((t-a)/.4),o=cl((t-b)/.2),e=$(id);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*y-o*20}px)`}
+window.setT=function(t){
+  S.forEach(([a,b],i)=>{$('s'+(i+1)).style.opacity=(t>=a&&t<b)?Math.min(i==0?1:cl((t-a)/.25),i==2?1:cl((b-t)/.2)):0});
+  $('s1h').style.transform=`scale(${1.06-.06*eo(t/.5)})`;$('s1h').style.transformOrigin='left center';
+  pop('q1',t,-.1);pop('q2',t,.8);pop('q3',t,1.6);
+  // móvil de Leo
+  span('h1',t,3.2,6.3);span('w1',t,3.3,6.3);span('k1',t,5.1,6.3);
+  const inn=eo((t-3.2)/.55),sw=io((t-6.3)/.55);
+  $('p1').style.transform=`translate(${-1000*sw}px,${(1-inn)*120}px)`;
+  const tp=$('tp'),ta=cl((t-4.2)/.3),rel=cl((t-4.75)/.35);
+  tp.style.opacity=ta*(1-rel);tp.style.transform=`translate(${(1-eo(ta))*60}px,${(1-eo(ta))*120}px) scale(${t<4.55?1:t<4.75?.78:.78+rel*.9})`;
+  const m=eo((t-4.75)/.3);$('mb').style.opacity=m>0?0:1;$('mo').style.opacity=m;$('mo').style.transform=`scale(${.85+.15*m})`;
+  $('mi').style.boxShadow=m>0?`0 0 0 ${4*m}px #C2557B`:'';
+  // móvil de Ana
+  $('p2').style.transform=`translateX(${1000*(1-sw)}px)`;
+  span('h2',t,6.5,9.1);span('w2',t,6.5,99);span('k2',t,7.7,9.1);
+  const n=eo((t-7.1)/.4);$('nt').style.opacity=n;$('nt').style.transform=`translateY(${(1-n)*-70}px) scale(${.94+.06*n})`;
+  const o=eo((t-9.1)/.45);$('ls').style.opacity=cl((t-9.1)/.2);$('ls').style.background='#fff8fa';$('ls').style.transform=`translateY(${(1-o)*140}px)`;
+  span('h3',t,9.3,99);span('k3',t,10,99);
+  [10.5,11.2,11.9].forEach((a,i)=>{const k=eo((t-a)/.25),c=$('c'+(i+1)),x=$('t'+(i+1));c.style.opacity=k;c.style.transform=`scale(${.5+.5*k})`;x.style.textDecoration=k>.4?'line-through':'none';x.style.color=k>.4?'#8d6a7a':''});
+  rise('e0',t,13.4,.35);rise('e2',t,13.6,.4);rise('f1',t,14.1,.35,30);rise('f2',t,14.35,.35,30);rise('f3',t,14.6,.35,30);
+  pop('e4',t,14.95,.35);rise('e5',t,15.2,.35,30);
+  if(t>15.5)$('e4').style.transform=`scale(${1+.02*Math.sin((t-15.5)*4)})`;
+};
+setT(0);
+</script></body></html>
