@@ -73,94 +73,81 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-fam
 .k span{font-size:18px;white-space:nowrap}</style></head><body>
 <div id="bg"></div>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D4ED8"/><path d="M16 6.5 24.2 11.25v9.5L16 25.5l-8.2-4.75v-9.5L16 6.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="none" stroke="#fff" stroke-width="2.2"/></symbol></defs></svg>
-
+<style>
+.ring{display:inline-flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:44px;background:rgba(239,68,68,.16);border:3px solid rgba(248,113,113,.5);font-size:84px}
+.cnt{position:absolute;top:-16px;right:-16px;min-width:64px;height:64px;padding:0 14px;border-radius:999px;background:#ef4444;color:#fff;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(239,68,68,.7)}
+.mk{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:16px;font-size:26px;font-weight:800}
+.notif{width:840px;background:rgba(255,255,255,.97);border-radius:32px;padding:24px 28px;display:flex;gap:22px;align-items:center;color:#0F172A;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.notif .ic{width:76px;height:76px;border-radius:20px;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:42px;flex:none}
+.notif .tx{flex:1;font-size:28px;line-height:1.3}.notif .tx b{display:block;font-size:24px;color:#64748b;font-weight:700;margin-bottom:4px}
+</style>
 <!-- S1 gancho -->
 <div class="s" id="s1">
-  <div class="abs" style="left:90px;top:330px" id="a0"><span class="badge">🔧 Para talleres mecánicos</span></div>
-  <div class="abs h1" style="left:90px;top:460px;width:840px;font-size:118px" id="a1">¿Ordenar tu taller<span class="acc">?</span><br>Empiezas <span class="acc">hoy mismo.</span></div>
-  <div class="abs hook2" style="left:90px;top:1010px;width:840px" id="a2">Sin instalar nada.<br>Sin tarjeta.</div>
-  <div class="abs" style="left:90px;top:1230px" id="a3"><span class="pill">3 pasos 👇</span></div>
+  <div class="abs" style="left:90px;top:250px" id="a0"><span class="badge">🔧 Para talleres mecánicos</span></div>
+  <div class="abs" style="left:90px;top:400px" id="ar"><div style="position:relative;display:inline-block"><span class="ring">📞</span><span class="cnt" id="cn">3</span></div></div>
+  <div class="abs h1" style="left:90px;top:610px;width:840px;font-size:124px" id="a1">«¿Está ya<br>mi coche<span class="acc">?</span>»</div>
+  <div class="abs hook2" style="left:90px;top:1000px;width:840px" id="a2">El teléfono no para.<br>Y tú, debajo de un coche.</div>
+  <div class="abs" style="left:90px;top:1210px" id="a3"><span class="pill">Que conteste Tuercia 👇</span></div>
 </div>
 
-<!-- S2 paso 1 -->
+<!-- S2 asistente WhatsApp -->
 <div class="s" id="s2">
-  <div class="abs step" style="left:90px;top:200px" id="b0"><div class="num">1</div><div><div class="stt">Paso 1</div><div class="sth">Crea tu taller</div></div></div>
-  <div class="abs" style="left:90px;top:420px" id="b1"><div class="form">
-    <div class="logo" style="font-size:40px;margin-bottom:30px"><svg width="52" height="52"><use href="#lg"/></svg>Crear mi taller</div>
-    <div class="fl">Nombre del taller</div><div class="fi" id="f1"><span id="t1"></span></div>
-    <div class="fl">Correo</div><div class="fi" id="f2"><span id="t2"></span></div>
-    <div class="fl">Contraseña</div><div class="fi" id="f3"><span id="t3"></span></div>
-    <div class="bbtn" id="fb">Empezar gratis →</div>
-  </div></div>
-  <div class="abs cen" style="top:1330px" id="c1"><span class="chip"><b>⏱</b> Registro en dos minutos</span></div>
-  <div class="abs cen" style="top:1425px" id="c2"><span class="chip"><b>✓</b> Sin tarjeta</span></div>
-  <div class="abs note cen" style="top:1530px">Datos de ejemplo</div>
-</div>
-
-<!-- S3 paso 2 -->
-<div class="s" id="s3">
-  <div class="abs step" style="left:90px;top:170px" id="w0"><div class="num">2</div><div><div class="stt">Paso 2</div><div class="sth">Clientes y citas</div></div></div>
-  <div class="abs" style="left:200px;top:370px" id="w1"><div class="phone" style="height:900px"><div class="screen"><div class="notch"></div>
+  <div class="abs" style="left:90px;top:170px;width:840px" id="b0"><div class="stt">Asistente de WhatsApp</div><div class="sth" style="margin-top:10px">Preguntan por WhatsApp<span class="acc">.</span></div></div>
+  <div class="abs" style="left:230px;top:400px" id="b1"><div class="phone" style="width:620px;height:780px"><div class="screen"><div class="notch"></div>
     <div class="chat"><div class="hd"><span><svg width="34" height="34"><use href="#lg"/></svg></span>Taller · WhatsApp</div>
-      <div class="b me" id="m1">Hola, ¿tenéis hueco para cambiar el aceite?<small>8:47</small></div>
-      <div class="b" id="m2">¡Hola! Mañana a las 10:00 o a las 16:30. ¿Cuál prefieres?<small>8:47</small></div>
-      <div class="b me" id="m3">A las 10:00 👍<small>8:48</small></div>
+      <div class="b me" id="m1">Hola, ¿está ya mi coche? Es el 3456 JKL<small>12:10</small></div>
+      <div class="b" id="m2">¡Hola! Tu coche está en el taller: cambio de neumáticos en curso. Te avisamos en cuanto esté listo.<small>12:10</small></div>
     </div></div></div></div>
-  <div class="abs" style="left:240px;top:1180px" id="ag"><div class="agi"><div class="pl">2468 MNP</div><div class="n">Cambio de aceite<em>Mañana · 10:00</em></div><span class="tag t1">Cita ✓</span></div></div>
-  <div class="abs cen" style="top:1335px" id="d1"><span class="chip"><b>✓</b> O deja que lleguen solas por WhatsApp</span></div>
-  <div class="abs note cen" style="top:1440px">Conversación de ejemplo</div>
+  <div class="abs cen" style="top:1225px" id="c1"><span class="chip"><b>✓</b> Piden cita y preguntan por su coche</span></div>
+  <div class="abs cen" style="top:1320px" id="c2"><span class="chip"><b>✓</b> Si hace falta, contestas tú</span></div>
+  <div class="abs note cen" style="top:1425px">Conversación de ejemplo</div>
 </div>
 
-<!-- S4 paso 3 -->
-<div class="s" id="s4">
-  <div class="abs step" style="left:90px;top:170px" id="p0"><div class="num">3</div><div><div class="stt">Paso 3</div><div class="sth">El tablero de hoy</div></div></div>
-  <div class="abs" style="left:90px;top:380px" id="p1"><div class="dev" style="width:830px"><div class="scr">
-    <div class="top"><div class="logo" style="font-size:34px;color:#0F172A"><svg width="44" height="44"><use href="#lg"/></svg>Hoy</div><div class="u">Recepción</div></div>
-    <div class="kp"><div class="k"><b>6</b><span>Citas</span></div><div class="k"><b>4</b><span>En el taller</span></div><div class="k"><b>1</b><span>Esperando OK</span></div><div class="k hl"><b>2</b><span>Listos</span></div></div>
-    <div class="sec">En el taller</div>
-    <div class="row"><div class="pl">9012 FGH</div><div class="n">Diagnosis motor<em>Mecánico: Luis</em></div><span class="tag t2">En curso</span></div>
-    <div class="sec">Listos</div>
-    <div class="row" id="rl"><div class="pl">3456 JKL</div><div class="n">Neumáticos<em>Avisado por WhatsApp</em></div><span class="tag t3">Listo ✓</span></div>
+<!-- S3 aviso coche listo -->
+<div class="s" id="s3">
+  <div class="abs" style="left:90px;top:170px;width:840px" id="p0"><div class="stt">Avisos automáticos</div><div class="sth" style="margin-top:10px">Lo marcas listo<span class="acc">.</span><br>El aviso sale solo<span class="acc">.</span></div></div>
+  <div class="abs" style="left:120px;top:470px" id="p1"><div class="dev" style="width:840px"><div class="scr">
+    <div class="top"><div class="logo" style="font-size:34px;color:#0F172A"><svg width="44" height="44"><use href="#lg"/></svg>Orden de reparación</div></div>
+    <div class="row"><div class="pl">3456 JKL</div><div class="n">Neumáticos<em>Mecánico: Luis</em></div><span class="tag t2" id="tg1">En curso</span><span class="tag t3" id="tg2" style="display:none">Listo ✓</span></div>
+    <div class="bbtn" id="pb" style="background:#16a34a">Marcar como listo</div>
   </div></div></div>
-  <div class="abs cen" style="top:1260px" id="q1"><span class="chip"><b>✓</b> Cada coche, en qué punto está</span></div>
-  <div class="abs cen" style="top:1355px" id="q2"><span class="chip"><b>✓</b> Ordenador, tablet y móvil</span></div>
-  <div class="abs note cen" style="top:1460px">Datos de ejemplo</div>
+  <div class="abs" style="left:120px;top:930px" id="nt"><div class="notif"><div class="ic">💬</div><div class="tx"><b>WhatsApp · Taller</b>Tu coche (3456 JKL) ya está listo. Puedes pasar a recogerlo.</div></div></div>
+  <div class="abs cen" style="top:1220px" id="q1"><span class="chip"><b>✓</b> Coche listo, cita, ITV o revisión</span></div>
+  <div class="abs cen" style="top:1315px" id="q2"><span class="chip"><b>✓</b> En horario y con su consentimiento</span></div>
+  <div class="abs note cen" style="top:1420px">Datos de ejemplo</div>
 </div>
 
-<!-- S5 cierre -->
-<div class="s" id="s5">
-  <div class="abs" style="left:90px;top:360px" id="e0"><span class="logo" style="font-size:110px"><svg width="128" height="128"><use href="#lg"/></svg>Tuercia</span></div>
-  <div class="abs h1" style="left:90px;top:560px;width:840px;font-size:70px;line-height:1.1" id="e1">El taller, en orden<span class="acc">.</span><br>Los clientes, avisados<span class="acc">.</span></div>
-  <div class="abs" style="left:90px;top:760px;width:840px" id="e2"><span class="badge">🚀 Piloto: gratis mientras dure</span></div>
-  <div class="abs btn" style="left:110px;top:960px" id="e3">Empezar gratis →</div>
-  <div class="abs" style="left:110px;width:800px;top:1130px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-.03em" id="e4">tuercia.com</div>
-  <div class="abs" style="left:110px;width:800px;top:1230px;text-align:center;font-size:32px;color:#7b8798" id="e5">Registro en dos minutos, sin tarjeta</div>
+<!-- S4 cierre -->
+<div class="s" id="s4">
+  <div class="abs" style="left:90px;top:330px" id="e0"><span class="logo" style="font-size:110px"><svg width="128" height="128"><use href="#lg"/></svg>Tuercia</span></div>
+  <div class="abs h1" style="left:90px;top:530px;width:840px;font-size:70px;line-height:1.1" id="e1">El taller, en orden<span class="acc">.</span><br>Los clientes, avisados<span class="acc">.</span></div>
+  <div class="abs" style="left:90px;top:740px;width:840px" id="e2"><span class="badge">🚀 Piloto: gratis y conectamos tu WhatsApp</span></div>
+  <div class="abs btn" style="left:110px;top:930px" id="e3">Empezar gratis →</div>
+  <div class="abs" style="left:110px;width:800px;top:1100px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-.03em" id="e4">tuercia.com</div>
+  <div class="abs" style="left:110px;width:800px;top:1200px;text-align:center;font-size:32px;color:#7b8798" id="e5">Sin instalar nada · Ordenador, tablet y móvil</div>
 </div>
 
 <script>
-const S=[[0,3.4],[3.4,7.8],[7.8,12.2],[12.2,16.0],[16.0,19.5]];
+const S=[[0,3.3],[3.3,8.6],[8.6,13.8],[13.8,18.4]];
 const cl=(x)=>Math.max(0,Math.min(1,x));
 const eo=(x)=>1-Math.pow(1-cl(x),3);
 const $=(id)=>document.getElementById(id);
 function rise(id,t,s,d=.5,dist=60){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*dist}px)`;}
 function pop(id,t,s,d=.4){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.style.transform=`scale(${.85+.15*k})`;}
-function type(id,txt,t,s,cps=22){const n=Math.max(0,Math.min(txt.length,Math.floor((t-s)*cps)));$(id).textContent=txt.slice(0,n);}
 window.setT=function(t){
   const L=S.length-1;
   S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));}if(i==L&&t>=a)o=cl((t-a)/.3);e.style.opacity=o;});
-  rise('a0',t,0,.3);rise('a1',t,0,.4,80);rise('a2',t,1.0,.4,40);pop('a3',t,1.8,.4);
-  rise('b0',t,3.45,.4);rise('b1',t,3.6,.5,100);
-  type('t1','Talleres Ejemplo',t,4.0);type('t2','taller@ejemplo.es',t,4.8);type('t3','••••••••',t,5.8,14);
-  $('f1').className='fi'+(t>=4.0&&t<4.8?' on':'');$('f2').className='fi'+(t>=4.8&&t<5.8?' on':'');$('f3').className='fi'+(t>=5.8&&t<6.5?' on':'');
-  const pb=cl((t-6.5)/.15)-cl((t-6.7)/.15);$('fb').style.transform=`scale(${1-.05*pb})`;
-  pop('c1',t,4.2);pop('c2',t,5.0);
-  rise('w0',t,7.85,.4);rise('w1',t,7.9,.5,100);
-  rise('m1',t,8.4,.3,30);rise('m2',t,9.1,.3,30);rise('m3',t,9.8,.3,30);
-  rise('ag',t,10.4,.45,60);pop('d1',t,10.8);
-  rise('p0',t,12.25,.4);rise('p1',t,12.3,.5,100);
-  const g=cl((t-13.6)/.3);$('rl').style.boxShadow=`0 0 0 ${g*5}px rgba(22,163,74,.35)`;
-  pop('q1',t,13.0);pop('q2',t,13.7);
-  rise('e0',t,16.05,.4);rise('e1',t,16.2,.45);pop('e2',t,16.5,.4);pop('e3',t,16.8,.4);rise('e4',t,17.05,.4,30);rise('e5',t,17.25,.4,30);
+  rise('a0',t,0,.3);pop('ar',t,0,.3);rise('a1',t,0,.4,80);rise('a2',t,.9,.4,40);pop('a3',t,1.9,.4);
+  $('cn').textContent=t<.6?'3':(t<1.2?'5':'8');
+  const sh=t<1.8?Math.sin(t*40)*6*(1-cl(t/1.8)):0;$('ar').style.transform+=` rotate(${sh}deg)`;
+  rise('b0',t,3.35,.4);rise('b1',t,3.45,.5,100);
+  rise('m1',t,4.0,.3,30);rise('m2',t,5.0,.3,30);
+  pop('c1',t,5.8);pop('c2',t,6.6);
+  rise('p0',t,8.65,.4);rise('p1',t,8.75,.5,100);
+  const on=t>=10.0;$('tg1').style.display=on?'none':'';$('tg2').style.display=on?'':'none';
+  const pb=cl((t-9.8)/.12)-cl((t-10.0)/.12);$('pb').style.transform=`scale(${1-.05*pb})`;
+  rise('nt',t,10.4,.4,-60);pop('q1',t,11.3);pop('q2',t,12.0);
+  rise('e0',t,13.85,.4);rise('e1',t,14.0,.45);pop('e2',t,14.3,.4);pop('e3',t,14.6,.4);rise('e4',t,14.85,.4,30);rise('e5',t,15.05,.4,30);
 };
 setT(0);
 </script></body></html>
