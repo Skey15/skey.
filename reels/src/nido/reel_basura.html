@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#C2557B;--pl:#FEEAF0;--pb:#FDD5E1;--tx:#5B3848;--mu:#8d6a7a}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 800px at 85% 5%,#f7c6d4,transparent 62%),radial-gradient(900px 900px at 0% 100%,#fcdbe5,transparent 60%),#fff8fa}
+.s{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.h1{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.04em;line-height:1.04}
+.h1 em{font-style:normal;color:var(--p)}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:34px;font-weight:700;color:var(--p)}
+.bub{position:absolute;padding:26px 36px;border-radius:38px;font-size:43px;font-weight:600;box-shadow:0 10px 30px rgba(91,56,72,.12);white-space:nowrap}
+.bub.l{background:#fff;border-bottom-left-radius:10px;transform-origin:left bottom}
+.bub.r{background:var(--p);color:#fff;border-bottom-right-radius:10px;transform-origin:right bottom}
+.phone{position:absolute;left:190px;top:530px;width:640px;height:960px;border-radius:80px;background:#fff;border:3px solid #f0c9d6;box-shadow:0 0 0 10px #fff,0 40px 110px rgba(194,85,123,.28);padding:18px}
+.screen{width:100%;height:100%;border-radius:62px;overflow:hidden;position:relative;background:#fff8fa}
+.notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:160px;height:40px;border-radius:30px;background:#2b1d24;z-index:9}
+.scr{position:absolute;inset:0;padding:82px 30px 0}
+.hi{font-size:28px;color:var(--mu);font-weight:600}
+.ttl{font-size:50px;font-weight:800;letter-spacing:-.03em;margin:2px 0 22px}
+.item{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;height:96px;padding:0 20px;margin-bottom:14px;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(91,56,72,.07);position:relative}
+.item .e{font-size:42px;width:50px;text-align:center}
+.item .b{margin-left:auto;font-size:26px;font-weight:700;padding:12px 20px;border-radius:999px;background:var(--pl);color:var(--p);white-space:nowrap}
+.item .ok{position:absolute;right:20px;font-size:26px;font-weight:700;padding:12px 20px;border-radius:999px;background:var(--p);color:#fff;white-space:nowrap}
+.sec{font-size:25px;font-weight:800;color:var(--p);margin:20px 0 11px}
+.c{width:46px;height:46px;border-radius:50%;border:3px solid #f3b9cb;flex:none;position:relative}
+.c i{position:absolute;inset:-3px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.s3 .item{height:80px;margin-bottom:11px}
+.nt{position:absolute;left:20px;right:20px;top:330px;background:#fff;border-radius:34px;padding:26px 24px;display:flex;gap:20px;align-items:center;box-shadow:0 16px 44px rgba(91,56,72,.22)}
+.nt img{width:84px;height:84px;border-radius:22px}
+.nt b{font-size:31px;display:block;margin-bottom:4px}.nt span{font-size:29px;color:#5b4750;line-height:1.25;display:block}
+.lock{background:linear-gradient(170deg,#f7c6d4,#fde9ef 70%)}
+.who{position:absolute;left:0;width:1020px;top:434px;text-align:center}
+.who span{display:inline-flex;gap:14px;align-items:center;font-size:32px;font-weight:700;color:var(--mu)}
+.av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;background:#b9506f}
+.av.l{background:#34788c}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(194,85,123,.35);border:5px solid rgba(194,85,123,.75);z-index:20}
+.chip{position:absolute;left:0;width:1020px;top:1535px;text-align:center}
+.chip span{display:inline-block;padding:18px 32px;border-radius:999px;background:#fff;border:2px solid var(--pb);font-size:36px;font-weight:700;box-shadow:0 8px 24px rgba(194,85,123,.12)}
+.note{position:absolute;left:0;width:1020px;top:1632px;font-size:26px;color:var(--mu);text-align:center}
+.chk{font-size:41px;font-weight:600;display:flex;gap:20px;align-items:center;margin-bottom:26px}.chk b{color:var(--p);width:52px;text-align:center}
+.btn{display:flex;justify-content:center;align-items:center;width:820px;height:124px;border-radius:34px;background:var(--p);color:#fff;font-size:46px;font-weight:800;box-shadow:0 20px 60px rgba(194,85,123,.4)}
+</style></head><style>
+.who2{font-size:24px;font-weight:700;color:var(--mu);display:block;margin-top:2px}
+.item.t{height:auto;min-height:96px;padding:14px 20px;align-items:center}
+.item.t .tx{display:flex;flex-direction:column;line-height:1.15}
+.rp{display:block;font-size:25px;font-weight:700;color:var(--p);margin-top:6px;overflow:hidden;max-height:0}
+.toast{position:absolute;left:30px;right:30px;bottom:50px;background:#2b1d24;color:#fff;border-radius:26px;padding:24px;font-size:29px;font-weight:700;text-align:center;opacity:0}
+</style><body>
+<div id="bg"></div>
+
+<div class="s" id="s1">
+  <div class="abs" style="left:90px;top:330px"><span class="badge">🧹 Las tareas de casa</span></div>
+  <div class="abs h1" style="left:90px;top:450px;width:860px;font-size:150px" id="s1h">¿Quién saca hoy la basura<em>?</em></div>
+  <div class="bub l" style="left:90px;top:1100px" id="q1">Yo la saqué ayer 🙄</div>
+  <div class="bub r" style="right:150px;top:1240px" id="q2">¡Y yo el lunes! 😤</div>
+  <div class="bub l" style="left:90px;top:1380px" id="q3">…y la bolsa ahí sigue 🗑️</div>
+  <div class="note" style="top:1550px">Conversación de ejemplo</div>
+</div>
+
+<div class="s" id="s2">
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h1">Cada tarea,<br><em>en su habitación.</em></div>
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h2">Y se repiten<br><em>solas.</em></div>
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h3">A quien le toca,<br><em>le avisa.</em></div>
+  <div class="abs h1" style="left:90px;top:180px;width:840px;font-size:88px;text-align:center" id="h4">Y todos ven<br><em>qué está hecho.</em></div>
+  <div class="who" id="w2"><span><i class="av l" style="font-style:normal">L</i>El móvil de Leo</span></div>
+
+  <div class="phone" id="p1"><div class="screen"><div class="notch"></div>
+    <div class="scr">
+      <div class="hi">Nuestra casa</div><div class="ttl" style="margin-bottom:6px">Tareas</div>
+      <div class="sec">🍳 Cocina</div>
+      <div class="item t" id="mi"><span class="e">🗑️</span><span class="tx">Sacar la basura<span class="who2">Leo · 21:00</span><span class="rp" id="rp">🔁 Lunes, miércoles y viernes</span></span></div>
+      <div class="item t"><span class="e">🍽️</span><span class="tx">Fregar los platos<span class="who2">Ana · 15:30</span></span></div>
+      <div class="sec">🛁 Baño</div>
+      <div class="item t"><span class="e">🧽</span><span class="tx">Limpiar el baño<span class="who2">Ana · Sábado</span></span></div>
+      <div class="sec">🛋️ Salón</div>
+      <div class="item t"><span class="e">🧹</span><span class="tx">Pasar la aspiradora<span class="who2">Leo · Domingo</span></span></div>
+    </div>
+  </div></div>
+
+  <div class="phone" id="p2"><div class="screen"><div class="notch"></div>
+    <div class="scr lock" id="lk">
+      <div style="text-align:center;font-size:30px;font-weight:600;margin-top:20px">Miércoles</div>
+      <div style="text-align:center;font-size:130px;font-weight:700;letter-spacing:-.04em;line-height:1.1">21:00</div>
+      <div class="nt" id="nt"><img src="nido-icon.png"><div><b>Nido</b><span>Te toca: sacar<br>la basura 🗑️</span></div></div>
+    </div>
+    <div class="scr" id="ls">
+      <div class="hi">Hoy, miércoles</div><div class="ttl">Tareas de hoy</div>
+      <div class="item" id="ti"><div class="c"><i id="c1">✓</i></div><span class="e">🗑️</span><span id="t1">Sacar la basura</span></div>
+      <div class="item"><div class="c"><i>✓</i></div><span class="e">🍽️</span><span style="text-decoration:line-through;color:#8d6a7a">Fregar los platos</span></div>
+      <div class="item"><div class="c"></div><span class="e">🪴</span>Regar las plantas</div>
+      <div class="toast" id="to">✓ Hecha · Lo ve toda la casa</div>
+    </div>
+    <div class="tap" id="tp" style="left:44px;top:250px"></div>
+  </div></div>
+
+  <div class="chip" id="k1"><span>👤 Quién, qué día y a qué hora</span></div>
+  <div class="chip" id="k2"><span>🔁 Sin volver a apuntarlas</span></div>
+  <div class="chip" id="k3"><span>🔔 Aunque la app esté cerrada</span></div>
+  <div class="chip" id="k4"><span>⚡ Compartido en tiempo real</span></div>
+  <div class="note">Datos de ejemplo</div>
+</div>
+<div class="s" id="s3">
+  <div class="abs" style="left:90px;top:270px;display:flex;align-items:center;gap:32px" id="e0"><img src="nido-icon.png" style="width:160px;height:160px;border-radius:38px;box-shadow:0 20px 50px rgba(194,85,123,.25)"><div class="h1" style="font-size:120px">Nido</div></div>
+  <div class="abs h1" style="left:90px;top:500px;width:850px;font-size:98px;line-height:1.06" id="e2">Tu hogar, <em>organizado</em> y en armonía.</div>
+  <div class="abs" style="left:90px;top:890px;width:850px">
+    <div class="chk" id="f1"><b>✓</b>Plan Gratis para 2, sin tarjeta</div>
+    <div class="chk" id="f2"><b>✓</b>Para parejas, familias y pisos</div>
+    <div class="chk" id="f3"><b>🎁</b>15 días de Nido Premium<br>gratis al registrarte</div>
+  </div>
+  <div class="abs btn" style="left:100px;top:1250px" id="e4">Crear mi hogar gratis →</div>
+  <div class="abs" style="left:100px;width:820px;top:1420px;text-align:center;font-size:76px;font-weight:800;letter-spacing:-.03em" id="e5">nidoapp<span style="color:var(--p)">.</span>one</div>
+</div>
+
+<script>
+const S=[[0,3.2],[3.2,13.4],[13.4,18]];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, $=i=>document.getElementById(i);
+function rise(id,t,a,d=.45,y=50){const k=eo((t-a)/d),e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*y}px)`}
+function pop(id,t,a,d=.3){const k=eo((t-a)/d),e=$(id);e.style.opacity=k;e.style.transform=`scale(${.8+.2*k})`}
+function span(id,t,a,b,y=34){const i=eo((t-a)/.4),o=cl((t-b)/.2),e=$(id);e.style.opacity=i*(1-o);e.style.transform=`translateY(${(1-i)*y-o*20}px)`}
+window.setT=function(t){
+  S.forEach(([a,b],i)=>{$('s'+(i+1)).style.opacity=(t>=a&&t<b)?Math.min(i==0?1:cl((t-a)/.25),i==2?1:cl((b-t)/.2)):0});
+  $('s1h').style.transform=`scale(${1.06-.06*eo(t/.5)})`;$('s1h').style.transformOrigin='left center';
+  pop('q1',t,-.1);pop('q2',t,.8);pop('q3',t,1.6);
+  span('h1',t,3.2,5.3);span('k1',t,3.9,5.3);
+  span('h2',t,5.5,7.6);span('k2',t,6.0,7.6);
+  const inn=eo((t-3.2)/.55),sw=io((t-7.6)/.55);
+  $('p1').style.transform=`translate(${-1000*sw}px,${(1-inn)*120}px)`;
+  const r=eo((t-5.8)/.4);$('rp').style.maxHeight=(40*r)+'px';$('rp').style.opacity=r;
+  $('mi').style.boxShadow=r>0?`0 0 0 ${4*r}px #C2557B`:'';
+  $('p2').style.transform=`translateX(${1000*(1-sw)}px)`;
+  span('w2',t,7.8,99);
+  span('h3',t,7.8,10.2);span('k3',t,8.8,10.2);
+  const n=eo((t-8.3)/.4);$('nt').style.opacity=n;$('nt').style.transform=`translateY(${(1-n)*-70}px) scale(${.94+.06*n})`;
+  const o=eo((t-10.2)/.45);$('ls').style.opacity=cl((t-10.2)/.2);$('ls').style.background='#fff8fa';$('ls').style.transform=`translateY(${(1-o)*140}px)`;
+  span('h4',t,10.4,99);span('k4',t,11.0,99);
+  const tp=$('tp'),ta=cl((t-11.0)/.3),rel=cl((t-11.55)/.35);
+  tp.style.opacity=ta*(1-rel);tp.style.transform=`translate(${(1-eo(ta))*60}px,${(1-eo(ta))*120}px) scale(${t<11.35?1:t<11.55?.78:.78+rel*.9})`;
+  const k=eo((t-11.55)/.25),c=$('c1'),x=$('t1');c.style.opacity=k;c.style.transform=`scale(${.5+.5*k})`;x.style.textDecoration=k>.4?'line-through':'none';x.style.color=k>.4?'#8d6a7a':'';
+  $('ti').style.boxShadow=k>0?`0 0 0 ${4*k}px #C2557B`:'';
+  const ts=eo((t-11.9)/.35);$('to').style.opacity=ts;$('to').style.transform=`translateY(${(1-ts)*40}px)`;
+  rise('e0',t,13.4,.35);rise('e2',t,13.6,.4);rise('f1',t,14.1,.35,30);rise('f2',t,14.35,.35,30);rise('f3',t,14.6,.35,30);
+  pop('e4',t,14.95,.35);rise('e5',t,15.2,.35,30);
+  if(t>15.5)$('e4').style.transform=`scale(${1+.02*Math.sin((t-15.5)*4)})`;
+};
+setT(0);
+</script></body></html>
