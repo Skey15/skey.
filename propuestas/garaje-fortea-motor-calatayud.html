@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- quitar cuando el taller la apruebe -->
+<meta name="description" content="Taller multimarca en Calatayud: diagnóstico, revisiones, climatización, neumáticos y cambios de aceite.">
+<title>Propuesta de web · Garaje Fortea Motor, Calatayud (diseño de Skey)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0f2d66;--red:#d22730;--floor:#eceef1;--ink:#151a23;--mut:#596273;--pend:#8a5a00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 Barlow,system-ui,sans-serif;background:var(--floor);color:var(--ink)}
+.demo{background:#000;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 14px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,.logo{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1}
+header{background:var(--blue);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
+.logo{font-size:27px}
+.top a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{display:grid;gap:30px;padding-top:34px;padding-bottom:54px;align-items:start}
+h1{font-size:clamp(48px,11vw,88px)}
+.hero p{margin-top:14px;font-size:19px;max-width:30em;opacity:.9}
+.stripes{height:18px;background:repeating-linear-gradient(-55deg,var(--red) 0 26px,#fff 26px 40px)}
+.order{background:#fff;color:var(--ink);padding:22px;border-top:10px solid var(--red)}
+.order h2{font-size:32px}
+fieldset{border:0;margin-top:14px}
+legend{font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;border:2px solid #c6ccd6;padding:8px 12px;font-weight:500}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid #f5a300;outline-offset:2px}
+input[type=text]{width:100%;margin-top:14px;padding:12px;font:inherit;border:2px solid #c6ccd6}
+.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;margin-top:10px;padding:14px;font:600 17px Barlow,sans-serif;text-decoration:none;background:var(--red);color:#fff}
+.btn.alt{background:var(--blue)}
+.note{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.5em}
+.pend{color:var(--pend);font-weight:600}
+section{padding:52px 0}
+h2{font-size:44px;margin-bottom:20px}
+.serv{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:36px}
+.serv li{border-bottom:2px solid #cfd4dd;padding:16px 0}
+.serv b{display:block;font:700 27px "Barlow Condensed",sans-serif;color:var(--blue)}
+.where{background:#fff}
+.cols{display:grid;gap:30px}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-bottom:1px solid #dde1e8}td+td{text-align:right;font-weight:600}
+footer{background:var(--ink);color:#c5cad4;font-size:14px;padding:24px 0}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}.cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta de diseño creada por Skey para Garaje Fortea Motor · No es la web oficial</div>
+<header>
+  <div class="w top"><span class="logo">Garaje Fortea Motor</span><a href="tel:+34976541314">976 54 13 14</a></div>
+  <div class="w hero">
+    <div>
+      <h1>Taller multimarca en Calatayud</h1>
+      <p>Diagnóstico, revisiones, climatización, neumáticos y cambios de aceite en C. Vía Dueville, 27.</p>
+    </div>
+    <form class="order" id="cita">
+      <h2>¿Qué necesita tu coche?</h2>
+      <fieldset><legend>Elige una o varias</legend><div class="chips">
+        <label><input type="checkbox" value="cambio de aceite"><span>Aceite</span></label>
+        <label><input type="checkbox" value="revisión"><span>Revisión</span></label>
+        <label><input type="checkbox" value="neumáticos"><span>Neumáticos</span></label>
+        <label><input type="checkbox" value="aire acondicionado"><span>Aire acondicionado</span></label>
+        <label><input type="checkbox" value="una avería"><span>Avería o testigo</span></label>
+      </div></fieldset>
+      <input type="text" id="coche" aria-label="Marca, modelo y año" placeholder="Marca, modelo y año">
+      <button class="btn" type="submit">Preparar mensaje de cita</button>
+      <a class="btn alt" href="tel:+34976541314">Llamar al taller</a>
+      <p class="note" id="msg" aria-live="polite">WhatsApp: <span class="pend">número pendiente de confirmar</span></p>
+    </form>
+  </div>
+</header>
+<div class="stripes"></div>
+<section><div class="w">
+  <h2>Servicios</h2>
+  <ul class="serv">
+    <li><b>Multimarca</b>Trae tu coche, sea de la marca que sea.</li>
+    <li><b>Diagnóstico</b>Localizamos el origen del fallo o del testigo encendido.</li>
+    <li><b>Revisiones</b>Mantenimiento periódico de tu vehículo.</li>
+    <li><b>Climatización</b>Aire acondicionado y calefacción.</li>
+    <li><b>Neumáticos</b>Cambio y revisión de ruedas.</li>
+    <li><b>Cambios de aceite</b>Aceite y filtros.</li>
+  </ul>
+</div></section>
+<section class="where"><div class="w cols">
+  <div><h2>Horario</h2>
+    <table>
+      <tr><td>Lunes a viernes</td><td>9:00–13:00 y 15:00–19:00</td></tr>
+      <tr><td>Sábado y domingo</td><td>Cerrado</td></tr>
+    </table>
+  </div>
+  <div><h2>Dónde estamos</h2>
+    <p>C. Vía Dueville, 27<br>50300 Calatayud, Zaragoza</p>
+    <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Garaje+Fortea+Motor+Calatayud">Cómo llegar</a>
+  </div>
+</div></section>
+<footer><div class="w">Propuesta de diseño de <a href="https://skey.es" style="color:#fff">Skey</a>. Textos y datos pendientes de revisión por el taller.</div></footer>
+<script>
+const WHATSAPP = ""; // número del taller, con 34 delante
+document.getElementById("cita").addEventListener("submit", async e => {
+  e.preventDefault();
+  const picks = [...e.target.querySelectorAll("input:checked")].map(i => i.value);
+  const msg = document.getElementById("msg");
+  if (!picks.length) { msg.textContent = "Elige al menos una opción."; return; }
+  const car = document.getElementById("coche").value.trim();
+  const text = `Hola, quería pedir cita para ${picks.join(", ")}${car ? ". Mi coche: " + car : ""}.`;
+  if (WHATSAPP) { location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; return; }
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Copiado: " + text; }
+  catch { msg.textContent = text; }
+});
+</script>
+</body>
+</html>
