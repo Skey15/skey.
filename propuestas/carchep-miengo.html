@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#11150d">
+<title>Propuesta de web · Car Chep, Miengo (diseño de Skey)</title>
+<meta name="description" content="Coches de segunda mano en Miengo, Cantabria, desde 999 €. Elige tu presupuesto y mira qué hay.">
+<link rel="preload" href="carchep/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://carchep.es">
+<style>
+@font-face{font-family:Archivo;src:url(carchep/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--lime:#66dd0a;--ink:#11150d;--mut:#555e4c;--line:#d6dccf;--pale:#eff3ea;--deep:#1d5205}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+h1,h2,.big,.price{font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(31px,4.4vw,52px)}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #0a62d0;outline-offset:3px}
+.w{max-width:1220px;margin:0 auto;padding:0 18px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 14px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{height:66px;display:flex;align-items:center;gap:26px}
+header img{height:48px;width:auto}header .home{margin-right:auto}
+header nav{display:none;gap:26px;font-weight:600}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:6px}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 17px/1.2 Archivo,sans-serif;padding:15px 22px;border-radius:6px;background:var(--lime);color:var(--ink);text-decoration:none;text-align:center}
+.btn:hover{background:#7cf01f}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2b3422}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.hero{background:#a9d1f2 url(https://carchep.es/wp-content/uploads/2025/08/CarChep-Portada1.jpg) 60% 55%/cover;position:relative}
+.hero .w{padding-top:26px;padding-bottom:26px;min-height:min(74svh,640px);display:flex;align-items:flex-end}
+.box{background:#fff;width:min(620px,100%);padding:24px 22px 22px;border-radius:6px}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:16px 0 4px}
+.now output{font-size:clamp(46px,9vw,76px);background:var(--lime);padding:.02em .16em .06em;border-radius:6px}
+.now span{font-weight:600;font-size:19px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:64px;margin-top:14px;padding:0 11px}
+.bars i{flex:1;background:#d3dacb;border-radius:2px 2px 0 0;min-height:3px}.bars i.on{background:var(--deep)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;cursor:pointer;margin-top:-13px;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--ink);border-radius:3px}
+input[type=range]::-moz-range-track{height:6px;background:var(--ink);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--lime);border:5px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--lime);border:5px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}
+.box .btn{width:100%;margin-top:14px}
+#coches{padding:44px 0 60px}
+.tools{display:grid;gap:12px;margin:20px 0 22px}
+.tools>*,.row>*{min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}
+.chips button{flex:none;font:600 16px Archivo,sans-serif;padding:10px 15px;border-radius:6px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.field{width:100%;font:400 17px Archivo,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{list-style:none;display:grid;grid-template-columns:1fr;gap:26px 20px}
+.car{position:relative;cursor:pointer}
+.car .ph{position:relative;aspect-ratio:4/3;background:var(--pale);overflow:hidden;border-radius:6px}
+.car img{width:100%;height:100%;object-fit:cover}
+.price{position:absolute;left:0;bottom:0;background:var(--lime);font-size:29px;padding:8px 12px 9px;border-radius:0 6px 0 0}
+.car h3{font-size:19px;line-height:1.25;font-weight:700;margin-top:11px}
+.car h3 button{all:unset;cursor:pointer}.car h3 button::after{content:"";position:absolute;inset:0}
+.car h3 button:focus-visible{outline:3px solid #0a62d0;outline-offset:3px}
+.car:hover h3{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:4px}
+.car p{color:var(--mut)}
+.sold img{filter:grayscale(1);opacity:.6}.sold .price{background:var(--ink);color:#fff}
+.none{padding:26px;background:var(--pale);border-radius:6px}.none p{margin:6px 0 16px}
+.more{display:block;margin:30px auto 0}
+.sell{background:var(--lime);padding:60px 0}
+.two{display:grid;gap:34px}.two p{margin-top:14px;max-width:36em}
+.sell form{background:#fff;padding:22px;border-radius:6px;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px}
+ol{margin:20px 0 0 1.3em;display:grid;gap:8px}ol li::marker{font-weight:800}
+.err{color:#b00d0d;font-weight:600}
+.help{padding:60px 0}.help dl{display:grid;gap:26px;margin-top:26px}.help dt{font-weight:750;font-size:22px}.help dd{margin-top:4px;color:var(--mut);max-width:34em}
+.visit{background:var(--ink);color:#fff;padding:60px 0}
+.visit table{width:100%;border-collapse:collapse;margin-top:18px}.visit td{padding:9px 0;border-bottom:1px solid #3a4431}.visit td+td{text-align:right}
+.visit address{font-style:normal;font-size:21px;margin:18px 0}.stack{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:26px 0;font-size:15px;color:var(--mut)}footer p+p{margin-top:8px}footer a{margin-right:14px}
+dialog{border:0;padding:0;width:min(900px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:6px;color:var(--ink)}
+dialog::backdrop{background:#11150dcc}
+.dg{display:grid}.dg .im{background:var(--pale);height:min(52dvh,480px)}.dg .im img{width:100%;height:100%;object-fit:contain}
+.dt{padding:20px 20px 24px}.dt h2{font-size:27px;letter-spacing:-.015em}.dt .big{font-size:42px;margin:12px 0;display:inline-block;background:var(--lime);padding:2px 10px 5px;border-radius:6px}
+.dt dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:6px 0 18px}.dt dt{color:var(--mut)}.dt dd{font-weight:600}
+.dt .btn{width:100%;margin-top:8px}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:400 27px/1 Archivo;cursor:pointer}
+.bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.bar .btn{padding:15px 6px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}.help dl{grid-template-columns:1fr 1fr}}
+@media(min-width:940px){body{padding-bottom:0}.bar{display:none}header nav{display:flex}.grid{grid-template-columns:repeat(3,1fr)}.tools{grid-template-columns:1fr 440px;align-items:center}.chips{margin:0;padding:3px;flex-wrap:wrap}.two{grid-template-columns:1fr 1fr;gap:70px}.box{padding:32px}.dg{grid-template-columns:1.1fr 1fr}.dg .im{height:560px}.dg .im img{object-fit:cover}.hero .w{padding-block:44px}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo">Propuesta de diseño creada por Skey para Car Chep · No es la web oficial</div>
+<header><div class="w"><a class="home" href="#inicio"><img src="https://carchep.es/wp-content/uploads/2025/08/CarChep-Logo1.jpg" alt="Car Chep Miengo"></a>
+<nav aria-label="Principal"><a href="#coches">Coches</a><a href="#vender">Vende tu coche</a><a href="#visita">Dónde estamos</a></nav><a class="tel" href="tel:+34657413671">657 413 671</a></div></header>
+<main>
+<section class="hero" id="inicio"><div class="w"><div class="box">
+<h1>¿Cuánto quieres gastarte en un coche?</h1>
+<div class="now"><output class="big" id="max" for="r">3.000 €</output><span id="cnt" aria-live="polite"></span></div>
+<div class="bars" id="bars" aria-hidden="true"></div>
+<input type="range" id="r" min="0" max="12" value="4" aria-label="Presupuesto máximo">
+<div class="ends"><span>1.000 €</span><span>16.000 €</span></div>
+<a class="btn" href="#coches" id="go">Ver los coches</a></div></div></section>
+<section id="coches"><div class="w"><h2 id="tit"></h2>
+<div class="tools"><div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+<div class="row"><input class="field" id="q" type="search" placeholder="Marca o modelo" aria-label="Marca o modelo"><select class="field" id="o" aria-label="Ordenar"><option value="n">Más recientes</option><option value="p">Más baratos</option><option value="k">Menos km</option><option value="y">Más nuevos</option></select></div></div>
+<ul class="grid" id="list"></ul><div class="none" id="none" hidden><strong>Ahora mismo no hay ninguno así.</strong><p>Sube el presupuesto o quita filtros. También te lo podemos buscar por encargo.</p><a class="btn dark" id="enc" target="_blank" rel="noopener">Pedirlo por encargo</a></div>
+<button class="btn line more" id="more" type="button">Ver más coches</button></div></section>
+<section class="sell" id="vender"><div class="w two"><div><h2>Compramos tu coche</h2><p>La tasación es gratis y no te obliga a vender. También lo cogemos como parte del pago de otro.</p>
+<ol><li>Nos mandas los datos por WhatsApp.</li><li>Te damos un precio o lo vemos en la campa.</li><li>Si te encaja, pago inmediato. El cambio de titularidad lo hacemos nosotros, sin coste.</li></ol></div>
+<form id="fs" novalidate><label>Marca y modelo<input class="field" id="sm" autocomplete="off" placeholder="Por ejemplo, Renault Clio 1.5 dCi"></label><div class="row"><label>Año<input class="field" id="sy" inputmode="numeric" maxlength="4"></label><label>Kilómetros<input class="field" id="sk" inputmode="numeric"></label></div><label>¿Cómo está? (opcional)<input class="field" id="se" placeholder="Golpes, averías, ITV…"></label><p class="err" id="serr" role="alert" hidden>Escribe al menos la marca y el modelo.</p><button class="btn dark">Pedir tasación por WhatsApp</button></form></div></section>
+<section class="help"><div class="w"><h2>Comprar en Car Chep</h2><dl>
+<div><dt>Revisados antes de entregarlos</dt><dd>Todos los coches pasan una revisión antes de la venta.</dd></div>
+<div><dt>Te lo llevamos a casa</dt><dd>Entregamos en cualquier punto de la península. Pregúntanos las condiciones.</dd></div>
+<div><dt>Se puede financiar</dt><dd>Dinos qué coche te gusta y te pasamos la cuota y las condiciones.</dd></div>
+<div><dt>Coches por encargo</dt><dd>Si no está en la campa, lo buscamos. Dinos modelo y presupuesto.</dd></div></dl></div></section>
+<section class="visit" id="visita"><div class="w two"><div><h2>Ven a verlos</h2><address>Barrio Poo, 17<br>39310 Miengo, Cantabria</address><div class="stack"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Car+Chep+Barrio+Poo+17+39310+Miengo">Cómo llegar</a><a class="btn line" href="tel:+34657413671">Llamar</a></div></div>
+<div><h2>Horario</h2><table><tr><td>Lunes a viernes</td><td>8:30–13:00 y 15:00–19:00</td></tr><tr><td>Sábado</td><td>10:00–13:00</td></tr><tr><td>Domingo</td><td>Cerrado</td></tr></table></div></div></section>
+</main>
+<footer><div class="w"><p><a href="https://www.instagram.com/car_chep">Instagram</a><a href="https://www.tiktok.com/@carchep1">TikTok</a><a href="https://www.facebook.com/carchep.es">Facebook</a><a href="https://www.youtube.com/@CARCHEPMIENGO">YouTube</a><a href="mailto:carchepmiengo@gmail.com">carchepmiengo@gmail.com</a></p><p>Propuesta de diseño de <a href="https://skey.es" style="margin:0">Skey</a>. Coches, precios y fotos tomados de carchep.es el 23 de diciembre de 2026; pueden haber cambiado.</p></div></footer>
+<div class="bar"><a class="btn line" href="tel:+34657413671">Llamar</a><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+<dialog id="d" aria-labelledby="dn"><button class="x" aria-label="Cerrar" id="dx">×</button><div class="dg"><div class="im"><img id="di" alt=""></div><div class="dt"><h2 id="dn"></h2><span class="big" id="dp"></span><dl id="dl"></dl><a class="btn" id="dw" target="_blank" rel="noopener">Preguntar por WhatsApp</a><a class="btn dark" href="tel:+34657413671">Llamar al 657 413 671</a><a class="btn line" id="df" target="_blank" rel="noopener">Ver todas las fotos</a></div></div></dialog>
+<script>
+const D=[["Citroen C5 2.0 feel edition",5999,2017,207217,"Automático","Diésel","C",0,0,"2026/12/2-9-500x667.jpeg","2026/12/2-9.jpeg","citroen-c5-2-0-feel-edition"],["Citroen Xsara Picasso 1.8 16v",2699,2000,51928,"Manual","Gasolina","",0,0,"2026/12/2-8-500x500.jpeg","2026/12/2-8.jpeg","citroen-xsara-picasso-1-8-16v"],["Ford Fiesta 1.4 Trend",1999,2006,284309,"Manual","Diésel","B",0,0,"2026/12/3-6-500x500.jpeg","2026/12/3-6.jpeg","ford-fiesta-1-4-trend"],["Renault Megane 1.5DCI",999,2002,307553,"Manual","Diésel","B",0,0,"2026/12/RM-9714-FJX-2-500x667.jpeg","2026/12/RM-9714-FJX-2.jpeg","renault-megane-1-5dci"],["Volkswagen Touran 1.9 TDI Advance",2700,2004,380150,"Automático","Diésel","",0,0,"2026/12/download-2.png","2026/12/download-2.png","volkswagen-touran-1-9-tdi-advance"],["Citroen Berlingo 1.6 HDi",2499,2015,663000,"Manual","Diésel","B",0,1,"2026/12/CB-2319JDZ-11-500x667.jpeg","2026/12/CB-2319JDZ-11.jpeg","citroen-berlingo-1-6-hdi"],["Nissan Primastar",2500,2004,399393,"","Diésel","",1,1,"2026/12/NF-2468-DBC-3-500x375.jpeg","2026/12/NF-2468-DBC-3.jpeg","nissan-primastar"],["Opel Astra 1.6 CDTi SS",4999,2015,234728,"Manual","Diésel","C",0,0,"2026/12/descarga-17-500x375.jpg","2026/12/descarga-17.jpg","opel-astra-1-6-cdti-ss"],["Opel Corsa Essentia 1.2 16v",2499,2005,143849,"Manual","Gasolina","B",1,0,"2026/12/descarga-8-500x375.jpg","2026/12/descarga-8.jpg","opel-corsa-essentia-1-2-16v"],["Opel Corsa Enjoy 1.4 16v",2200,2005,140228,"Manual","Gasolina","B",0,0,"2026/12/OC-5401-DPR-18-1-500x375.jpeg","2026/12/OC-5401-DPR-18-1.jpeg","opel-corsa-enjoy-1-4-16v"],["Renault Megane Confort Dynamique",2499,2003,219576,"Manual","Gasolina","B",0,0,"2026/12/descarga-2-500x375.jpg","2026/12/descarga-2.jpg","renault-megane-confort-dynamique"],["Renault Scenic Emotion 1.6 16V EU4",2500,2006,110900,"Manual","Gasolina","B",1,0,"2026/12/RC-0437-DBD-4-500x667.jpeg","2026/12/RC-0437-DBD-4.jpeg","renault-scenic-emotion-1-6-16v-eu4"],["Audi A6 Berlina 2.0 TDi",4499,2008,293820,"Manual","Diésel","B",0,0,"2026/12/AA6-3948-GDY-10-500x375.jpeg","2026/12/AA6-3948-GDY-10.jpeg","audi-a6-berlina-2-0-tdi"],["BMW X3 xdrive 2.0d",10999,2013,184995,"Automático","Diésel","B",0,0,"2026/12/3-5-500x500.jpeg","2026/12/3-5.jpeg","bmw-x3-xdrive-2-0d"],["BMW X4 20D Xdrive",11999,2016,278521,"Automático","Diésel","C",0,0,"2026/12/2-5-500x500.jpeg","2026/12/2-5.jpeg","bmw-x4-20d-xdrive"],["Volkswagen LT 46 2.5 TDI larga",3999,2001,510315,"Manual","Diésel","",1,1,"2026/12/2-3-500x500.jpeg","2026/12/2-3.jpeg","volkswagen-lt-46-2-5-tdi-larga"],["Hyundai I30 CW 1600 CRDI Style Sport",3499,2009,324136,"Manual","Diésel","B",0,0,"2026/12/2-1-500x500.jpeg","2026/12/2-1.jpeg","hyundai-i30-cw-1600-crdi-style-sport"],["Ford KA 4 1.3i",999,1998,148470,"Manual","Gasolina","",1,0,"2026/12/3-500x500.jpeg","2026/12/3.jpeg","ford-ka-4-1-3i"],["Opel Insignia S.Tourer 2.0 CDTI eco SS 160 Excellence",4999,2012,168349,"Manual","Diésel","B",0,0,"2026/11/2-21-500x500.jpeg","2026/11/2-21.jpeg","opel-insignia-s-tourer-2-0-cdti-eco-ss-160-excellence"],["Opel Vectra 1.9 CDTI",2499,2007,334687,"Manual","Diésel","B",0,0,"2026/11/3-20-500x500.jpeg","2026/11/3-20.jpeg","opel-vectra-1-9-cdti"],["Audi Q2 Design 16TDI",9499,2020,322611,"Manual","Diésel","C",0,0,"2026/11/3-19-500x500.jpeg","2026/11/3-19.jpeg","audi-q2-design-16tdi"],["Opel Zafira Elegance 2.2 DTI",1999,2002,283148,"Manual","Diésel","",0,0,"2026/11/2-18-500x500.jpeg","2026/11/2-18.jpeg","opel-zafira-elegance-2-2-dti"],["Mitsubishi Outlander 220 DI-D",5499,2012,269687,"Manual","Diésel","B",0,0,"2026/11/3-16-500x500.jpeg","2026/11/3-16.jpeg","mitsubishi-outlander-220-di-d"],["Opel Astra 2.0 DTI 16V",1700,2003,283372,"Manual","Diésel","",1,0,"2026/11/2-9-500x500.jpeg","2026/11/2-9.jpeg","opel-astra-2-0-dti-16v"],["Fiat Ulysee 2.2 JTD 16V Emotion Plus",2999,2005,286365,"Manual","Diésel","",0,0,"2026/10/3-32-500x500.jpeg","2026/10/3-32.jpeg","fiat-ulysee-2-2-jtd-16v-emotion-plus"],["Ford Fiesta 1.4 TDCI Coupe Ambiente",2499,2007,313230,"Manual","Diésel","B",0,0,"2026/10/2-32-500x500.jpeg","2026/10/2-32.jpeg","ford-fiesta-1-4-tdci-coupe-ambiente"],["Opel Insignia 1.8 16v Edition",4499,2011,247164,"Manual","Gasolina","C",0,0,"2026/10/3-31-500x500.jpeg","2026/10/3-31.jpeg","opel-insignia-1-8-16v-edition"],["Audi Q7 3.0 TDI Quattro DPF",7499,2007,343747,"Automático","Diésel","B",0,0,"2026/10/3-30-500x500.jpeg","2026/10/3-30.jpeg","audi-q7-3-0-tdi-quattro-dpf"],["Audi A4 2.0 TDI",3999,2007,283000,"Manual","Diésel","B",0,0,"2026/10/2-25-500x500.jpeg","2026/10/2-25.jpeg","audi-a4-2-0-tdi"],["Nissan Qashqai 2.0 dCi Acenta 4x2",4999,2010,310886,"Manual","Diésel","B",0,0,"2026/10/1-25-500x500.jpeg","2026/10/1-25.jpeg","nissan-qashqai-2-0-dci-acenta-4x2"],["Fiat Stilo 1.9 JTD Actual",2599,2004,216483,"Manual","Diésel","",0,0,"2026/10/3-24-500x500.jpeg","2026/10/3-24.jpeg","fiat-stilo-1-9-jtd-actual"],["Citroen Jumper 2.2 Bluehdi",15499,2021,74069,"Manual","Diésel","C",0,1,"2026/10/2-21-500x500.jpeg","2026/10/2-21.jpeg","citroen-jumper-2-2-bluehdi"],["SEAT Altea 1.9 TDI Green",4999,2009,309280,"Manual","Diésel","B",0,0,"2026/10/2-16-500x500.jpeg","2026/10/2-16.jpeg","seat-altea-1-9-tdi-green"],["DS DS4 1.6 HDI",8499,2014,102686,"Manual","Diésel","B",0,0,"2026/10/6-14-500x500.jpeg","2026/10/6-14.jpeg","ds-ds4-1-6-hdi"],["Fiat Dobló Multijet 1.3",4999,2014,363960,"Manual","Diésel","B",0,1,"2026/10/3-11-500x500.jpeg","2026/10/3-11.jpeg","fiat-doblo-multijet-1-3"],["Volkswagen LT 28 Furgon 2.5 TDI",3999,2002,588315,"Manual","Diésel","",0,1,"2026/10/3-9-500x500.jpeg","2026/10/3-9.jpeg","volkswagen-lt-28-furgon-2-5-tdi"],["Mercedes-Benz Clase E E200 CDI",5499,2013,598741,"Automático","Diésel","B",0,0,"2026/11/2-6-500x500.jpeg","2026/11/2-6.jpeg","mercedes-benz-clase-e-e200-cdi"],["Citroen C-Elyseé Seduction 12 VTI",4199,2013,141470,"Manual","Gasolina","C",0,0,"2026/09/2-7-500x500.jpeg","2026/09/2-7.jpeg","citroen-c-elysee-seduction-12-vti"],["Peugeot 508 Business Line 1.6 HDI",4499,2011,291742,"Automático","Diésel","B",0,0,"2026/09/3-6-500x500.jpeg","2026/09/3-6.jpeg","peugeot-508-business-line-1-6-hdi"],["Citroen Grand C4 Picasso 1.6 HDi Exclusive",4499,2007,178980,"Automático","Diésel","B",0,0,"2026/09/3-1-500x500.jpeg","2026/09/3-1.jpeg","citroen-grand-c4-picasso-1-6-hdi-exclusive"],["Suzuki Alto 1.0 GLX",2699,2010,248430,"Manual","Gasolina","C",0,0,"2026/08/3-18-500x500.jpeg","2026/08/3-18.jpeg","suzuki-alto-1-0-glx"],["Fiat Dobló 1.4",8799,2021,81076,"Manual","","ECO",0,1,"2026/08/3-5-500x500.jpeg","2026/08/3-5.jpeg","fiat-doblo-1-4"],["Renault Kangoo Express 1.9D",2500,2003,294235,"Manual","Diésel","",0,1,"2026/08/2-9-500x500.jpeg","2026/08/2-9.jpeg","renault-kangoo-express-1-9d"],["Fiat Panda 1.2i",3499,2004,101853,"Manual","Gasolina","B",0,0,"2026/07/3-9-500x500.jpeg","2026/07/3-9.jpeg","fiat-panda-1-2i"],["Citroen C4 1.6 HDI Sport",5499,2011,156130,"Manual","Diésel","B",0,0,"2026/07/3-4-500x500.jpeg","2026/07/3-4.jpeg","citroen-c4-1-6-hdi-sport"],["Renault Clio Expresion 1.2 16V",4999,2011,127987,"Manual","Gasolina","C",0,0,"2026/07/3-3-500x500.jpeg","2026/07/3-3.jpeg","renault-clio-expresion-1-2-16v"],["Opel Combo Cargo 1.3 CDTI",4999,2018,272581,"Manual","Diésel","C",0,1,"2026/06/2-4-500x500.jpeg","2026/06/2-4.jpeg","opel-combo-cargo-1-3-cdti"],["Citroen C5 2.0 HDI",2499,2002,331062,"Manual","Diésel","",0,0,"2026/05/2-11-500x500.jpeg","2026/05/2-11.jpeg","citroen-c5-2-0-hdi"],["Citroen C4 Sedán HDi 110cv FP Collection",3499,2010,323586,"Manual","Diésel","B",0,0,"2026/04/3-26-500x500.jpeg","2026/04/3-26.jpeg","citroen-c4-sedan-hdi-110cv-fp-collection"],["Peugeot 308 SW 1.6 Bluehdi S&S",5999,2015,269540,"Manual","Diésel","C",0,0,"2026/03/1-20-500x500.jpeg","2026/03/1-20.jpeg","peugeot-308-sw-1-6-bluehdi-ss"],["Dodge Journey 2.0 CRD",4999,2008,243928,"Manual","Diésel","B",0,0,"2026/03/2-9-500x500.jpeg","2026/03/2-9.jpeg","dodge-journey-2-0-crd"],["Renault Clio Authentique dCi eco2",4499,2015,330062,"Manual","Diésel","C",0,0,"2026/02/2-30-500x500.jpeg","2026/02/2-30.jpeg","renault-clio-authentique-dci-eco2"],["Citroen DS4 1.6 HDI Design",5999,2014,248385,"Manual","Diésel","B",0,0,"2026/02/1-25-500x500.jpeg","2026/02/1-25.jpeg","citroen-ds4-1-6-hdi-design"],["BMW X1 Xdrive 2.0",9499,2012,294925,"Automático","Diésel","B",0,0,"2026/02/2-16-500x500.jpeg","2026/02/2-16.jpeg","bmw-x1-xdrive-2-0"],["Citroen C2 1.4 HDI",2499,2004,291674,"Manual","Diésel","",0,0,"2026/02/2-7-500x500.jpeg","2026/02/2-7.jpeg","citroen-c2-1-4-hdi"],["DS DS4 SS Style 1.2i",7999,2015,143811,"Manual","Gasolina","C",0,0,"2025/10/2-45-500x500.jpeg","2025/10/2-45.jpeg","ds-ds4-ss-style-1-2i"],["KIA Cerato 2.0 CRDi LX",2299,2004,367627,"Manual","Diésel","",0,0,"2025/10/2-18-500x500.jpeg","2025/10/2-18.jpeg","kia-cerato-2-0-crdi-lx"]].map((a,i)=>({i,n:a[0],p:a[1],y:a[2],k:a[3],c:a[4],g:a[5],e:a[6],v:a[7],van:a[8],t:a[9],img:a[10],u:a[11]}));
+const UP="https://carchep.es/wp-content/uploads/",FI="https://carchep.es/coches-segunda-mano-y-ocasion-en-miengo-cantabria/",S=[1000,1500,2000,2500,3000,3500,4000,5000,6000,8000,10000,12000,16000];
+const $=s=>document.getElementById(s),nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."),wa=t=>"https://wa.me/34657413671?text="+encodeURIComponent(t),norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const F=[["Automático",x=>x.c==="Automático"],["Gasolina",x=>x.g==="Gasolina"],["Diésel",x=>x.g==="Diésel"],["Menos de 200.000 km",x=>x.k&&x.k<2e5],["Etiqueta C o ECO",x=>x.e==="C"||x.e==="ECO"],["Furgonetas",x=>x.van]],on=new Set();
+let lim=12;const free=D.filter(x=>!x.v);
+const h=S.map((s,i)=>free.filter(x=>x.p<=s&&(i===0||x.p>S[i-1])).length),mx=Math.max(...h);
+$("bars").innerHTML=h.map(n=>`<i style="height:${n/mx*100}%"></i>`).join("");
+F.forEach(([t],i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed","false");b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);if(i===1)on.delete(2);if(i===2)on.delete(1);[...$("chips").children].forEach((c,k)=>c.setAttribute("aria-pressed",on.has(k)));lim=12;draw()};$("chips").append(b)});
+const info=x=>[x.y,nf(x.k)+" km",x.c,x.g].filter(Boolean).join(", ");
+function draw(){const s=S[$("r").value],q=norm($("q").value.trim()),o=$("o").value;
+ $("max").value=nf(s)+" €";$("r").setAttribute("aria-valuetext",nf(s)+" euros");[...$("bars").children].forEach((b,i)=>b.classList.toggle("on",i<=+$("r").value));
+ const inB=free.filter(x=>x.p<=s).length;$("cnt").textContent=inB===1?"1 coche por ese dinero o menos":inB+" coches por ese dinero o menos";$("go").textContent=inB===1?"Ver el coche":"Ver los "+inB+" coches";
+ let L=D.filter(x=>x.p<=s&&[...on].every(i=>F[i][1](x))&&norm(x.n).includes(q));
+ const by={n:(a,b)=>a.i-b.i,p:(a,b)=>a.p-b.p,k:(a,b)=>a.k-b.k,y:(a,b)=>b.y-a.y}[o];L.sort((a,b)=>a.v-b.v||by(a,b));const n=L.filter(x=>!x.v).length;
+ $("tit").textContent=(n===1?"1 coche":n+" coches")+" hasta "+nf(s)+" €";
+ $("list").innerHTML=L.slice(0,lim).map(x=>`<li class="car${x.v?" sold":""}" data-i="${x.i}"><div class="ph"><img src="${UP+x.t}" alt="" loading="lazy" decoding="async"><span class="price">${x.v?"Vendido":nf(x.p)+" €"}</span></div><h3><button type="button">${x.n}</button></h3><p>${info(x)}${x.e?`<br>Etiqueta ${x.e}`:""}</p></li>`).join("");
+ $("none").hidden=L.length>0;$("more").hidden=L.length<=lim;$("enc").href=wa(`Hola, busco un coche por encargo${q?" ("+$("q").value.trim()+")":""}, hasta ${nf(s)} €.`)}
+["r","q","o"].forEach(i=>$(i).addEventListener("input",()=>{lim=12;draw()}));$("more").onclick=()=>{lim+=12;draw()};
+$("list").onclick=e=>{const c=e.target.closest(".car");if(!c)return;const x=D[c.dataset.i];$("di").src=UP+x.img;$("di").alt=x.n;$("dn").textContent=x.n;$("dp").textContent=x.v?"Vendido":nf(x.p)+" €";
+ $("dl").innerHTML=[["Año",x.y],["Kilómetros",nf(x.k)+" km"],["Cambio",x.c],["Combustible",x.g],["Etiqueta",x.e]].filter(a=>a[1]).map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join("");
+ $("dw").href=wa(x.v?`Hola, he visto que el ${x.n} está vendido. ¿Tenéis algo parecido?`:`Hola, me interesa el ${x.n} de ${x.y}, a ${nf(x.p)} €. ¿Sigue disponible?`);$("df").href=FI+x.u+"/";$("d").showModal()};
+$("dx").onclick=()=>$("d").close();$("d").onclick=e=>{if(e.target===$("d"))$("d").close()};$("d").addEventListener("close",()=>$("di").removeAttribute("src"));
+$("wa").href=wa("Hola, os escribo desde la web.");
+$("fs").onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();$("serr").hidden=!!v("sm");if(!v("sm")){$("sm").focus();return}
+ location.href=wa(`Hola, quiero vender mi coche.\n${v("sm")}${v("sy")?", de "+v("sy"):""}${v("sk")?", "+v("sk")+" km":""}.${v("se")?"\nEstado: "+v("se"):""}`)};
+draw();
+</script></body></html>
