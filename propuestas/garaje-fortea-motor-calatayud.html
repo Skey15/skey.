@@ -72,9 +72,9 @@ footer{background:var(--ink);color:#c5cad4;font-size:14px;padding:24px 0}
         <label><input type="checkbox" value="una avería"><span>Avería o testigo</span></label>
       </div></fieldset>
       <input type="text" id="coche" aria-label="Marca, modelo y año" placeholder="Marca, modelo y año">
-      <button class="btn" type="submit">Preparar mensaje de cita</button>
+      <button class="btn" type="submit">Pedir cita por WhatsApp</button>
       <a class="btn alt" href="tel:+34976541314">Llamar al taller</a>
-      <p class="note" id="msg" aria-live="polite">WhatsApp: <span class="pend">número pendiente de confirmar</span></p>
+      <p class="note" id="msg" aria-live="polite">Se abre WhatsApp con tu mensaje listo para enviar.</p>
     </form>
   </div>
 </header>
@@ -104,7 +104,7 @@ footer{background:var(--ink);color:#c5cad4;font-size:14px;padding:24px 0}
 </div></section>
 <footer><div class="w">Propuesta de diseño de <a href="https://skey.es" style="color:#fff">Skey</a>. Textos y datos pendientes de revisión por el taller.</div></footer>
 <script>
-const WHATSAPP = ""; // número del taller, con 34 delante
+const WHATSAPP = "34674718894";
 document.getElementById("cita").addEventListener("submit", async e => {
   e.preventDefault();
   const picks = [...e.target.querySelectorAll("input:checked")].map(i => i.value);
