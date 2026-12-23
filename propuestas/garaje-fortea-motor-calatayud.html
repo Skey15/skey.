@@ -2,120 +2,199 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><!-- quitar cuando el taller la apruebe -->
-<meta name="description" content="Taller multimarca en Calatayud: diagnóstico, revisiones, climatización, neumáticos y cambios de aceite.">
+<meta name="theme-color" content="#0f2d66">
 <title>Propuesta de web · Garaje Fortea Motor, Calatayud (diseño de Skey)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Taller multimarca en Calatayud: diagnóstico, revisiones, climatización, neumáticos, cambios de aceite y averías. Pide cita por WhatsApp.">
+<link rel="preload" href="fortea/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fortea/coche.glb" as="fetch" crossorigin>
 <style>
-:root{--blue:#0f2d66;--red:#d22730;--floor:#eceef1;--ink:#151a23;--mut:#596273;--pend:#8a5a00}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fortea/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fortea/barlow-latin-600-normal.woff2)}
+@font-face{font-family:BarlowC;font-weight:800;font-display:swap;src:url(fortea/barlow-condensed-latin-800-normal.woff2)}
+:root{--blue:#0f2d66;--red:#c8141f;--floor:#dde2e9;--ink:#141a26;--mut:#4b566a;--line:#b9c2d0;--head:60px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:17px/1.55 Barlow,system-ui,sans-serif;background:var(--floor);color:var(--ink)}
-.demo{background:#000;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 14px}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2,.logo{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1}
-header{background:var(--blue);color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
-.logo{font-size:27px}
-.top a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.hero{display:grid;gap:30px;padding-top:34px;padding-bottom:54px;align-items:start}
-h1{font-size:clamp(48px,11vw,88px)}
-.hero p{margin-top:14px;font-size:19px;max-width:30em;opacity:.9}
-.stripes{height:18px;background:repeating-linear-gradient(-55deg,var(--red) 0 26px,#fff 26px 40px)}
-.order{background:#fff;color:var(--ink);padding:22px;border-top:10px solid var(--red)}
-.order h2{font-size:32px}
-fieldset{border:0;margin-top:14px}
-legend{font-weight:600;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0}
-.chips span{display:block;border:2px solid #c6ccd6;padding:8px 12px;font-weight:500}
-.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.chips input:focus-visible+span,a:focus-visible,button:focus-visible{outline:3px solid #f5a300;outline-offset:2px}
-input[type=text]{width:100%;margin-top:14px;padding:12px;font:inherit;border:2px solid #c6ccd6}
-.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;margin-top:10px;padding:14px;font:600 17px Barlow,sans-serif;text-decoration:none;background:var(--red);color:#fff}
-.btn.alt{background:var(--blue)}
-.note{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.5em}
-.pend{color:var(--pend);font-weight:600}
-section{padding:52px 0}
-h2{font-size:44px;margin-bottom:20px}
-.serv{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:36px}
-.serv li{border-bottom:2px solid #cfd4dd;padding:16px 0}
-.serv b{display:block;font:700 27px "Barlow Condensed",sans-serif;color:var(--blue)}
-.where{background:#fff}
-.cols{display:grid;gap:30px}
-table{border-collapse:collapse;width:100%}
-td{padding:9px 0;border-bottom:1px solid #dde1e8}td+td{text-align:right;font-weight:600}
-footer{background:var(--ink);color:#c5cad4;font-size:14px;padding:24px 0}
-@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}.cols{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Barlow,system-ui,sans-serif;background:var(--floor);color:var(--ink);padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+h1,h2,.logo{font-family:BarlowC,Impact,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(54px,8vw,116px);color:var(--blue)}
+h2{font-size:clamp(42px,5.4vw,72px);color:var(--blue)}
+h3{font-size:17px;font-weight:600;margin:18px 0 6px}
+a{color:inherit}
+:focus-visible{outline:3px solid #e08a00;outline-offset:3px}
+.demo{background:#000;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 14px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+header .w{height:var(--head);display:flex;align-items:center;gap:28px}
+.logo{font-size:27px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:none;gap:26px}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 17px/1.2 Barlow,sans-serif;padding:15px 22px;text-decoration:none;text-align:center;background:var(--red);color:#fff;border-radius:3px}
+.btn:hover{background:#a90e18}
+.btn.alt{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.btn.alt:hover{background:var(--blue);color:#fff}
+.add{margin-top:20px;background:var(--blue)}.add:hover{background:#0a2150}
+.add[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+/* recorrido */
+#tour{position:relative}
+#stage{position:sticky;top:var(--head);height:46svh;z-index:5;overflow:hidden;background:linear-gradient(#cbd3de,var(--floor) 88%);touch-action:pan-y}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s}
+#stage.ready canvas{opacity:1}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(#dde2e900,var(--floor));pointer-events:none}
+#tags{z-index:1}
+#load{position:absolute;inset:auto 0 14px;text-align:center;color:var(--mut);font-size:15px}.ready #load{display:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;height:0;font:600 14px/28px Barlow,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;border:0;background:none;color:var(--ink);padding:0;will-change:transform}
+.tag.on{opacity:1;visibility:visible;transition:opacity .3s}
+.tag::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+.tag{text-indent:0}
+.tag{--b:#fff}
+.tag{transform-origin:0 0}
+.tag>i{position:absolute;left:14px;top:-14px;height:28px;padding:0 9px;background:var(--b);font-style:normal;border-radius:3px;box-shadow:0 1px 5px #0f2d6638}
+.tag.flip>i{left:auto;right:14px}
+.tag.go{pointer-events:auto;cursor:pointer}.tag.go>i{background:var(--blue);color:#fff;line-height:34px;height:34px;top:-17px}.tag.go:hover>i{background:var(--red)}
+.chapter{padding:26px 20px 70px;min-height:calc(100svh - var(--head) - 46svh);scroll-margin-top:46svh}
+.chapter p{margin-top:12px;max-width:34em}
+.chapter ul{list-style:none}.chapter li{padding:7px 0 7px 24px;position:relative}.chapter li+li{border-top:1px solid var(--line)}
+.chapter li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;background:var(--red);transform:skewX(-24deg)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.no3d #stage{display:none}
+/* cita */
+#cita{background:var(--blue);color:#fff;padding:64px 0 72px;position:relative;z-index:6}
+#cita h2,#taller h2.inv{color:#fff}
+.grid{display:grid;gap:40px}
+form p.lead{margin:12px 0 22px;color:#d4dcec}
+fieldset{border:0;margin-bottom:22px}legend,.lab{font-weight:600;margin-bottom:9px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips span{display:block;padding:10px 14px;border-radius:3px;box-shadow:inset 0 0 0 2px #6f86b4;font-weight:600}
+.chips input:checked+span{background:#fff;color:var(--blue);box-shadow:none}
+.chips input:focus-visible+span{outline:3px solid #ffb02e;outline-offset:2px}
+.field{width:100%;font:400 17px Barlow,sans-serif;padding:13px 14px;border:0;border-radius:3px;background:#fff;color:var(--ink);margin-bottom:18px}
+textarea.field{min-height:92px;resize:vertical}
+.prev{background:#fff;color:var(--ink);padding:24px;border-top:12px solid var(--red);align-self:start}
+.prev blockquote{margin:12px 0 20px;padding:14px 16px;background:#e4f3dd;border-radius:3px 12px 12px;white-space:pre-line;overflow-wrap:anywhere}
+.prev .btn{width:100%}.prev .btn+.btn{margin-top:10px}
+.prev small{display:block;margin-top:12px;color:var(--mut);font-size:14px}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:8px}
+/* taller */
+#taller{padding:68px 0 76px;background:#fff;position:relative;z-index:6}
+#taller h2{margin-bottom:18px}
+.state{font-weight:600;margin-bottom:14px}.state::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#8b94a3;margin-right:9px}.state.open::before{background:#1b8a3f}
+table{width:100%;border-collapse:collapse}td{padding:9px 0;border-bottom:1px solid #dfe3ea}td+td{text-align:right;white-space:nowrap}tr.hoy{font-weight:600}
+address{font-style:normal;font-size:20px;margin-bottom:18px}
+.stack{display:flex;flex-wrap:wrap;gap:12px}
+.note{color:var(--mut);font-size:15px;margin-top:14px}
+.rate{margin-top:34px;padding-top:24px;border-top:1px solid #dfe3ea}
+footer{background:var(--ink);color:#c3cad7;font-size:15px;padding:28px 0;position:relative;z-index:6}
+.bar{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line)}
+.bar .btn{padding:15px 8px}
+@media(min-width:900px){
+ body{padding-bottom:0}.bar{display:none}header nav{display:flex}
+ #stage{height:calc(100vh - var(--head));margin-bottom:calc(-100vh + var(--head));z-index:0;touch-action:auto;cursor:grab}
+ #stage::after{content:"";position:absolute;inset:0 48% 0 0;height:auto;background:linear-gradient(90deg,#d5dbe4 62%,#d5dbe400);pointer-events:none}
+ #tags{z-index:1}
+ .chapter{position:relative;z-index:1;pointer-events:none;min-height:125vh;display:flex;align-items:center;max-width:1240px;margin:0 auto;scroll-margin-top:0}
+ .chapter.hero{min-height:calc(100vh - var(--head))}
+ .panel{pointer-events:auto;width:min(430px,38vw)}.hero .panel{width:min(520px,42vw)}
+ .grid{grid-template-columns:1.25fr 1fr;gap:72px}#taller .grid{grid-template-columns:1fr 1fr}
+ .no3d .chapter{min-height:0;padding-block:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="demo">Propuesta de diseño creada por Skey para Garaje Fortea Motor · No es la web oficial</div>
-<header>
-  <div class="w top"><span class="logo">Garaje Fortea Motor</span><a href="tel:+34976541314">976 54 13 14</a></div>
-  <div class="w hero">
-    <div>
-      <h1>Taller multimarca en Calatayud</h1>
-      <p>Diagnóstico, revisiones, climatización, neumáticos y cambios de aceite en C. Vía Dueville, 27.</p>
-    </div>
-    <form class="order" id="cita">
-      <h2>¿Qué necesita tu coche?</h2>
-      <fieldset><legend>Elige una o varias</legend><div class="chips">
-        <label><input type="checkbox" value="cambio de aceite"><span>Aceite</span></label>
-        <label><input type="checkbox" value="revisión"><span>Revisión</span></label>
-        <label><input type="checkbox" value="neumáticos"><span>Neumáticos</span></label>
-        <label><input type="checkbox" value="aire acondicionado"><span>Aire acondicionado</span></label>
-        <label><input type="checkbox" value="una avería"><span>Avería o testigo</span></label>
-      </div></fieldset>
-      <input type="text" id="coche" aria-label="Marca, modelo y año" placeholder="Marca, modelo y año">
-      <button class="btn" type="submit">Pedir cita por WhatsApp</button>
-      <a class="btn alt" href="tel:+34976541314">Llamar al taller</a>
-      <p class="note" id="msg" aria-live="polite">Se abre WhatsApp con tu mensaje listo para enviar.</p>
-    </form>
-  </div>
-</header>
-<div class="stripes"></div>
-<section><div class="w">
-  <h2>Servicios</h2>
-  <ul class="serv">
-    <li><b>Multimarca</b>Trae tu coche, sea de la marca que sea.</li>
-    <li><b>Diagnóstico</b>Localizamos el origen del fallo o del testigo encendido.</li>
-    <li><b>Revisiones</b>Mantenimiento periódico de tu vehículo.</li>
-    <li><b>Climatización</b>Aire acondicionado y calefacción.</li>
-    <li><b>Neumáticos</b>Cambio y revisión de ruedas.</li>
-    <li><b>Cambios de aceite</b>Aceite y filtros.</li>
-  </ul>
+<header><div class="w"><a class="logo" href="#inicio">Fortea Motor</a>
+<nav aria-label="Principal"><a href="#aceite">Servicios</a><a href="#taller">Horario y dirección</a><a href="#cita">Pedir cita</a></nav>
+<a class="tel" href="tel:+34976541314">976 54 13 14</a></div></header>
+<main>
+<div id="tour">
+<div id="stage"><div id="tags"></div><p id="load">Cargando el coche…</p></div>
+<section class="chapter hero" id="inicio" data-view="inicio"><div class="panel">
+<h1>¿Qué le pasa a tu coche?</h1>
+<p>Toca una parte del coche o baja para verlo por dentro. Somos un taller multimarca en Calatayud.</p>
+<div class="cta"><a class="btn" href="#cita">Pedir cita</a><a class="btn alt" href="#aceite">Ver servicios</a></div>
 </div></section>
-<section class="where"><div class="w cols">
-  <div><h2>Horario</h2>
-    <table>
-      <tr><td>Lunes a viernes</td><td>9:00–13:00 y 15:00–19:00</td></tr>
-      <tr><td>Sábado y domingo</td><td>Cerrado</td></tr>
-    </table>
-  </div>
-  <div><h2>Dónde estamos</h2>
-    <p>C. Vía Dueville, 27<br>50300 Calatayud, Zaragoza</p>
-    <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Garaje+Fortea+Motor+Calatayud">Cómo llegar</a>
-  </div>
+<section class="chapter" id="aceite" data-view="aceite"><div class="panel">
+<h2>Cambio de aceite</h2><p>El aceite engrasa y enfría el motor, pero con los kilómetros pierde esas propiedades. Al cambiarlo se pone también un filtro nuevo.</p>
+<h3>Tráelo si</h3><ul><li>Llevas un año o los kilómetros que marca el fabricante</li><li>Se enciende el testigo de la aceitera: para el motor y llama</li><li>Ves manchas de aceite donde aparcas</li></ul>
+<button class="btn add" type="button" data-add="aceite" aria-pressed="false">Añadir a mi cita</button>
 </div></section>
-<footer><div class="w">Propuesta de diseño de <a href="https://skey.es" style="color:#fff">Skey</a>. Textos y datos pendientes de revisión por el taller.</div></footer>
+<section class="chapter" id="revision" data-view="revision"><div class="panel">
+<h2>Revisiones</h2><p>Se comprueba lo que se desgasta con el uso, para cambiarlo antes de que falle: filtros, correas, frenos, suspensión y niveles.</p>
+<h3>Tráelo si</h3><ul><li>Te toca por fecha o por kilómetros</li><li>Se acerca la ITV</li><li>Vas a hacer un viaje largo</li></ul>
+<button class="btn add" type="button" data-add="revision" aria-pressed="false">Añadir a mi cita</button>
+</div></section>
+<section class="chapter" id="diagnostico" data-view="diagnostico"><div class="panel">
+<h2>Diagnóstico</h2><p>El coche guarda un código cuando detecta un fallo. Se conecta el equipo, se lee ese código y se busca la causa antes de cambiar piezas.</p>
+<h3>Tráelo si</h3><ul><li>Hay un testigo encendido en el cuadro</li><li>Notas tirones o que ha perdido fuerza</li><li>Le cuesta arrancar</li></ul>
+<button class="btn add" type="button" data-add="diagnostico" aria-pressed="false">Añadir a mi cita</button>
+</div></section>
+<section class="chapter" id="clima" data-view="clima"><div class="panel">
+<h2>Climatización</h2><p>El compresor mueve el gas, el condensador suelta el calor y el aire entra frío al habitáculo. Si falla una parte, el aire deja de enfriar.</p>
+<h3>Tráelo si</h3><ul><li>El aire sale templado</li><li>Huele mal al encenderlo</li><li>Los cristales tardan en desempañarse</li></ul>
+<button class="btn add" type="button" data-add="clima" aria-pressed="false">Añadir a mi cita</button>
+</div></section>
+<section class="chapter" id="neumaticos" data-view="neumaticos"><div class="panel">
+<h2>Neumáticos</h2><p>Son lo único del coche que toca el suelo. Se mira el dibujo, la presión y si se gastan por igual, y se cambian cuando hace falta.</p>
+<h3>Tráelo si</h3><ul><li>El dibujo se acerca a 1,6 mm, el mínimo legal</li><li>El volante vibra o el coche se va a un lado</li><li>Hay cortes o bultos en la goma</li></ul>
+<button class="btn add" type="button" data-add="neumaticos" aria-pressed="false">Añadir a mi cita</button>
+</div></section>
+<section class="chapter" id="averia" data-view="averia"><div class="panel">
+<h2>Averías</h2><p>Cuéntanos qué notas y cuándo pasa, y te decimos cómo traerlo.</p>
+<h3>Llámanos si</h3><ul><li>Hace ruidos que antes no hacía</li><li>Echa humo o el motor se calienta</li><li>Se ha parado y no arranca</li></ul>
+<button class="btn add" type="button" data-add="averia" aria-pressed="false">Añadir a mi cita</button>
+</div></section>
+</div>
+<section id="cita"><form class="w grid" novalidate>
+<div><h2>Pide cita</h2><p class="lead">Marca lo que necesitas y te preparamos el mensaje para WhatsApp.</p>
+<fieldset><legend>¿Qué necesitas?</legend><div class="chips"><label><input type="checkbox" name="s" value="un cambio de aceite" data-k="aceite"><span>Cambio de aceite</span></label><label><input type="checkbox" name="s" value="una revisión" data-k="revision"><span>Revisiones</span></label><label><input type="checkbox" name="s" value="un diagnóstico" data-k="diagnostico"><span>Diagnóstico</span></label><label><input type="checkbox" name="s" value="revisar la climatización" data-k="clima"><span>Climatización</span></label><label><input type="checkbox" name="s" value="los neumáticos" data-k="neumaticos"><span>Neumáticos</span></label><label><input type="checkbox" name="s" value="una avería" data-k="averia"><span>Averías</span></label></div></fieldset>
+<label class="lab" for="coche">Marca, modelo y año</label><input class="field" id="coche" autocomplete="off" placeholder="Por ejemplo, Seat Ibiza de 2016">
+<fieldset><legend>¿Cuándo te viene bien?</legend><div class="chips">
+<label><input type="radio" name="q" value="lo antes posible"><span>Lo antes posible</span></label>
+<label><input type="radio" name="q" value="por la mañana"><span>Por la mañana</span></label>
+<label><input type="radio" name="q" value="por la tarde"><span>Por la tarde</span></label></div></fieldset>
+<label class="lab" for="nota">¿Qué notas? (opcional)</label><textarea class="field" id="nota" placeholder="Por ejemplo, un ruido al frenar"></textarea></div>
+<div class="prev"><h3 style="margin-top:0">Tu mensaje</h3><blockquote id="msg"></blockquote>
+<button class="btn" type="submit">Pedir cita por WhatsApp</button><a class="btn alt" href="tel:+34976541314">Llamar al 976 54 13 14</a>
+<p class="err" id="err" role="alert"></p>
+<small>Se abre WhatsApp con el mensaje escrito y lo envías tú. La cita queda confirmada cuando responda el taller.</small></div>
+</form></section>
+<section id="taller"><div class="w grid">
+<div><h2>Horario</h2><p class="state" id="state">Lunes a viernes, mañana y tarde</p><table id="hours">
+<tr data-d="1"><td>Lunes</td><td>9:00–13:00, 15:00–19:00</td></tr><tr data-d="2"><td>Martes</td><td>9:00–13:00, 15:00–19:00</td></tr><tr data-d="3"><td>Miércoles</td><td>9:00–13:00, 15:00–19:00</td></tr><tr data-d="4"><td>Jueves</td><td>9:00–13:00, 15:00–19:00</td></tr><tr data-d="5"><td>Viernes</td><td>9:00–13:00, 15:00–19:00</td></tr><tr data-d="6"><td>Sábado</td><td>Cerrado</td></tr><tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+</table><p class="note">En festivos puede cambiar. Llama antes de venir.</p></div>
+<div><h2>Dónde estamos</h2><address>C. Vía Dueville, 27<br>50300 Calatayud, Zaragoza</address>
+<div class="stack"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Garaje+Fortea+Motor+Calatayud">Cómo llegar</a><a class="btn alt" href="tel:+34976541314">Llamar</a></div>
+<p class="rate"><strong>4,5 de 5 en Google</strong>, con 37 reseñas en diciembre de 2026. <a href="https://www.google.com/maps/search/?api=1&query=Garaje+Fortea+Motor+Calatayud">Leer las reseñas</a></p></div>
+</div></section>
+</main>
+<footer><div class="w">Propuesta de diseño de <a href="https://skey.es">Skey</a>. Textos y datos pendientes de revisión por el taller. El coche es un modelo 3D genérico, sin relación con ninguna marca.</div></footer>
+<div class="bar"><a class="btn alt" href="tel:+34976541314">Llamar</a><a class="btn" href="#cita" id="barCita">Pedir cita</a></div>
 <script>
-const WHATSAPP = "34674718894";
-document.getElementById("cita").addEventListener("submit", async e => {
-  e.preventDefault();
-  const picks = [...e.target.querySelectorAll("input:checked")].map(i => i.value);
-  const msg = document.getElementById("msg");
-  if (!picks.length) { msg.textContent = "Elige al menos una opción."; return; }
-  const car = document.getElementById("coche").value.trim();
-  const text = `Hola, quería pedir cita para ${picks.join(", ")}${car ? ". Mi coche: " + car : ""}.`;
-  if (WHATSAPP) { location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; return; }
-  try { await navigator.clipboard.writeText(text); msg.textContent = "Copiado: " + text; }
-  catch { msg.textContent = text; }
-});
+const WHATSAPP="34674718894";
+const $=s=>document.querySelector(s),f=$("#cita form"),boxes=[...document.querySelectorAll("[data-k]")];
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a.at(-1);
+function text(){
+  const s=boxes.filter(b=>b.checked).map(b=>b.value),c=$("#coche").value.trim(),q=f.querySelector("[name=q]:checked"),n=$("#nota").value.trim();
+  let t="Hola, quería pedir cita para "+(s.length?list(s)+".":"…");
+  if(c)t+="\nMi coche: "+c+".";if(q)t+="\nMe viene bien "+q.value+".";if(n)t+="\nLo que noto: "+n;
+  return{t,n:s.length}}
+function sync(){const r=text();$("#msg").textContent=r.t;if(r.n)$("#err").textContent="";
+  $("#barCita").textContent=r.n?"Pedir cita ("+r.n+")":"Pedir cita";
+  boxes.forEach(b=>{const a=$('[data-add="'+b.dataset.k+'"]');a.setAttribute("aria-pressed",b.checked);a.textContent=b.checked?"En tu cita. Quitar":"Añadir a mi cita"})}
+document.querySelectorAll("[data-add]").forEach(a=>a.onclick=()=>{const b=$('[data-k="'+a.dataset.add+'"]');b.checked=!b.checked;sync()});
+f.addEventListener("input",sync);sync();
+f.addEventListener("submit",e=>{e.preventDefault();const r=text();if(!r.n){$("#err").textContent="Marca al menos un servicio.";boxes[0].focus();return}
+  location.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(r.t)});
+{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),m=+p.hour*60+ +p.minute,lab=d>0&&d<6,s=$("#state");
+ $('#hours [data-d="'+d+'"]').className="hoy";
+ if(lab&&m>=540&&m<780){s.className+=" open";s.textContent="Abierto ahora, hasta las 13:00"}
+ else if(lab&&m>=900&&m<1140){s.className+=" open";s.textContent="Abierto ahora, hasta las 19:00"}
+ else s.textContent="Cerrado ahora. Abre "+(lab&&m<540?"hoy a las 9:00":lab&&m<900?"hoy a las 15:00":d>=5||d===0&&false?"el lunes a las 9:00":"mañana a las 9:00")}
 </script>
-</body>
-</html>
+<script type="module" src="fortea/app.js"></script>
+<noscript><style>#stage{display:none}</style></noscript>
+</body></html>
