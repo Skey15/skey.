@@ -8,7 +8,7 @@
 <title>Propuesta de web · Garaje Fortea Motor, Calatayud (diseño de Skey)</title>
 <meta name="description" content="Taller multimarca en Calatayud: diagnóstico, revisiones, climatización, neumáticos, cambios de aceite y averías. Pide cita por WhatsApp.">
 <link rel="preload" href="fortea/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fortea/coche.glb" as="fetch" crossorigin>
+<link rel="preload" href="fortea/coche.glb?v=2" as="fetch" crossorigin>
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fortea/barlow-latin-400-normal.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fortea/barlow-latin-600-normal.woff2)}
@@ -195,6 +195,6 @@ f.addEventListener("submit",e=>{e.preventDefault();const r=text();if(!r.n){$("#e
  else if(lab&&m>=900&&m<1140){s.className+=" open";s.textContent="Abierto ahora, hasta las 19:00"}
  else s.textContent="Cerrado ahora. Abre "+(lab&&m<540?"hoy a las 9:00":lab&&m<900?"hoy a las 15:00":d>=5||d===0&&false?"el lunes a las 9:00":"mañana a las 9:00")}
 </script>
-<script type="module" src="fortea/app.js"></script>
+<script type="module" src="fortea/app.js?v=2"></script>
 <noscript><style>#stage{display:none}</style></noscript>
 </body></html>
