@@ -8,7 +8,9 @@
 <title>Propuesta de web · Garaje Fortea Motor, Calatayud (diseño de Skey)</title>
 <meta name="description" content="Taller multimarca en Calatayud: diagnóstico, revisiones, climatización, neumáticos, cambios de aceite y averías. Pide cita por WhatsApp.">
 <link rel="preload" href="fortea/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fortea/coche.glb?v=2" as="fetch" crossorigin>
+<link rel="preload" href="fortea/coche.webp?v=3" as="image" fetchpriority="high">
+<link rel="modulepreload" href="fortea/app.js?v=3">
+<script>if("DecompressionStream"in window)window.__coche=fetch("fortea/coche.bin?v=3")</script>
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fortea/barlow-latin-400-normal.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fortea/barlow-latin-600-normal.woff2)}
@@ -38,11 +40,11 @@ header nav{display:none;gap:26px}header nav a{text-decoration:none;font-weight:6
 /* recorrido */
 #tour{position:relative}
 #stage{position:sticky;top:var(--head);height:46svh;z-index:5;overflow:hidden;background:linear-gradient(#cbd3de,var(--floor) 88%);touch-action:pan-y}
-#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .3s}
 #stage.ready canvas{opacity:1}
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(#dde2e900,var(--floor));pointer-events:none}
 #tags{z-index:1}
-#load{position:absolute;inset:auto 0 14px;text-align:center;color:var(--mut);font-size:15px}.ready #load{display:none}
+#poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,46svh*1.178);height:auto;max-width:none;transition:opacity .25s .3s}.ready #poster{opacity:0}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tag{position:absolute;left:0;top:0;height:0;font:600 14px/28px Barlow,sans-serif;white-space:nowrap;opacity:0;visibility:hidden;border:0;background:none;color:var(--ink);padding:0;will-change:transform}
 .tag.on{opacity:1;visibility:visible;transition:opacity .3s}
@@ -92,6 +94,7 @@ footer{background:var(--ink);color:#c3cad7;font-size:15px;padding:28px 0;positio
 @media(min-width:900px){
  body{padding-bottom:0}.bar{display:none}header nav{display:flex}
  #stage{height:calc(100vh - var(--head));margin-bottom:calc(-100vh + var(--head));z-index:0;touch-action:auto;cursor:grab}
+ #poster{left:69%;width:min((100vh - var(--head))*1.178,78.5vw)}
  #stage::after{content:"";position:absolute;inset:0 48% 0 0;height:auto;background:linear-gradient(90deg,#d5dbe4 62%,#d5dbe400);pointer-events:none}
  #tags{z-index:1}
  .chapter{position:relative;z-index:1;pointer-events:none;min-height:125vh;display:flex;align-items:center;max-width:1240px;margin:0 auto;scroll-margin-top:0}
@@ -110,7 +113,7 @@ footer{background:var(--ink);color:#c3cad7;font-size:15px;padding:28px 0;positio
 <a class="tel" href="tel:+34976541314">976 54 13 14</a></div></header>
 <main>
 <div id="tour">
-<div id="stage"><div id="tags"></div><p id="load">Cargando el coche…</p></div>
+<div id="stage"><div id="tags"></div><img id="poster" src="fortea/coche.webp?v=3" alt="Coche compacto rojo en el taller" width="1560" height="1436" fetchpriority="high"></div>
 <section class="chapter hero" id="inicio" data-view="inicio"><div class="panel">
 <h1>¿Qué le pasa a tu coche?</h1>
 <p>Toca una parte del coche o baja para verlo por dentro. Somos un taller multimarca en Calatayud.</p>
@@ -195,6 +198,6 @@ f.addEventListener("submit",e=>{e.preventDefault();const r=text();if(!r.n){$("#e
  else if(lab&&m>=900&&m<1140){s.className+=" open";s.textContent="Abierto ahora, hasta las 19:00"}
  else s.textContent="Cerrado ahora. Abre "+(lab&&m<540?"hoy a las 9:00":lab&&m<900?"hoy a las 15:00":d>=5||d===0&&false?"el lunes a las 9:00":"mañana a las 9:00")}
 </script>
-<script type="module" src="fortea/app.js?v=2"></script>
+<script type="module" src="fortea/app.js?v=3"></script>
 <noscript><style>#stage{display:none}</style></noscript>
 </body></html>
