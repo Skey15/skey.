@@ -94,52 +94,71 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-fam
 .cc .h{font-size:28px;font-weight:800;color:#ef4444}
 .cc .n{font-size:38px;font-weight:700;margin-top:4px}
 </style>
+<style>
+.paper{width:700px;background:#fdf6e3;color:#334155;border-radius:10px;padding:30px 36px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-3deg);font-family:"Comic Sans MS","Segoe Print",cursive;font-size:36px;line-height:1.5;background-image:repeating-linear-gradient(transparent 0 52px,#cbd5e1 52px 54px)}
+.paper s{color:#94a3b8}
+.st{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hist{background:#fff;border-radius:20px;padding:10px 24px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.hi{display:flex;gap:18px;align-items:center;font-size:26px;padding:13px 0;border-bottom:2px solid #eef1f5}
+.hi:last-child{border:0}
+.hi .h{flex:none;width:82px;font-weight:800}
+.hi .n{flex:1;font-weight:600}
+.hi .w{color:#64748b;font-size:22px;font-weight:600}
+.dot{width:18px;height:18px;border-radius:50%;background:#1D4ED8;flex:none}
+.bb{display:flex;gap:14px;margin-top:14px}.bb div{flex:1;text-align:center;font-size:26px;font-weight:700;padding:18px;border-radius:16px}
+</style>
 <!-- S1 gancho -->
 <div class="s" id="s1">
-  <div class="abs" style="left:90px;top:220px" id="a0"><span class="badge">🔧 Para talleres mecánicos</span></div>
-  <div class="abs h1" style="left:90px;top:360px;width:840px;font-size:118px" id="a1">¿Dos coches<br>a las 10:00<span class="acc">?</span></div>
-  <div class="abs" style="left:90px;top:660px" id="ak"><div class="clash">
-    <div class="cc" id="k1" style="left:0;top:0"><div class="h">10:00 · Cita</div><div class="n">Cambio de aceite</div></div>
-    <div class="cc" id="k2" style="left:200px;top:150px"><div class="h">10:00 · Cita</div><div class="n">Revisión de frenos</div></div>
-  </div></div>
-  <div class="abs hook2" style="left:90px;top:1040px;width:840px" id="a2">Citas que se pisan.<br>Clientes esperando.</div>
-  <div class="abs" style="left:90px;top:1250px" id="a3"><span class="pill">Con Tuercia, no 👇</span></div>
+  <div class="abs" style="left:90px;top:200px" id="a0"><span class="badge">🔧 Para talleres mecánicos</span></div>
+  <div class="abs h1" style="left:90px;top:330px;width:840px;font-size:112px" id="a1">¿Presupuestos<br>en un papel<span class="acc">?</span></div>
+  <div class="abs" style="left:150px;top:640px" id="ak"><div class="paper">Pastillas… ¿80 €?<br>+ mano de obra <s>1 h</s> ¿2 h?<br>IVA… ¿incluido? 🤔</div></div>
+  <div class="abs hook2" style="left:90px;top:1000px;width:840px" id="a2">Y luego: «Yo eso<br>no lo aprobé».</div>
+  <div class="abs" style="left:90px;top:1210px" id="a3"><span class="pill">Con Tuercia, no 👇</span></div>
 </div>
 
-<!-- S2 agenda sin solapes -->
+<!-- S2 presupuesto claro -->
 <div class="s" id="s2">
-  <div class="abs" style="left:90px;top:170px;width:840px" id="b0"><div class="stt">Agenda sin solapes</div><div class="sth" style="margin-top:10px">Huecos según la capacidad<br>de tu taller<span class="acc">.</span></div></div>
-  <div class="abs" style="left:120px;top:470px" id="b1"><div class="dev" style="width:840px"><div class="scr">
-    <div class="top"><div class="logo" style="font-size:34px;color:#0F172A"><svg width="44" height="44"><use href="#lg"/></svg>Agenda · Hoy</div></div>
-    <div class="slot"><div class="h">9:00</div><div class="n">Revisión 30.000 km<em>1234 KLM</em></div><span class="tag t1">Confirmada</span></div>
-    <div class="slot"><div class="h">10:00</div><div class="n">Cambio de aceite<em>2468 DFG</em></div><span class="tag t1">Confirmada</span></div>
-    <div class="slot"><div class="h">11:30</div><div class="n">Cambio de pastillas<em>5678 BCD</em></div><span class="tag t1">Confirmada</span></div>
-    <div class="slot free" id="fr"><div class="h">12:30</div><div class="n">Hueco libre</div><span class="tag t3">Libre</span></div>
-    <div class="slot new" id="nw" style="display:none"><div class="h">12:30</div><div class="n">Revisión de frenos<em>7890 MNP</em></div><span class="tag t1">Nueva ✓</span></div>
+  <div class="abs" style="left:90px;top:160px;width:840px" id="b0"><div class="stt">Presupuestos claros</div><div class="sth" style="margin-top:10px">Piezas y mano de obra,<br>con IVA<span class="acc">.</span></div></div>
+  <div class="abs" style="left:90px;top:450px" id="b1"><div class="dev"><div class="scr">
+    <div class="top"><div class="logo" style="font-size:32px;color:#0F172A"><svg width="44" height="44"><use href="#lg"/></svg>Presupuesto</div><span class="pl">5678 BCD</span></div>
+    <div class="bud">
+      <div class="bl" id="l1"><span>Pastillas delanteras</span><b>64,00 €</b></div>
+      <div class="bl" id="l2"><span>Discos delanteros</span><b>98,00 €</b></div>
+      <div class="bl" id="l3"><span>Mano de obra · 1,5 h</span><b>72,00 €</b></div>
+      <div class="bl" id="l4" style="color:#64748b"><span>Base imponible</span><span>234,00 €</span></div>
+      <div class="bl" id="l5" style="color:#64748b"><span>IVA 21 %</span><span>49,14 €</span></div>
+      <div class="bl tot" id="l6"><span>Total</span><span style="color:#1D4ED8">283,14 €</span></div>
+    </div>
+    <div class="bb" id="l7"><div style="background:#e2e8f0;color:#0F172A">🖨 Imprimir</div><div style="background:#1D4ED8;color:#fff">Enviar al cliente →</div></div>
   </div></div></div>
-  <div class="abs cen" style="top:1070px" id="c1"><span class="chip"><b>✓</b> Qué entra hoy y qué queda libre</span></div>
-  <div class="abs cen" style="top:1165px" id="c2"><span class="chip"><b>✓</b> Cada cita en su hueco</span></div>
-  <div class="abs note cen" style="top:1270px">Datos de ejemplo</div>
+  <div class="abs cen" style="top:1250px" id="c1"><span class="chip"><b>✓</b> Listo para imprimir o enviar</span></div>
+  <div class="abs note cen" style="top:1350px">Datos de ejemplo</div>
 </div>
 
-<!-- S3 recordatorio de cita -->
+<!-- S3 aprobado + historial -->
 <div class="s" id="s3">
-  <div class="abs" style="left:90px;top:170px;width:840px" id="p0"><div class="stt">Recordatorio de cita</div><div class="sth" style="margin-top:10px">Y el recordatorio<br>sale solo<span class="acc">.</span></div></div>
-  <div class="abs" style="left:120px;top:500px" id="nt"><div class="notif"><div class="ic">💬</div><div class="tx"><b>WhatsApp · Taller</b>Te recordamos tu cita en el taller: hoy a las 12:30 (7890 MNP). ¡Te esperamos!</div></div></div>
-  <div class="abs" style="left:120px;top:760px" id="p1"><div class="dev" style="width:840px"><div class="scr">
-    <div class="sec" style="margin-top:0">Citas de hoy</div>
-    <div class="slot"><div class="h">12:30</div><div class="n">Revisión de frenos<em>7890 MNP</em></div><span class="tag t3">Avisado ✓</span></div>
+  <div class="abs" style="left:90px;top:160px;width:840px" id="p0"><div class="stt">Aprobado por el cliente</div><div class="sth" style="margin-top:10px">Y queda claro<br>qué se aprobó<span class="acc">.</span></div></div>
+  <div class="abs" style="left:90px;top:450px" id="p1"><div class="dev"><div class="scr">
+    <div class="row" style="margin-bottom:6px"><span class="pl">5678 BCD</span><div class="n">Pastillas y discos<em>Total 283,14 € con IVA</em></div>
+      <span class="tag t2" id="w1">Esperando OK</span><span class="tag t3" id="w2" style="display:none">Aprobado ✓</span></div>
+    <div class="sec">Orden de reparación · historial</div>
+    <div class="hist">
+      <div class="hi" id="h1"><span class="dot"></span><span class="h">9:10</span><span class="n">Coche recibido</span><span class="w">Recepción</span></div>
+      <div class="hi" id="h2"><span class="dot"></span><span class="h">9:40</span><span class="n">Presupuesto enviado</span><span class="w">Recepción</span></div>
+      <div class="hi" id="h3"><span class="dot" style="background:#16a34a"></span><span class="h">10:05</span><span class="n">Aprobado por el cliente</span><span class="w">Cliente</span></div>
+      <div class="hi" id="h4"><span class="dot"></span><span class="h">10:20</span><span class="n">En reparación</span><span class="w">Luis</span></div>
+    </div>
   </div></div></div>
-  <div class="abs cen" style="top:1120px" id="q1"><span class="chip"><b>✓</b> En horario y con su consentimiento</span></div>
-  <div class="abs cen" style="top:1215px" id="q2"><span class="chip"><b>✓</b> Ordenador, tablet y móvil</span></div>
-  <div class="abs note cen" style="top:1320px">Datos de ejemplo</div>
+  <div class="abs cen" style="top:1220px" id="q1"><span class="chip"><b>✓</b> Cada paso y quién lo hizo</span></div>
+  <div class="abs cen" style="top:1315px" id="q2"><span class="chip"><b>✓</b> Ordenador, tablet y móvil</span></div>
+  <div class="abs note cen" style="top:1420px">Datos de ejemplo</div>
 </div>
 
 <!-- S4 cierre -->
 <div class="s" id="s4">
   <div class="abs" style="left:90px;top:330px" id="e0"><span class="logo" style="font-size:110px"><svg width="128" height="128"><use href="#lg"/></svg>Tuercia</span></div>
   <div class="abs h1" style="left:90px;top:530px;width:840px;font-size:70px;line-height:1.1" id="e1">El taller, en orden<span class="acc">.</span><br>Los clientes, avisados<span class="acc">.</span></div>
-  <div class="abs" style="left:90px;top:740px;width:840px" id="e2"><span class="badge">🚀 Piloto: gratis y conectamos tu WhatsApp</span></div>
+  <div class="abs" style="left:90px;top:740px;width:840px" id="e2"><span class="badge">🚀 Piloto: gratis y te lo dejamos funcionando</span></div>
   <div class="abs btn" style="left:110px;top:930px" id="e3">Empezar gratis →</div>
   <div class="abs" style="left:110px;width:800px;top:1100px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-.03em" id="e4">tuercia.com</div>
   <div class="abs" style="left:110px;width:800px;top:1200px;text-align:center;font-size:32px;color:#7b8798" id="e5">Sin instalar nada · Ordenador, tablet y móvil</div>
@@ -155,16 +174,17 @@ function pop(id,t,s,d=.4){const k=eo((t-s)/d);const e=$(id);e.style.opacity=k;e.
 window.setT=function(t){
   const L=S.length-1;
   S.forEach(([a,b],i)=>{const e=$('s'+(i+1));let o=0;if(t>=a&&t<b){o=Math.min(cl((t-a)/.3),cl((b-t)/.25));if(i==0)o=Math.min(1,cl((b-t)/.25));}if(i==L&&t>=a)o=cl((t-a)/.3);e.style.opacity=o;});
-  rise('a0',t,0,.3);rise('a1',t,0,.4,80);rise('ak',t,0,.01,0);
-  rise('k1',t,.25,.35,-80);rise('k2',t,.55,.35,-80);
-  const sh=(t>.9&&t<1.6)?Math.sin(t*50)*10*(1-cl((t-.9)/.7)):0;$('k2').style.transform+=` translateX(${sh}px)`;$('k1').style.transform+=` translateX(${-sh}px)`;
+  rise('a0',t,0,.3);rise('a1',t,0,.4,80);rise('ak',t,.25,.4,-60);
+  const sh=(t>1.6&&t<2.2)?Math.sin(t*50)*8*(1-cl((t-1.6)/.6)):0;$('ak').style.transform+=` translateX(${sh}px)`;
   rise('a2',t,1.0,.4,40);pop('a3',t,2.0,.4);
   rise('b0',t,3.45,.4);rise('b1',t,3.55,.5,100);
-  const on=t>=5.6;$('fr').style.display=on?'none':'';$('nw').style.display=on?'':'none';
-  if(on){const k=eo((t-5.6)/.35);$('nw').style.transform=`scale(${.9+.1*k})`;}
-  pop('c1',t,6.5);pop('c2',t,7.3);
-  rise('p0',t,9.05,.4);rise('nt',t,9.6,.45,-60);rise('p1',t,10.3,.45,80);
-  pop('q1',t,11.3);pop('q2',t,12.0);
+  ['l1','l2','l3','l4','l5','l6'].forEach((id,i)=>rise(id,t,4.0+i*.35,.3,20));rise('l7',t,6.2,.35,20);
+  pop('c1',t,6.9);
+  rise('p0',t,9.05,.4);rise('p1',t,9.2,.5,100);
+  const ok=t>=10.8;$('w1').style.display=ok?'none':'';$('w2').style.display=ok?'':'none';
+  if(ok){const k=eo((t-10.8)/.35);$('w2').style.transform=`scale(${.8+.2*k})`;}
+  ['h1','h2','h3','h4'].forEach((id,i)=>rise(id,t,9.6+i*.35+(i>=2?.5:0),.3,20));
+  pop('q1',t,11.8);pop('q2',t,12.4);
   rise('e0',t,13.85,.4);rise('e1',t,14.0,.45);pop('e2',t,14.3,.4);pop('e3',t,14.6,.4);rise('e4',t,14.85,.4,30);rise('e5',t,15.05,.4,30);
 };
 setT(0);
